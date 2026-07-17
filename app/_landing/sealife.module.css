@@ -1,0 +1,162 @@
+/* Each creature is three nested transforms that compose:
+     .lane  — crosses the viewport horizontally (or .drift, vertically)
+     .bob   — gentle sway/rotate, out of phase per creature
+     .flip  — mirrors art that swims left-to-right (all art faces left)
+   Only transform/opacity animate, so everything stays composited.
+   The custom props below are defaults; real values arrive inline. */
+
+.lane {
+    --top: 50;
+    --dur: 40;
+    --delay: 0;
+
+    position: absolute;
+    top: calc(var(--top) * 1%);
+    left: 0;
+    animation: swimLtr calc(var(--dur) * 1s) linear infinite;
+    animation-delay: calc(var(--delay) * 1s);
+}
+
+.laneLtr {
+    animation-name: swimLtr;
+}
+
+.laneRtl {
+    animation-name: swimRtl;
+}
+
+@keyframes swimLtr {
+    from {
+        transform: translateX(-26vw);
+    }
+    to {
+        transform: translateX(122vw);
+    }
+}
+
+@keyframes swimRtl {
+    from {
+        transform: translateX(122vw);
+    }
+    to {
+        transform: translateX(-26vw);
+    }
+}
+
+.bob {
+    --bob: 4;
+    --amp: 8;
+
+    animation: bobSwim calc(var(--bob) * 1s) ease-in-out infinite;
+}
+
+@keyframes bobSwim {
+    0%,
+    100% {
+        transform: translateY(calc(var(--amp) * -1px)) rotate(-3deg);
+    }
+    50% {
+        transform: translateY(calc(var(--amp) * 1px)) rotate(3deg);
+    }
+}
+
+.flip {
+    transform: scaleX(-1);
+}
+
+.art {
+    --size: 60;
+
+    display: block;
+    width: calc(var(--size) * 1px);
+    height: auto;
+}
+
+/* far creatures read as flat silhouettes: every part — outline, and skin on
+   two-tone art like the turtle — collapses to the single body color, so the
+   shape stays one solid cutout */
+.silhouette {
+    --outline: currentColor;
+    --skin: currentColor;
+}
+
+/* near creatures get the bold cartoon ink outline and their real colors */
+.solid {
+    --outline: var(--ink);
+    --skin: var(--turtle-skin);
+}
+
+.schoolMember {
+    position: absolute;
+}
+
+/* jellyfish: drift slowly upward while pulsing */
+.drift {
+    --x: 50;
+    --top: 50;
+    --dur: 55;
+    --delay: 0;
+
+    position: absolute;
+    top: calc(var(--top) * 1%);
+    left: calc(var(--x) * 1%);
+    animation: driftUp calc(var(--dur) * 1s) linear infinite;
+    animation-delay: calc(var(--delay) * 1s);
+}
+
+@keyframes driftUp {
+    0% {
+        transform: translateY(45vh);
+        opacity: 0;
+    }
+    12%,
+    88% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-55vh);
+        opacity: 0;
+    }
+}
+
+.pulse {
+    --pulse: 3.5;
+
+    transform-origin: 50% 30%;
+    animation: jellyPulse calc(var(--pulse) * 1s) ease-in-out infinite;
+}
+
+@keyframes jellyPulse {
+    0%,
+    100% {
+        transform: scale(1.04, 0.92);
+    }
+    50% {
+        transform: scale(0.88, 1.08);
+    }
+}
+
+@media (max-width: 640px) {
+    /* thin the cast on small screens */
+    .schoolMember:nth-child(n + 5) {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .lane,
+    .bob,
+    .drift,
+    .pulse {
+        animation: none;
+    }
+
+    /* park the swimmers on-screen instead of off in the wings */
+    .lane {
+        transform: translateX(40vw);
+    }
+
+    .drift {
+        opacity: 1;
+    }
+}

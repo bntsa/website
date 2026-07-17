@@ -1,0 +1,43 @@
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.tab {
+  position: relative;
+  font: inherit;
+  font-size: 0.9rem;
+  min-width: 2.3rem;
+  height: 2.3rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-soft);
+  border-radius: 0;
+  cursor: pointer;
+  transition: all 0.12s;
+}
+
+.tab:hover {
+  color: var(--foreground);
+  border-color: var(--border);
+}
+
+.active {
+  color: var(--foreground);
+  background: var(--accent-soft);
+  border-color: rgba(110, 193, 228, 0.5);
+}
+
+.flagDot {
+  position: absolute;
+  top: -0.22rem;
+  right: -0.22rem;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: var(--gold);
+}

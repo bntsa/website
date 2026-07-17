@@ -1,0 +1,211 @@
+/* Shared shell + primitives for the contest simulator section. */
+
+.shell {
+  --panel: rgba(255, 255, 255, 0.045);
+  --panel-strong: rgba(255, 255, 255, 0.08);
+  --border: rgba(255, 255, 255, 0.14);
+  --border-soft: rgba(255, 255, 255, 0.08);
+  --muted: rgba(255, 255, 255, 0.55);
+  --faint: rgba(255, 255, 255, 0.35);
+  --accent: #6ec1e4;
+  --accent-soft: rgba(110, 193, 228, 0.16);
+  --gold: #f2c14e;
+  --coral: #e0705a;
+  --ok: #7fd08a;
+
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(1200px 500px at 70% -10%, rgba(110, 193, 228, 0.07), transparent 60%),
+    var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans, Arial, Helvetica, sans-serif);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 0.85rem 1.25rem;
+  border-bottom: 1px solid var(--border-soft);
+  flex-wrap: wrap;
+}
+
+.brand {
+  font-family: var(--font-display), var(--font-geist-sans, sans-serif);
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: var(--foreground);
+  text-decoration: none;
+  letter-spacing: 0.01em;
+}
+
+.brand span {
+  color: var(--accent);
+}
+
+.nav {
+  display: flex;
+  gap: 0.35rem;
+  margin-left: auto;
+}
+
+.navLink {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.9rem;
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  transition: color 0.15s, border-color 0.15s, background 0.15s;
+}
+
+.navLink:hover {
+  color: var(--foreground);
+  background: var(--panel);
+  border-color: var(--border-soft);
+}
+
+.content {
+  flex: 1;
+  width: 100%;
+  max-width: 76rem;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 3rem;
+  box-sizing: border-box;
+}
+
+.footer {
+  border-top: 1px solid var(--border-soft);
+  padding: 1rem 1.25rem 1.4rem;
+  font-size: 0.8rem;
+  color: var(--faint);
+  text-align: center;
+  line-height: 1.6;
+}
+
+.footer a {
+  color: var(--muted);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.footer a:hover {
+  color: var(--foreground);
+}
+
+/* ---- shared primitives ---- */
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--border-soft);
+  border-radius: 14px;
+  padding: 1.1rem 1.25rem;
+}
+
+.sectionTitle {
+  font-family: var(--font-display), var(--font-geist-sans, sans-serif);
+  font-size: 1.6rem;
+  font-weight: 700;
+  margin: 0 0 0.35rem;
+}
+
+.sectionSub {
+  color: var(--muted);
+  margin: 0 0 1.4rem;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  font: inherit;
+  font-size: 0.92rem;
+  color: var(--foreground);
+  background: var(--panel-strong);
+  border: 1px solid var(--border);
+  border-radius: 0;
+  padding: 0.55rem 1rem;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, transform 0.05s;
+  text-decoration: none;
+}
+
+.btn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.btnPrimary {
+  composes: btn;
+  background: var(--accent-soft);
+  border-color: rgba(110, 193, 228, 0.45);
+}
+
+.btnPrimary:hover:not(:disabled) {
+  background: rgba(110, 193, 228, 0.28);
+  border-color: rgba(110, 193, 228, 0.65);
+}
+
+.btnDanger {
+  composes: btn;
+  border-color: rgba(224, 112, 90, 0.45);
+}
+
+.btnDanger:hover:not(:disabled) {
+  background: rgba(224, 112, 90, 0.18);
+  border-color: rgba(224, 112, 90, 0.7);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.72rem;
+  letter-spacing: 0.03em;
+  color: var(--muted);
+  background: var(--panel);
+  border: 1px solid var(--border-soft);
+  border-radius: 999px;
+  padding: 0.14rem 0.55rem;
+  white-space: nowrap;
+}
+
+.badgeAccent {
+  composes: badge;
+  color: var(--accent);
+  border-color: rgba(110, 193, 228, 0.35);
+  background: rgba(110, 193, 228, 0.08);
+}
+
+.notice {
+  border: 1px solid rgba(242, 193, 78, 0.4);
+  background: rgba(242, 193, 78, 0.08);
+  color: var(--foreground);
+  border-radius: 10px;
+  padding: 0.7rem 0.9rem;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.noticeError {
+  composes: notice;
+  border-color: rgba(224, 112, 90, 0.5);
+  background: rgba(224, 112, 90, 0.09);
+}
+
+.mutedText {
+  color: var(--muted);
+}

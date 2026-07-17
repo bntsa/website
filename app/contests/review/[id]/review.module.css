@@ -1,0 +1,153 @@
+.headerRow {
+  display: flex;
+  align-items: baseline;
+  gap: 0.7rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.3rem;
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  color: var(--muted);
+  font-size: 0.88rem;
+  margin-bottom: 1.4rem;
+}
+
+.dot {
+  color: var(--faint);
+}
+
+.cards {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--border-soft);
+  border-radius: 14px;
+  padding: 1.1rem 1.25rem;
+}
+
+.cardHeader {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.8rem;
+}
+
+.cardTitle {
+  font-family: var(--font-display), sans-serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+.flagMark {
+  color: var(--gold);
+  font-size: 0.85rem;
+}
+
+.refreshBtn {
+  margin-left: auto;
+  font: inherit;
+  font-size: 0.78rem;
+  color: var(--muted);
+  background: none;
+  border: 1px solid var(--border-soft);
+  border-radius: 0;
+  padding: 0.2rem 0.6rem;
+  cursor: pointer;
+}
+
+.refreshBtn:hover {
+  color: var(--foreground);
+  border-color: var(--border);
+}
+
+.blockLabel {
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--faint);
+  margin: 1rem 0 0.4rem;
+}
+
+.notesBlock {
+  white-space: pre-wrap;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px dashed var(--border-soft);
+  border-radius: 10px;
+  padding: 0.75rem 0.9rem;
+  margin: 0;
+  font-family: inherit;
+}
+
+.noNotes {
+  color: var(--faint);
+  font-style: italic;
+}
+
+.answerBox {
+  border: 1px solid rgba(127, 208, 138, 0.4);
+  background: rgba(127, 208, 138, 0.07);
+  border-radius: 10px;
+  padding: 0.75rem 0.9rem;
+}
+
+.solution {
+  border: 1px solid var(--border-soft);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.02);
+  margin-bottom: 0.5rem;
+}
+
+.solutionSummary {
+  padding: 0.55rem 0.8rem;
+  cursor: pointer;
+  list-style: none;
+  font-size: 0.85rem;
+  color: var(--muted);
+  user-select: none;
+}
+
+.solutionSummary::-webkit-details-marker {
+  display: none;
+}
+
+.solutionSummary::before {
+  content: "▸ ";
+  color: var(--faint);
+}
+
+details[open] > .solutionSummary::before {
+  content: "▾ ";
+}
+
+.solutionBody {
+  padding: 0.2rem 0.9rem 0.9rem;
+  border-top: 1px solid var(--border-soft);
+}
+
+.noSolutions {
+  color: var(--faint);
+  font-style: italic;
+  font-size: 0.9rem;
+}
+
+.gradingSlot {
+  margin-top: 0.9rem;
+}
+
+.loading {
+  color: var(--muted);
+  padding: 3rem 0;
+  text-align: center;
+}

@@ -1,0 +1,169 @@
+.facet {
+  border: 1px solid var(--border-soft);
+  border-radius: 12px;
+  background: var(--panel);
+  overflow: hidden;
+}
+
+.summary {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.65rem 0.9rem;
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+  font-size: 0.92rem;
+}
+
+.summary::-webkit-details-marker {
+  display: none;
+}
+
+.summary::before {
+  content: "▸";
+  color: var(--faint);
+  font-size: 0.8rem;
+  transition: transform 0.15s;
+}
+
+details[open] > .summary::before {
+  transform: rotate(90deg);
+}
+
+.summaryLabel {
+  font-weight: 600;
+}
+
+.summaryState {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.clear {
+  margin-left: auto;
+  font: inherit;
+  font-size: 0.75rem;
+  color: var(--muted);
+  background: none;
+  border: 1px solid var(--border-soft);
+  border-radius: 0;
+  padding: 0.1rem 0.55rem;
+  cursor: pointer;
+}
+
+.clear:hover {
+  color: var(--foreground);
+  border-color: var(--border);
+}
+
+.body {
+  border-top: 1px solid var(--border-soft);
+  padding: 0.6rem 0.9rem 0.75rem;
+}
+
+.search {
+  width: 100%;
+  box-sizing: border-box;
+  font: inherit;
+  font-size: 0.85rem;
+  color: var(--foreground);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--border-soft);
+  border-radius: 8px;
+  padding: 0.4rem 0.6rem;
+  margin-bottom: 0.5rem;
+}
+
+.search:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.options {
+  max-height: 15rem;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.05rem;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.86rem;
+  padding: 0.28rem 0.3rem;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.option:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.option input {
+  accent-color: var(--accent);
+  flex-shrink: 0;
+}
+
+.optionName {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.optionCount {
+  margin-left: auto;
+  color: var(--faint);
+  font-size: 0.75rem;
+  flex-shrink: 0;
+}
+
+.more {
+  color: var(--faint);
+  font-size: 0.78rem;
+  padding: 0.3rem;
+}
+
+.group {
+  border-radius: 8px;
+}
+
+.groupHeader {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.28rem 0.3rem;
+  cursor: pointer;
+  list-style: none;
+  font-size: 0.88rem;
+}
+
+.groupHeader::-webkit-details-marker {
+  display: none;
+}
+
+.groupHeader:hover {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 6px;
+}
+
+.groupToggle {
+  color: var(--faint);
+  font-size: 0.7rem;
+  width: 0.8rem;
+  transition: transform 0.15s;
+}
+
+details[open] > .groupHeader .groupToggle {
+  transform: rotate(90deg);
+}
+
+.subOptions {
+  padding-left: 1.6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.05rem;
+  margin-bottom: 0.25rem;
+}

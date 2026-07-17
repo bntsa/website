@@ -1,0 +1,192 @@
+.floor {
+    position: relative;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    min-height: 100svh;
+    padding-bottom: 13vh;
+    background: var(--ocean-deep);
+    overflow: clip;
+}
+
+.duneFar {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 27vh;
+}
+
+.duneBack {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 20vh;
+}
+
+.duneFront {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 14vh;
+}
+
+.contact {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    text-align: center;
+}
+
+.glow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 440px;
+    height: 320px;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(ellipse at center, rgba(242, 193, 78, 0.24), transparent 65%);
+    pointer-events: none;
+}
+
+.chest {
+    width: clamp(110px, 16vmin, 160px);
+    position: relative;
+}
+
+.contactTitle {
+    margin: 4px 0 2px;
+    font-family: var(--font-display), var(--font-geist-sans), sans-serif;
+    font-size: clamp(1.4rem, 3vw, 2rem);
+    color: var(--foam);
+    text-shadow: 0.06em 0.09em 0 rgba(2, 8, 20, 0.65);
+    position: relative;
+}
+
+.pills {
+    display: flex;
+    gap: 16px;
+    position: relative;
+}
+
+.pill {
+    display: inline-block;
+    box-sizing: border-box;
+    min-height: 44px;
+    padding: 11px 28px;
+    border: 3px solid var(--ink);
+    border-radius: 999px;
+    background: var(--card-bg);
+    color: var(--foam);
+    box-shadow: 5px 6px 0 rgba(2, 8, 20, 0.6);
+    text-decoration: none;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+.pill:hover {
+    background: #383947;
+    transform: translateY(-2px);
+}
+
+.pill:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+}
+
+.crab {
+    position: absolute;
+    bottom: 6vh;
+    left: 10%;
+    width: clamp(56px, 8vmin, 84px);
+    z-index: 3;
+    animation: shuffle 4s ease-in-out infinite;
+}
+
+.starfish {
+    position: absolute;
+    bottom: 4.5vh;
+    right: 16%;
+    width: clamp(40px, 6vmin, 64px);
+    transform: rotate(18deg);
+    z-index: 3;
+}
+
+.shellA {
+    position: absolute;
+    bottom: 3vh;
+    left: 26%;
+    width: 30px;
+    transform: rotate(-12deg);
+    z-index: 3;
+}
+
+.shellB {
+    position: absolute;
+    bottom: 8.5vh;
+    right: 7%;
+    width: 24px;
+    transform: rotate(24deg);
+    z-index: 3;
+}
+
+.pebbleA {
+    position: absolute;
+    bottom: 2.5vh;
+    left: 42%;
+    width: 30px;
+    z-index: 3;
+}
+
+.pebbleB {
+    position: absolute;
+    bottom: 7vh;
+    left: 5%;
+    width: 22px;
+    transform: rotate(9deg);
+    z-index: 3;
+}
+
+.pebbleC {
+    position: absolute;
+    bottom: 4vh;
+    right: 30%;
+    width: 26px;
+    transform: rotate(-7deg);
+    z-index: 3;
+}
+
+@keyframes shuffle {
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+    50% {
+        transform: translateX(26px);
+    }
+}
+
+.tiny {
+    position: absolute;
+    bottom: 12px;
+    width: 100%;
+    margin: 0;
+    text-align: center;
+    font-size: 0.75rem;
+    color: rgba(234, 247, 251, 0.9);
+    z-index: 3;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .crab {
+        animation: none;
+    }
+}

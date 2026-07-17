@@ -1,0 +1,29 @@
+.root {
+    /* palette — scoped here so globals.css (shared with /db) stays untouched */
+    --sky: #9adcf0;
+    --surface: #1b6f9e;
+    --sea-deep: #14618c;
+    --band-2: #3fa0cf;
+    --band-3: #63c4e8;
+    --palm: #2f9e6e;
+    --turtle-skin: #74b98e;
+    --foam: #eaf7fb;
+    --ocean-top: #0a4a6e;
+    --ocean-mid: #062c4e;
+    --ocean-deep: #020b22;
+    --ink: #071a2e;
+    --accent: #bab1e1;
+    --sand: #d9b877;
+    --sand-shadow: #b5945c;
+    --sand-far: #8f7248;
+    --gold: #f2c14e;
+    --coral: #e0705a;
+    --card-bg: #2c2d37;
+    --card-fg: #d6d6ea;
+
+    font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+    color: var(--foam);
+    background: var(--ocean-deep);
+    /* clip (not hidden) keeps position:sticky working inside */
+    overflow-x: clip;
+}

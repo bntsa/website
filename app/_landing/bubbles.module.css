@@ -1,0 +1,62 @@
+.field {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.bubble {
+    /* defaults — real values are injected per-bubble via inline style,
+       which always wins over these */
+    --x: 50;
+    --y: 0;
+    --size: 14;
+    --dur: 12;
+    --delay: 0;
+    --drift: 0;
+
+    position: absolute;
+    bottom: calc(var(--y) * 1% - 6%);
+    left: calc(var(--x) * 1%);
+    width: calc(var(--size) * 1px);
+    height: calc(var(--size) * 1px);
+    border-radius: 50%;
+    border: 2px solid rgba(234, 247, 251, 0.55);
+    background: radial-gradient(
+        circle at 32% 30%,
+        rgba(234, 247, 251, 0.35),
+        rgba(234, 247, 251, 0.05)
+    );
+    opacity: 0;
+    animation: rise calc(var(--dur) * 1s) linear infinite;
+    animation-delay: calc(var(--delay) * 1s);
+}
+
+@keyframes rise {
+    0% {
+        transform: translate(0, 0);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.8;
+    }
+    90% {
+        opacity: 0.8;
+    }
+    100% {
+        transform: translate(calc(var(--drift) * 1px), -110vh);
+        opacity: 0;
+    }
+}
+
+@media (max-width: 640px) {
+    .bubble:nth-child(n + 11) {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .field {
+        display: none;
+    }
+}

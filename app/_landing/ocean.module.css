@@ -1,0 +1,174 @@
+.ocean {
+    position: relative;
+    box-sizing: border-box;
+    min-height: 250vh;
+    padding: 16vh 0 14vh;
+    /* exactly the hero sea's final color; the darkening lives in .depth,
+       whose opacity is scroll-driven */
+    background: var(--sea-deep);
+    overflow: clip;
+}
+
+.depth {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to bottom,
+        var(--sea-deep),
+        var(--ocean-top) 22%,
+        var(--ocean-mid) 60%,
+        var(--ocean-deep)
+    );
+    pointer-events: none;
+}
+
+/* god rays — gradient softness only, no blur filters */
+.rays {
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 60vh;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.rays span {
+    position: absolute;
+    top: -5%;
+    height: 110%;
+    background: linear-gradient(to bottom, rgba(234, 247, 251, 0.12), transparent 82%);
+    transform: skewX(-14deg);
+    animation: rayPulse 11s ease-in-out infinite;
+}
+
+.rays span:nth-child(1) {
+    left: 12%;
+    width: 7vw;
+}
+
+.rays span:nth-child(2) {
+    left: 30%;
+    width: 11vw;
+    animation-duration: 14s;
+    animation-delay: -3s;
+}
+
+.rays span:nth-child(3) {
+    left: 55%;
+    width: 6vw;
+    animation-duration: 9s;
+    animation-delay: -6s;
+}
+
+.rays span:nth-child(4) {
+    left: 74%;
+    width: 10vw;
+    animation-duration: 13s;
+    animation-delay: -8s;
+}
+
+@keyframes rayPulse {
+    0%,
+    100% {
+        opacity: 0.35;
+    }
+    50% {
+        opacity: 1;
+    }
+}
+
+/* parallax decoration layers */
+.far,
+.near {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.weed {
+    position: absolute;
+    bottom: -2%;
+    color: rgba(6, 48, 62, 0.9);
+    transform-origin: bottom center;
+    animation: sway 7s ease-in-out infinite;
+}
+
+.weedA {
+    left: 4%;
+    width: 90px;
+}
+
+.weedB {
+    left: 78%;
+    width: 120px;
+    animation-delay: -2.4s;
+}
+
+.weedC {
+    left: 90%;
+    width: 70px;
+    animation-delay: -4.8s;
+}
+
+@keyframes sway {
+    0%,
+    100% {
+        transform: rotate(-4deg);
+    }
+    50% {
+        transform: rotate(4deg);
+    }
+}
+
+.oceanTitle {
+    margin: 0 auto 6vh;
+    text-align: center;
+    font-family: var(--font-display), var(--font-geist-sans), sans-serif;
+    font-size: clamp(1.5rem, 3.4vw, 2.4rem);
+    color: var(--foam);
+    text-shadow: 0.06em 0.09em 0 rgba(2, 8, 20, 0.65);
+}
+
+.cards {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 16vh;
+    margin: 0;
+    padding: 6vh 8vw 0;
+    list-style: none;
+}
+
+.cardSlot {
+    /* defaults — staggered values are injected per-card via inline style
+       on this element, which wins over these */
+    --bob-dur: 6s;
+    --bob-delay: 0s;
+}
+
+.cardSlot:nth-child(odd) {
+    align-self: flex-start;
+}
+
+.cardSlot:nth-child(even) {
+    align-self: flex-end;
+}
+
+@media (max-width: 640px) {
+    .cards {
+        gap: 10vh;
+        padding: 4vh 5vw 0;
+    }
+
+    .cardSlot:nth-child(odd),
+    .cardSlot:nth-child(even) {
+        align-self: center;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .rays span,
+    .weed {
+        animation: none;
+    }
+}
