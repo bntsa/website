@@ -1,0 +1,1343 @@
+/* ---------- page furniture ---------- */
+
+.section {
+  padding: 44px 0 0;
+}
+
+.page-title {
+  font-size: clamp(30px, 4.4vw, 44px);
+  margin: 6px 0 12px;
+}
+
+.page-lead {
+  font-size: 17px;
+  max-width: 66ch;
+  margin: 0 0 6px;
+}
+
+.sub-head {
+  font-size: 22px;
+  margin: 40px 0 14px;
+}
+
+.small {
+  font-size: 13.5px;
+}
+
+.strong {
+  font-weight: 600;
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+.underline {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.section-head h2,
+.section-title {
+  font-size: 24px;
+}
+
+.more {
+  font-size: 14px;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+
+.more:hover {
+  color: var(--accent);
+}
+
+.btn {
+  display: inline-block;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--ink);
+  border-radius: 8px;
+  padding: 9px 16px;
+  font: inherit;
+  font-size: 14.5px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.btn:hover {
+  border-color: var(--ink-faint);
+  background: var(--panel-2);
+}
+
+.btn-small {
+  padding: 5px 12px;
+  font-size: 13.5px;
+}
+
+.btn-wide {
+  display: block;
+  width: 100%;
+  margin-top: 18px;
+  text-align: center;
+}
+
+/* ---------- hero ---------- */
+
+.hero {
+  padding: 64px 0 8px;
+  border-bottom: 1px solid var(--line);
+  background: radial-gradient(
+    70ch 40ch at 15% -18%,
+    var(--accent-soft),
+    transparent 70%
+  );
+}
+
+.hero h1 {
+  font-size: clamp(32px, 5.2vw, 54px);
+  max-width: 20ch;
+  margin: 10px 0 18px;
+}
+
+.hero h1 em {
+  font-style: italic;
+  color: var(--accent);
+}
+
+.hero-lead {
+  font-size: 18px;
+  color: var(--ink-soft);
+  max-width: 62ch;
+  margin: 0 0 28px;
+}
+
+.launcher {
+  max-width: 620px;
+}
+
+.launcher-form {
+  display: flex;
+  gap: 8px;
+}
+
+.launcher-form input,
+.filter-search,
+.table-controls input {
+  flex: 1;
+  min-width: 0;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--ink);
+  border-radius: 8px;
+  padding: 11px 14px;
+  font: inherit;
+  font-size: 15px;
+}
+
+.launcher-form input:focus,
+.filter-search:focus,
+.table-controls input:focus {
+  outline: 2px solid color-mix(in srgb, var(--accent) 45%, transparent);
+  outline-offset: 1px;
+  border-color: transparent;
+}
+
+.launcher-form button {
+  border: 1px solid transparent;
+  background: var(--ink);
+  color: var(--bg);
+  border-radius: 8px;
+  padding: 11px 20px;
+  font: inherit;
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.launcher-form button:hover {
+  background: var(--accent);
+  color: #fff;
+}
+
+.launcher-hints {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 13.5px;
+  margin: 12px 0 0;
+}
+
+.hint {
+  border: 1px dashed var(--line);
+  background: transparent;
+  color: var(--ink-soft);
+  border-radius: 999px;
+  padding: 2px 11px;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.hint:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.launcher-alt {
+  font-size: 13px;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.launcher-alt:hover {
+  color: var(--accent);
+}
+
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 40px;
+  margin: 40px 0 0;
+  padding: 0 0 40px;
+}
+
+.stats div {
+  min-width: 92px;
+}
+
+.stats dt {
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.stats dd {
+  margin: 2px 0 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 30px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+/* ---------- competitions ---------- */
+
+.comp-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 16px;
+}
+
+.comp-card {
+  padding: 20px 22px 22px;
+  display: block;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+a.comp-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.comp-card h3 {
+  font-size: 19px;
+  margin: 12px 0 8px;
+}
+
+.comp-card p {
+  font-size: 14.5px;
+  margin: 0;
+}
+
+.comp-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 13px;
+}
+
+.comp-tag {
+  background: var(--accent);
+  color: #fff;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  font-size: 12px;
+  padding: 3px 9px;
+  border-radius: 5px;
+}
+
+.comp-tag-muted {
+  background: var(--panel-2);
+  color: var(--ink-faint);
+  border: 1px solid var(--line);
+}
+
+.comp-meta {
+  margin: 14px 0 0;
+  font-size: 13px;
+  color: var(--ink-faint);
+}
+
+.comp-card-empty {
+  border-style: dashed;
+  box-shadow: none;
+  background: transparent;
+}
+
+.comp-list {
+  display: grid;
+  gap: 16px;
+  margin: 28px 0;
+}
+
+.comp-row {
+  padding: 24px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 28px;
+  align-items: start;
+}
+
+.comp-row h2 {
+  font-size: 22px;
+  margin: 12px 0 10px;
+}
+
+.comp-row h2 a:hover {
+  color: var(--accent);
+}
+
+.comp-row p {
+  font-size: 15px;
+  margin: 0;
+  max-width: 60ch;
+}
+
+.comp-figures {
+  display: flex;
+  gap: 26px;
+  margin: 0;
+}
+
+.comp-figures dt {
+  font-size: 11.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.comp-figures dd {
+  margin: 2px 0 0;
+  font-family: Georgia, serif;
+  font-size: 22px;
+  font-weight: 600;
+}
+
+/* ---------- year grid and tables ---------- */
+
+.year-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 12px;
+}
+
+.year-card {
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  transition: border-color 0.15s ease;
+}
+
+.year-card:hover {
+  border-color: var(--accent);
+}
+
+.year-num {
+  font-family: Georgia, serif;
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.year-sub {
+  font-size: 13px;
+}
+
+.edition-table,
+.results-table {
+  overflow-x: auto;
+  margin: 8px 0 0;
+  padding: 0;
+}
+
+.edition-table table,
+.results-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14.5px;
+}
+
+.edition-table th,
+.results-table th {
+  text-align: left;
+  font-size: 11.5px;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  font-weight: 600;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+  background: var(--panel);
+}
+
+.edition-table td,
+.results-table td {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.edition-table tbody tr:last-child td,
+.results-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.edition-table tbody tr:hover,
+.results-table tbody tr:hover {
+  background: var(--panel-2);
+}
+
+.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.tight {
+  padding-left: 7px;
+  padding-right: 7px;
+}
+
+td.full {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.table-controls {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 20px 0 4px;
+  max-width: 560px;
+}
+
+.prize {
+  display: inline-block;
+  border-radius: 999px;
+  padding: 2px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.prize-gg {
+  background: #f6e2b8;
+  color: #6b4a06;
+}
+.prize-gf {
+  background: #f3ecd2;
+  color: #6b5a12;
+}
+.prize-1 {
+  background: #e3eddb;
+  color: #3c5a2c;
+}
+.prize-2 {
+  background: #dee7f0;
+  color: #2f4d68;
+}
+.prize-3 {
+  background: #efe2e2;
+  color: #6b3a34;
+}
+.prize-hm {
+  background: #eceaea;
+  color: #4f4a48;
+}
+
+[data-theme="dark"] .prize-gg {
+  background: #4a3a12;
+  color: #f0d79a;
+}
+[data-theme="dark"] .prize-gf {
+  background: #40391c;
+  color: #e6d9a4;
+}
+[data-theme="dark"] .prize-1 {
+  background: #26361d;
+  color: #c3ddb2;
+}
+[data-theme="dark"] .prize-2 {
+  background: #1f2f3f;
+  color: #b6cee2;
+}
+[data-theme="dark"] .prize-3 {
+  background: #3a2422;
+  color: #e0b6ae;
+}
+[data-theme="dark"] .prize-hm {
+  background: #2c2a29;
+  color: #c4bfbb;
+}
+
+/* ---------- year page ---------- */
+
+.year-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.podium {
+  margin: 26px 0 0;
+  padding: 16px 20px 18px;
+}
+
+.podium ol {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.podium li {
+  display: grid;
+  grid-template-columns: 26px minmax(140px, 1fr) 2fr auto;
+  gap: 12px;
+  align-items: baseline;
+  font-size: 14.5px;
+}
+
+.podium-pos {
+  color: var(--ink-faint);
+  font-variant-numeric: tabular-nums;
+}
+
+.podium-name {
+  font-weight: 600;
+}
+
+.podium-univ {
+  font-size: 13.5px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.podium-score {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.paper {
+  margin: 44px 0 0;
+}
+
+.paper-head {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 10px;
+  margin-bottom: 18px;
+}
+
+.paper-head h2 {
+  font-size: 22px;
+}
+
+.paper-head span {
+  font-size: 13.5px;
+}
+
+.problem-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  /* minmax(0,…) stops an unbreakable inline formula from widening the track. */
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+}
+
+.problem-item {
+  padding: 18px 20px 20px;
+  min-width: 0;
+}
+
+.problem-item-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.problem-item-title {
+  font-family: Georgia, serif;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.problem-item-title:hover {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* The problem's own name, where the competition titles them. Weighted down so
+   it reads as a subtitle beside the "Problem C" that owns the line. */
+.problem-item-name,
+.browse-id-name {
+  font-weight: 400;
+  color: var(--ink-soft);
+}
+
+.problem-title-name {
+  font-weight: 400;
+  color: var(--ink-soft);
+}
+
+.problem-item-tags {
+  display: flex;
+  gap: 6px;
+}
+
+/* ---------- problem page ---------- */
+
+.problem-head {
+  margin-bottom: 24px;
+}
+
+.meta-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.statement {
+  padding: 20px 22px 24px;
+  margin-bottom: 18px;
+}
+
+.block-head {
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  font-family: inherit;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+
+.solution-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 4px;
+}
+
+.solution-head .block-head {
+  margin-bottom: 0;
+}
+
+.solution-teaser {
+  margin: 14px 0 0;
+  font-size: 14.5px;
+}
+
+.proposer {
+  margin: 0 0 8px;
+}
+
+.warn {
+  border-left: 3px solid var(--accent);
+  padding-left: 12px;
+}
+
+.prevnext {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 36px;
+}
+
+.prevnext-link {
+  padding: 12px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 14.5px;
+  min-width: 160px;
+}
+
+.prevnext-link:hover {
+  border-color: var(--accent);
+}
+
+.prevnext-next {
+  text-align: right;
+  margin-left: auto;
+}
+
+/* ---------- browse ---------- */
+
+.filters {
+  padding: 18px 20px;
+  display: grid;
+  gap: 12px;
+  margin: 20px 0 22px;
+}
+
+.filter-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.filter-label {
+  font-size: 11.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  font-weight: 600;
+  width: 54px;
+}
+
+.chip {
+  border: 1px solid var(--line);
+  background: var(--panel-2);
+  color: var(--ink-soft);
+  border-radius: 999px;
+  padding: 4px 13px;
+  font: inherit;
+  font-size: 13.5px;
+  cursor: pointer;
+}
+
+.chip:hover {
+  color: var(--ink);
+  border-color: var(--ink-faint);
+}
+
+.chip-on {
+  background: var(--ink);
+  color: var(--bg);
+  border-color: var(--ink);
+}
+
+.chip-clear {
+  justify-self: start;
+  border-style: dashed;
+  background: transparent;
+}
+
+.result-count {
+  font-size: 14px;
+  margin: 0 0 14px;
+}
+
+.browse-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 12px;
+}
+
+.browse-item {
+  display: block;
+  padding: 15px 17px;
+  height: 100%;
+  transition: border-color 0.15s ease;
+}
+
+.browse-item:hover {
+  border-color: var(--accent);
+}
+
+.browse-item-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 7px;
+}
+
+.browse-id {
+  font-family: Georgia, serif;
+  font-size: 14.5px;
+  font-weight: 600;
+}
+
+.browse-preview {
+  margin: 0;
+  font-size: 14px;
+  color: var(--ink-soft);
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.empty {
+  margin-top: 30px;
+  max-width: 56ch;
+}
+
+/* ---------- contestant / university search ---------- */
+
+.people-search {
+  padding: 18px 20px 16px;
+  margin: 22px 0 26px;
+}
+
+.people-label {
+  width: auto;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.people-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.people-row input {
+  flex: 1;
+  min-width: 0;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--ink);
+  border-radius: 8px;
+  padding: 11px 14px;
+  font: inherit;
+  font-size: 15px;
+}
+
+.people-row input:focus {
+  outline: 2px solid color-mix(in srgb, var(--accent) 45%, transparent);
+  outline-offset: 1px;
+  border-color: transparent;
+}
+
+.people-hint {
+  margin: 10px 0 0;
+}
+
+.sub-head .count {
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.uni-list {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 10px;
+}
+
+.uni-row {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  width: 100%;
+  min-width: 0;
+  text-align: left;
+  padding: 14px 16px;
+  font: inherit;
+  cursor: pointer;
+  transition: border-color 0.15s ease;
+}
+
+.uni-row:hover {
+  border-color: var(--accent);
+}
+
+.uni-name {
+  font-family: Georgia, serif;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.uni-meta,
+.uni-best {
+  display: block;
+}
+
+.linkish {
+  border: 0;
+  background: none;
+  padding: 0;
+  font: inherit;
+  color: var(--accent);
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* A plain textual "back" link that sits above a heading rather than floating
+   in the header row as a button would. */
+.back-link {
+  display: inline-block;
+  margin-bottom: 12px;
+  font-size: 14px;
+  border: 0;
+  background: none;
+  padding: 0;
+  font-family: inherit;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+
+.back-link:hover {
+  color: var(--accent);
+}
+
+/* ---------- contestant profile ---------- */
+
+.namelink {
+  border: 0;
+  background: none;
+  padding: 0;
+  font: inherit;
+  font-weight: 600;
+  color: var(--ink);
+  cursor: pointer;
+  text-align: left;
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 3px;
+}
+
+.namelink:hover {
+  color: var(--accent);
+  text-decoration-color: currentColor;
+}
+
+.unilink {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 3px;
+}
+
+.unilink:hover {
+  color: var(--accent);
+  text-decoration-color: currentColor;
+}
+
+/* Search hits carry every university and every edition a contestant is on file
+   for, so both cells wrap instead of stretching the table. Each entry is its
+   own chip: a wrapped list needs no separators, which would otherwise strand a
+   dot at the start of a line. */
+.cell-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  max-width: 36ch;
+}
+
+.cell-unis > li {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 2px 9px;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+
+.cell-years {
+  max-width: 22ch;
+}
+
+.pill-link {
+  transition:
+    border-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.pill-link:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* Some institutions are spelled out in full ("Faculty of Computer Science of
+   Higher School of Economics") and would otherwise set the table's width. */
+.uni-cell {
+  max-width: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* A scoreboard runs to 16 columns, so it is worth buying back the horizontal
+   padding to keep the prize column on screen at laptop widths. */
+.results-table th,
+.results-table td {
+  padding-left: 9px;
+  padding-right: 9px;
+}
+
+.prize-gift {
+  display: block;
+  margin-top: 3px;
+  font-size: 11.5px;
+  color: var(--ink-faint);
+  max-width: 150px;
+}
+
+.profile-stats {
+  margin: 18px 0 26px;
+  padding: 0;
+  gap: 8px 34px;
+}
+
+.profile-stats dd {
+  font-size: 26px;
+}
+
+.stat-of {
+  font-size: 15px;
+  color: var(--ink-faint);
+  font-weight: 400;
+}
+
+.entry {
+  padding: 16px 20px 18px;
+  margin-bottom: 12px;
+}
+
+.entry-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.entry-year {
+  font-family: Georgia, serif;
+  font-size: 19px;
+  font-weight: 600;
+}
+
+.entry-year:hover {
+  color: var(--accent);
+}
+
+.entry-tags {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.entry-uni {
+  margin: 4px 0 12px;
+}
+
+.scorestrip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.scorecell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  min-width: 46px;
+  padding: 5px 7px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--panel-2);
+}
+
+a.scorecell:hover {
+  border-color: var(--accent);
+}
+
+.scorecell-n {
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.scorecell-v {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--ink);
+}
+
+.scorecell.full .scorecell-v {
+  color: var(--accent);
+}
+
+.scorecell.zero .scorecell-v {
+  color: var(--ink-faint);
+  font-weight: 400;
+}
+
+.scorecell-day {
+  min-width: 74px;
+}
+
+.profile-caveat {
+  margin-top: 22px;
+  border-left: 3px solid var(--line);
+  padding-left: 12px;
+  max-width: 70ch;
+}
+
+/* ---------- teams, notes, prose ---------- */
+
+.team-list {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.team-row {
+  display: grid;
+  grid-template-columns: 40px 1fr auto;
+  gap: 14px;
+  align-items: center;
+  padding: 13px 18px;
+}
+
+.team-rank {
+  font-family: Georgia, serif;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--ink-faint);
+  text-align: right;
+}
+
+.team-body h3 {
+  font-size: 16px;
+  margin-bottom: 3px;
+}
+
+.team-body p {
+  margin: 0;
+}
+
+.team-score {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+/* Team-scored standings (ICPC): the score cell stacks solved / penalty, and the
+   rank cell carries a medal ring where the team placed. */
+.team-score {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  line-height: 1.25;
+}
+
+.team-solved {
+  font-size: 18px;
+}
+
+.team-penalty {
+  font-weight: 400;
+}
+
+.team-nick,
+.podium-nick,
+.entry-team {
+  font-weight: 400;
+}
+
+.team-prize {
+  margin: 6px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+/* Gold / silver / bronze rings on the rank badge – the three ICPC medal bands.
+   These carry their own light/dark values because a medal is a fixed colour,
+   not a themeable surface. */
+.medal-gold {
+  color: #6b4a06;
+  background: #f6e2b8;
+  border-radius: 8px;
+  padding: 0 8px;
+}
+.medal-silver {
+  color: #4a4f57;
+  background: #e4e7ea;
+  border-radius: 8px;
+  padding: 0 8px;
+}
+.medal-bronze {
+  color: #6b4224;
+  background: #eed9c4;
+  border-radius: 8px;
+  padding: 0 8px;
+}
+
+.note {
+  padding: 20px 24px;
+  margin-top: 26px;
+}
+
+.note h3 {
+  font-size: 17px;
+  margin-bottom: 8px;
+}
+
+.note p {
+  margin: 0 0 8px;
+  font-size: 14.5px;
+}
+
+.note code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 13px;
+  background: var(--panel-2);
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+
+.link-list {
+  margin: 8px 0 0;
+  padding-left: 18px;
+  font-size: 14.5px;
+}
+
+.source-note {
+  margin-top: 30px;
+}
+
+.sample-list {
+  display: grid;
+  gap: 14px;
+}
+
+.sample {
+  padding: 16px 20px 18px;
+}
+
+.sample-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.sample-title {
+  font-family: Georgia, serif;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.sample-title:hover {
+  color: var(--accent);
+}
+
+.prose h2 {
+  font-size: 21px;
+  margin: 34px 0 10px;
+}
+
+.prose p,
+.prose li {
+  font-size: 16px;
+  color: var(--ink-soft);
+  max-width: 70ch;
+}
+
+.prose a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.prose ul {
+  padding-left: 20px;
+}
+
+.prose li {
+  margin-bottom: 8px;
+}
+
+@media (max-width: 720px) {
+  .comp-row {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .podium li {
+    grid-template-columns: 22px 1fr auto;
+  }
+  .podium-univ {
+    display: none;
+  }
+  .team-row {
+    grid-template-columns: 30px 1fr;
+  }
+  .team-score {
+    grid-column: 2;
+  }
+  .stats {
+    gap: 8px 26px;
+  }
+  .stats dd {
+    font-size: 24px;
+  }
+  .prevnext-link {
+    min-width: 0;
+  }
+}

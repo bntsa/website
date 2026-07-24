@@ -7,10 +7,10 @@ export interface Project {
 
 export const PROJECTS: Project[] = [
   {
-    title: "Olympiad Profile Database",
+    title: "UniComp",
     blurb:
-      "Look up results from international science olympiads, currently supports the IMO and IOI.",
-    href: "/db/",
+      "An archive of problems, with official solutions and standings from university-level competitions – the IMC and the ICPC World Finals.",
+    href: "/unicomp/",
     tag: "Live",
   },
   {

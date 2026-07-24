@@ -1,40 +1,24 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
 import "@/app/globals.css";
 import AdminBar from "@/app/db/components/AdminBar";
-
-
-const geistSans = Geist({
-    variable: "--font-geist-sans",
-    subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-    variable: "--font-geist-mono",
-    subsets: ["latin"],
-});
 
 export const metadata: Metadata = {
     title: "Admin Panel",
     description: "Add Results",
 };
 
-export default function RootLayout({
-                                       children,
-                                   }: Readonly<{
+// Nested under the site-wide root layout (app/layout.tsx), which already renders
+// <html>/<body> with the Geist fonts. Returning a fragment avoids a second
+// hoisted <body> and the hydration mismatch it caused.
+export default function AdminLayout({
+                                        children,
+                                    }: Readonly<{
     children: React.ReactNode;
 }>) {
-
-
     return (
-
-        <html lang="en">
-        <body className={`antialiased`}>
-
-        {children}
-        <AdminBar/>
-        </body>
-
-        </html>
+        <>
+            {children}
+            <AdminBar/>
+        </>
     );
 }

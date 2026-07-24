@@ -23,7 +23,7 @@ export default function OceanSection() {
   const raysOpacity = useTransform(p, [0.08, 0.3], [0, 1]);
 
   return (
-    <section ref={ref} className={styles.ocean}>
+    <section ref={ref} id="creations" className={styles.ocean}>
       <motion.div className={styles.depth} style={{ opacity: depth }} aria-hidden="true" />
       <motion.div className={styles.rays} style={{ opacity: raysOpacity }} aria-hidden="true">
         <span />

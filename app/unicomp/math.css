@@ -1,0 +1,150 @@
+/* Typography for transcribed problems. The body text is set in a serif to sit
+   comfortably next to KaTeX's Computer Modern maths. */
+
+.mathtext {
+  font-family: Georgia, "Iowan Old Style", "Times New Roman", serif;
+  font-size: 17px;
+  line-height: 1.62;
+  color: var(--ink);
+}
+
+.mathtext > *:first-child {
+  margin-top: 0;
+}
+
+.mathtext > *:last-child {
+  margin-bottom: 0;
+}
+
+.mathtext p {
+  margin: 0 0 0.85em;
+}
+
+/* A long inline formula cannot be broken across lines, so on a narrow screen
+   let the paragraph scroll rather than widen the card around it. */
+.mathtext p,
+.mathtext li {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.mathtext ul,
+.mathtext ol {
+  margin: 0 0 0.85em;
+  padding-left: 1.6em;
+}
+
+.mathtext li {
+  margin-bottom: 0.3em;
+}
+
+.mathtext li > p {
+  margin-bottom: 0.4em;
+}
+
+/* Section headings inside a statement – "Input", "Output", "Interaction". */
+.mathtext h3 {
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: 12px;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  margin: 1.6em 0 0.6em;
+}
+
+/* A figure lifted from the paper. Unlike the black-ink crops it keeps its own
+   colours, so it carries a white card of its own rather than being inverted. */
+.mathtext img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 1.1em auto;
+  padding: 10px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+/* Sample input and output are literal text: fixed pitch, and scrolled rather
+   than wrapped, because a wrapped line is a different line. */
+.mathtext pre {
+  margin: 0 0 0.9em;
+  padding: 12px 14px;
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow-x: auto;
+}
+
+.mathtext pre code,
+.mathtext code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.mathtext em {
+  font-style: italic;
+}
+
+.mathtext strong {
+  font-weight: 700;
+}
+
+.mathtext hr {
+  border: none;
+  border-top: 1px solid var(--line);
+  margin: 1.4em 0;
+}
+
+.mathtext blockquote {
+  margin: 0 0 0.85em;
+  padding-left: 14px;
+  border-left: 2px solid var(--line);
+  color: var(--ink-soft);
+}
+
+/* KaTeX ------------------------------------------------------------------ */
+
+.mathtext .katex {
+  font-size: 1.05em;
+}
+
+/* Display maths can be wider than the column; let it scroll on its own rather
+   than pushing the page sideways. CSS will not let one axis scroll while the
+   other stays visible, so the vertical padding is what keeps tall constructs
+   -- root indices, stacked limits, nested fractions -- from being clipped. */
+.mathtext .katex-display {
+  margin: 0.35em 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.75em 0 0.7em;
+}
+
+.mathtext .katex-display > .katex {
+  white-space: normal;
+}
+
+/* KaTeX draws rules and delimiters with borders and background colours that
+   are black by default; inherit so dark mode works without a filter. */
+.mathtext .katex .frac-line,
+.mathtext .katex .overline .overline-line,
+.mathtext .katex .underline .underline-line,
+.mathtext .katex .hline,
+.mathtext .katex .hdashline,
+.mathtext .katex .rule {
+  border-color: currentColor;
+  background: currentColor;
+}
+
+.mathtext .katex .tag {
+  color: var(--ink-faint);
+}
+
+@media (max-width: 640px) {
+  .mathtext {
+    font-size: 16px;
+  }
+}

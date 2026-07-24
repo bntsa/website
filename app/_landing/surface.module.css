@@ -579,8 +579,15 @@
     gap: 2px;
     color: var(--foam);
     z-index: 10;
-    pointer-events: none;
+    /* Base centering so it stays put when the bob animation is disabled
+       (e.g. reduced-motion); the animation also carries translateX(-50%). */
+    transform: translateX(-50%);
+    cursor: pointer;
     animation: hintBob 2.2s ease-in-out infinite;
+}
+
+.hint:hover {
+    color: #fff;
 }
 
 .hintLabel {

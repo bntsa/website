@@ -147,9 +147,9 @@ export default function SurfaceHero() {
 
       <h1 className={styles.title}>bentsa.eu</h1>
 
-      <div className={styles.hint} aria-hidden="true">
+      <a className={styles.hint} href="#creations" aria-label="Scroll to my projects">
         <Chevron className={styles.chevron} />
-      </div>
+      </a>
     </section>
   );
 }

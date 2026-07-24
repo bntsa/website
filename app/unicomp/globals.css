@@ -1,0 +1,315 @@
+:root {
+  --bg: #fbfaf8;
+  --panel: #ffffff;
+  --panel-2: #f4f2ee;
+  --ink: #1a1a1a;
+  --ink-soft: #55524d;
+  --ink-faint: #8a857e;
+  --line: #e2ded7;
+  --accent: #7b1e1e;
+  --accent-soft: #f0e5e5;
+  --shadow: 0 1px 2px rgba(20, 18, 14, 0.05), 0 8px 24px rgba(20, 18, 14, 0.04);
+  --radius: 10px;
+  --figure-filter: none;
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --bg: #14140f;
+  --panel: #1c1c17;
+  --panel-2: #232320;
+  --ink: #ece9e2;
+  --ink-soft: #b4afa5;
+  --ink-faint: #837e74;
+  --line: #302f29;
+  --accent: #d98b7a;
+  --accent-soft: #2c211e;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.25);
+  /* Problem crops are black ink on transparent paper: invert for dark mode. */
+  --figure-filter: invert(1) brightness(1.06);
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  padding: 0;
+  margin: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: Georgia, "Iowan Old Style", "Times New Roman", serif;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.wrap {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.wrap-narrow {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Scoreboards carry ~14 columns; prose width would cut the prize column off. */
+.wrap-wide {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ---------- header ---------- */
+
+.site-header {
+  border-bottom: 1px solid var(--line);
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(8px);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.site-header .wrap {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  height: 62px;
+}
+
+.brand {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.brand .sigma {
+  color: var(--accent);
+  font-size: 22px;
+}
+
+.nav {
+  display: flex;
+  gap: 22px;
+  font-size: 14.5px;
+  color: var(--ink-soft);
+  margin-left: auto;
+  align-items: center;
+}
+
+.nav a:hover {
+  color: var(--ink);
+}
+
+/* Return to the main bentsa.eu site — pinned to the header's top-left corner,
+   outside the centred .wrap. Absolute so it never adds to the header height.
+   Matches the Amoebae project's plain accent-text back link. */
+.home-link {
+  position: absolute;
+  left: 24px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.9rem;
+  white-space: nowrap;
+  z-index: 1;
+}
+
+.home-link:hover {
+  text-decoration: underline;
+}
+
+/* On wide screens the centred .wrap leaves a wide left margin, so the corner
+   link has room. Once the wrap fills the width its content would slide under
+   the link, so reserve space for it. */
+@media (max-width: 1200px) {
+  .site-header .wrap {
+    padding-left: 116px;
+  }
+}
+
+.nav a.active {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.theme-btn {
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--ink-soft);
+  border-radius: 999px;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  font-size: 14px;
+  padding: 0;
+}
+
+.theme-btn:hover {
+  color: var(--ink);
+  border-color: var(--ink-faint);
+}
+
+/* ---------- generic pieces ---------- */
+
+.eyebrow {
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  font-weight: 600;
+}
+
+.muted {
+  color: var(--ink-soft);
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.pill {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  font-size: 12.5px;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+
+.pill-accent {
+  background: var(--accent-soft);
+  border-color: transparent;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.breadcrumb {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 13.5px;
+  color: var(--ink-faint);
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+
+.breadcrumb a:hover {
+  color: var(--ink);
+  text-decoration: underline;
+}
+
+/* ---------- problem figure ---------- */
+
+.figure {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 2px 0;
+}
+
+.figure img {
+  display: block;
+  height: auto;
+  max-width: 100%;
+  min-width: 0;
+  filter: var(--figure-filter);
+}
+
+.figure-fallback {
+  white-space: pre-wrap;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+
+/* ---------- footer ---------- */
+
+.site-footer {
+  border-top: 1px solid var(--line);
+  margin-top: 72px;
+  padding: 28px 0 48px;
+  font-size: 13.5px;
+  color: var(--ink-faint);
+}
+
+.site-footer a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.site-footer a:hover {
+  color: var(--ink);
+}
+
+@media (max-width: 700px) {
+  .wrap,
+  .wrap-narrow {
+    padding: 0 16px;
+  }
+  /* Too narrow to pin the link beside the content: let it sit on its own row
+     at the top-left and drop the reserved inset so the nav isn't indented. */
+  .home-link {
+    position: static;
+    transform: none;
+    display: block;
+    padding: 10px 16px 0;
+  }
+  /* Brand and nav stack rather than squeezing off the right edge. */
+  .site-header .wrap {
+    height: auto;
+    flex-wrap: wrap;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    gap: 4px 14px;
+    padding-left: 16px;
+  }
+  .nav {
+    gap: 15px;
+    font-size: 13.5px;
+    width: 100%;
+    justify-content: space-between;
+  }
+  .brand {
+    font-size: 17px;
+  }
+}

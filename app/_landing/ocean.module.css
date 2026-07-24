@@ -120,6 +120,10 @@
 }
 
 .oceanTitle {
+    /* Sit above the scroll-driven .depth overlay (like .cards) so the darkening
+       gradient no longer washes the title out as you descend. */
+    position: relative;
+    z-index: 2;
     margin: 0 auto 6vh;
     text-align: center;
     font-family: var(--font-display), var(--font-geist-sans), sans-serif;
