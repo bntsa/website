@@ -15,11 +15,26 @@ import SearchLauncher from "@/components/SearchLauncher";
 
 const SAMPLES = ["imc-2025-d1-p1", "imc-1997-d1-p3", "imc-2016-d2-p2"];
 
+/** Cards the "Recent editions" row can show. Kept to the widest breakpoint's
+ *  column count — CSS hides the tail at narrower widths, so rendering more
+ *  would only ever ship markup nobody sees. */
+const RECENT_EDITIONS = 5;
+
 export default function Home() {
-  // The landing page profiles one competition; the rest of the site reads the
-  // whole list. Whichever is first in `COMPETITIONS` gets the spotlight.
-  const featured = COMPETITIONS[0];
-  const years = yearsFor(featured.slug);
+  // Newest editions across every competition rather than one, so the row shows
+  // what was actually added last. Ties break on the order in COMPETITIONS,
+  // which interleaves the two while both run to the same year.
+  const recent = COMPETITIONS.flatMap((c) =>
+    yearsFor(c.slug).map((year) => ({
+      competition: c,
+      year,
+      edition: c.editions.find((e) => e.year === year)!,
+      problems: PROBLEMS.filter((p) => p.competition === c.slug && p.year === year)
+        .length,
+    })),
+  )
+    .sort((a, b) => b.year - a.year)
+    .slice(0, RECENT_EDITIONS);
   const rankedRows = COMPETITIONS.reduce(
     (n, c) =>
       n +
@@ -119,30 +134,27 @@ export default function Home() {
       <section className="wrap section">
         <div className="section-head">
           <h2>Recent editions</h2>
-          <Link href={`/unicomp/competitions/${featured.slug}`} className="more">
-            All {featured.editions.length} editions →
+          <Link href="/unicomp/competitions" className="more">
+            All {COMPETITIONS.reduce((n, c) => n + c.editions.length, 0)} editions →
           </Link>
         </div>
         <div className="year-grid">
-          {years.slice(0, 8).map((year) => {
-            const e = featured.editions.find((x) => x.year === year)!;
-            const count = PROBLEMS.filter(
-              (p) => p.competition === featured.slug && p.year === year,
-            ).length;
-            return (
-              <Link
-                key={year}
-                href={`/unicomp/competitions/${featured.slug}/${year}`}
-                className="card year-card"
-              >
+          {recent.map(({ competition: c, year, edition, problems }) => (
+            <Link
+              key={`${c.slug}-${year}`}
+              href={`/unicomp/competitions/${c.slug}/${year}`}
+              className="card year-card"
+            >
+              <span className="year-card-top">
+                <span className="comp-tag comp-tag-sm">{c.shortName}</span>
                 <span className="year-num">{year}</span>
-                <span className="muted year-sub">
-                  {ordinal(e.edition)} {featured.shortName} · {venue(e)}
-                </span>
-                <span className="muted year-sub">{count} problems</span>
-              </Link>
-            );
-          })}
+              </span>
+              <span className="muted year-sub">
+                {ordinal(edition.edition)} · {venue(edition)}
+              </span>
+              <span className="muted year-sub">{problems} problems</span>
+            </Link>
+          ))}
         </div>
       </section>
 

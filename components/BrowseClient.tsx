@@ -66,6 +66,10 @@ export default function BrowseClient({
         <input
           className="filter-search"
           type="search"
+          // Firefox restores field values on back/forward before React
+          // hydrates, which desynchronises this controlled input from the
+          // server-rendered value. The state is restored from the URL anyway.
+          autoComplete="off"
           value={q}
           onChange={(e) => update(e.target.value)}
           placeholder="Search statements – e.g. “symmetric matrix”, “convex”, “prime”"

@@ -107,30 +107,86 @@ export function Sailboat({ className }: DecorProps) {
   );
 }
 
-export function BannerPlane({ className }: DecorProps) {
+/**
+ * Little prop plane towing a banner, nose to the LEFT. Drawn as a proper
+ * fuselage — tapered tail, cockpit glass, cowling, striped tail fin and a
+ * spinning prop — rather than the plain ellipse it used to be. The propeller
+ * and the banner carry global class names so surface.module.css can spin one
+ * and swap the other.
+ */
+export function BannerPlane({
+  className,
+  text = "this is a plane",
+}: DecorProps & { text?: string }) {
   return (
-    <svg className={className} viewBox="0 0 300 64" aria-hidden="true">
-      {/* banner */}
-      <rect x="112" y="17" width="182" height="30" rx="6" fill="var(--foam)" stroke="var(--ink)" strokeWidth="4" />
+    <svg className={className} viewBox="0 0 300 74" aria-hidden="true">
+      {/* --- banner, towed behind --- */}
+      <path d="M116 20 L294 17 L294 53 L116 50 Z" fill="var(--foam)" stroke="var(--ink)" strokeWidth="4" strokeLinejoin="round" />
+      {/* pennant tail so the banner reads as cloth, not a box */}
+      <path d="M294 17 L282 35 L294 53 Z" fill="var(--coral)" stroke="var(--ink)" strokeWidth="4" strokeLinejoin="round" />
       <text
-        x="203"
-        y="39"
+        className="planeBannerText"
+        x="200"
+        y="42"
         textAnchor="middle"
         fontSize="19"
         fontWeight="700"
         fill="var(--ink)"
         fontFamily="var(--font-display), sans-serif"
       >
-        this is a plane
+        {text}
       </text>
-      {/* tow rope */}
-      <path d="M84 32 L112 32" stroke="var(--ink)" strokeWidth="3" />
-      {/* plane, nose to the left */}
-      <path d="M76 26 L92 13 L86 30 Z" fill="var(--accent)" stroke="var(--ink)" strokeWidth="3.5" strokeLinejoin="round" />
-      <ellipse cx="52" cy="32" rx="34" ry="12" fill="var(--accent)" stroke="var(--ink)" strokeWidth="4" />
-      <path d="M46 36 L30 54 L62 41 Z" fill="var(--band-3)" stroke="var(--ink)" strokeWidth="3.5" strokeLinejoin="round" />
-      <circle cx="33" cy="29" r="5" fill="var(--sky)" stroke="var(--ink)" strokeWidth="3" />
-      <path d="M17 21 L15 43" stroke="var(--ink)" strokeWidth="4" strokeLinecap="round" />
+
+      {/* tow rope, sagging slightly under the banner's weight */}
+      <path d="M96 37 Q106 41 116 35" fill="none" stroke="var(--ink)" strokeWidth="2.5" strokeLinecap="round" />
+
+      {/* --- tail --- */}
+      {/* fin, raked back */}
+      <path d="M88 34 L104 8 L112 10 L106 36 Z" fill="var(--coral)" stroke="var(--ink)" strokeWidth="3.5" strokeLinejoin="round" />
+      <path d="M97 20 L110 22" stroke="var(--ink)" strokeWidth="2.5" strokeLinecap="round" />
+      {/* tailplane */}
+      <path d="M92 36 L114 40 L92 44 Z" fill="var(--band-3)" stroke="var(--ink)" strokeWidth="3" strokeLinejoin="round" />
+
+      {/* --- fuselage: blunt nose, tapering to the tail --- */}
+      <path
+        d="M22 37 Q22 22 44 20 L92 26 Q106 30 106 37 Q106 44 92 48 L44 54 Q22 52 22 37 Z"
+        fill="var(--accent)"
+        stroke="var(--ink)"
+        strokeWidth="4"
+        strokeLinejoin="round"
+      />
+      {/* belly stripe */}
+      <path d="M30 47 Q60 54 96 45" fill="none" stroke="var(--ink)" strokeWidth="2.5" strokeLinecap="round" opacity="0.35" />
+
+      {/* --- wing, swept down and back from the far side --- */}
+      <path d="M52 42 L34 66 L78 52 Z" fill="var(--band-3)" stroke="var(--ink)" strokeWidth="3.5" strokeLinejoin="round" />
+
+      {/* --- cockpit --- */}
+      <path d="M34 26 Q48 23 54 27 L52 35 L33 35 Z" fill="var(--sky)" stroke="var(--ink)" strokeWidth="3" strokeLinejoin="round" />
+      <path d="M44 24.5 L44 35" stroke="var(--ink)" strokeWidth="2" />
+
+      {/* --- nose cowling + spinning prop --- */}
+      <path d="M22 27 Q14 30 14 37 Q14 44 22 47 Z" fill="var(--gold)" stroke="var(--ink)" strokeWidth="3.5" strokeLinejoin="round" />
+      <g className="planeProp" style={{ transformOrigin: "11px 37px" }}>
+        <ellipse cx="11" cy="37" rx="3" ry="20" fill="var(--ink)" opacity="0.28" />
+        <path d="M11 17 L11 57" stroke="var(--ink)" strokeWidth="3.5" strokeLinecap="round" />
+      </g>
+      <circle cx="11" cy="37" r="3.2" fill="var(--ink)" />
+    </svg>
+  );
+}
+
+/** Puff left behind when something is swatted out of the sky. */
+export function Poof({ className }: DecorProps) {
+  return (
+    <svg className={className} viewBox="0 0 64 64" aria-hidden="true">
+      <g fill="var(--foam)" stroke="var(--ink)" strokeWidth="3">
+        <circle cx="32" cy="32" r="13" />
+        <circle cx="17" cy="26" r="9" />
+        <circle cx="47" cy="27" r="8.5" />
+        <circle cx="23" cy="44" r="8" />
+        <circle cx="43" cy="43" r="9.5" />
+      </g>
     </svg>
   );
 }

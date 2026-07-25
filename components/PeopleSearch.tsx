@@ -5,9 +5,11 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { CompetitionLabel } from "@/lib/competitions";
 import {
+  dayTotal,
   foldIndex,
   isTeamEntry,
   profileFor,
+  scoresByDay,
   rosterFor,
   rosterForQuery,
   searchPeople,
@@ -122,6 +124,7 @@ export default function PeopleSearch({
           <input
             id="people-q"
             type="search"
+            autoComplete="off"
             value={q}
             onChange={(e) => {
               setQ(e.target.value);
@@ -316,17 +319,17 @@ function ProfileView({
 
       <dl className="stats profile-stats">
         <div>
-          <dt>Editions</dt>
+          <dt>Participations</dt>
           <dd>{editions}</dd>
         </div>
         {profile.individual ? (
           <>
             <div>
-              <dt>Best score</dt>
+              <dt>Best IMC score</dt>
               <dd>{profile.individual.bestTotal}</dd>
             </div>
             <div>
-              <dt>Best finish</dt>
+              <dt>Best IMC finish</dt>
               <dd>{profile.individual.bestFinish}</dd>
             </div>
           </>
@@ -334,11 +337,11 @@ function ProfileView({
         {profile.team ? (
           <>
             <div>
-              <dt>Best team rank</dt>
+              <dt>Best ICPC team rank</dt>
               <dd>{profile.team.bestRank}</dd>
             </div>
             <div>
-              <dt>Medals</dt>
+              <dt>ICPC Medals</dt>
               <dd>{profile.team.medals}</dd>
             </div>
           </>
@@ -347,19 +350,11 @@ function ProfileView({
           <dt>Ranked prizes</dt>
           <dd>{profile.rankedPrizes}</dd>
         </div>
-        {profile.individual ? (
-          <div>
-            <dt>Problems solved</dt>
-            <dd>
-              {profile.individual.perfectProblems}
-              <span className="stat-of">/{profile.individual.problemsAttempted}</span>
-            </dd>
-          </div>
-        ) : null}
       </dl>
 
       {profile.entries.map((e) => {
         const team = isTeamEntry(e);
+        const days = scoresByDay(e);
         return (
         <article
           key={`${e.competition}-${e.year}-${e.pos}`}
@@ -391,41 +386,65 @@ function ProfileView({
             {team && e.team ? <span className="entry-team"> · {e.team}</span> : null}
           </p>
 
-          {e.scores.length ? (
-            <div className="scorestrip">
-              {e.scores.map((s, i) => {
-                const cls = `scorecell ${
-                  s === 10 ? "full" : s === 0 || s === null ? "zero" : ""
-                }`;
-                const body = (
-                  <>
-                    <span className="scorecell-n">P{i + 1}</span>
-                    <span className="scorecell-v">{s ?? "–"}</span>
-                  </>
-                );
-                const slug = e.problemSlugs?.[i];
-                return slug ? (
-                  <Link
-                    key={i}
-                    href={`/unicomp/problems/${slug}`}
-                    className={cls}
-                    title={`Problem ${i + 1} – open the statement`}
-                  >
-                    {body}
-                  </Link>
-                ) : (
-                  <span key={i} className={cls}>
-                    {body}
-                  </span>
+          {days.length ? (
+            <div className="scoredays">
+              {days.map((d) => {
+                const subtotal = dayTotal(e, d.day);
+                return (
+                  <div className="scoreday" key={d.day ?? d.offset}>
+                    {/* A single paper needs no caption; it would label the only row. */}
+                    {days.length > 1 && d.day !== null ? (
+                      <p className="scoreday-label">
+                        Day {d.day}
+                        {subtotal !== null ? (
+                          <span className="scoreday-total"> · {subtotal} pts</span>
+                        ) : null}
+                      </p>
+                    ) : null}
+                    <div className="scorestrip">
+                      {d.scores.map((s, j) => {
+                        const i = d.offset + j;
+                        const cls = `scorecell ${
+                          s === 10 ? "full" : s === 0 || s === null ? "zero" : ""
+                        }`;
+                        const body = (
+                          <>
+                            <span className="scorecell-n">P{i + 1}</span>
+                            <span className="scorecell-v">{s ?? "–"}</span>
+                          </>
+                        );
+                        const slug = e.problemSlugs?.[i];
+                        return slug ? (
+                          <Link
+                            key={i}
+                            href={`/unicomp/problems/${slug}`}
+                            className={cls}
+                            title={`Problem ${i + 1} – open the statement`}
+                          >
+                            {body}
+                          </Link>
+                        ) : (
+                          <span key={i} className={cls}>
+                            {body}
+                          </span>
+                        );
+                      })}
+                    </div>
+                  </div>
                 );
               })}
-              {e.day1 !== null || e.day2 !== null ? (
-                <span className="scorecell scorecell-day">
-                  <span className="scorecell-n">Day 1 / 2</span>
-                  <span className="scorecell-v">
-                    {e.day1 ?? "–"} / {e.day2 ?? "–"}
+              {/* Only reached when the edition's problem slugs are unknown, so the
+                  marks could not be split — the paper subtotals still belong here. */}
+              {days.length === 1 &&
+              days[0].day === null &&
+              (e.day1 !== null || e.day2 !== null) ? (
+                <p className="scoreday-label">
+                  Day 1 · {e.day1 ?? "–"} pts
+                  <span className="scoreday-total">
+                    {" "}
+                    · Day 2 · {e.day2 ?? "–"} pts
                   </span>
-                </span>
+                </p>
               ) : null}
             </div>
           ) : null}

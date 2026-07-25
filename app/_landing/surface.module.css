@@ -127,6 +127,52 @@
     height: auto;
 }
 
+/* The bird itself is the button. It carries no chrome of its own — the hit
+   area is exactly the drawing, which is what makes swatting one feel aimed
+   rather than approximate. */
+.gullHit {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: none;
+    background: none;
+    transition: transform 0.12s ease;
+}
+
+.gullHit:not(:disabled):hover {
+    transform: scale(1.12);
+}
+
+.gullHit:focus-visible {
+    outline: 3px solid var(--foam);
+    outline-offset: 4px;
+    border-radius: 6px;
+}
+
+/* Swatted: the puff blooms and fades where the bird was. The track keeps
+   running underneath, so the gull returns further along its path. */
+.poof {
+    display: block;
+    width: 100%;
+    height: auto;
+    animation: poofOut 0.55s ease-out forwards;
+}
+
+@keyframes poofOut {
+    0% {
+        transform: scale(0.35) rotate(-12deg);
+        opacity: 0;
+    }
+    35% {
+        transform: scale(1.15) rotate(4deg);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(1.5) rotate(12deg);
+        opacity: 0;
+    }
+}
+
 /* wing flap: the wing groups are drawn raised and rotate down around the
    shoulder pivot (viewBox coords via transform-box: view-box). The far wing
    trails slightly for depth. */
@@ -268,16 +314,66 @@
     position: absolute;
     top: calc(13% + 140px);
     left: 0;
+    /* The track box stays put while the plane translates out of it, so left
+       unchecked it is an invisible click-catcher parked over the left of the
+       sky — right where the leftbound gulls end up. Only the plane itself
+       takes clicks; the wrappers let them through. */
+    pointer-events: none;
+}
+
+/* The crossing translate lives on a wrapper, not on the svg: the button has to
+   travel with the drawing, or the plane would fly away from its own hit area
+   and leave a clickable hole parked at the left edge of the sky. */
+.planeCross {
+    animation: planeCross 53s linear infinite;
 }
 
 .planeBob {
     animation: planeBobK 3s ease-in-out infinite;
 }
 
+/* Wraps the whole aircraft-and-banner so the roll spins the lot together.
+   The transform origin sits over the fuselage rather than the banner, so it
+   rolls about the plane and the banner whips around behind it. */
+.planeHit {
+    display: block;
+    padding: 0;
+    border: none;
+    background: none;
+    transform-origin: 15% 50%;
+    pointer-events: auto;
+}
+
+.planeHit:focus-visible {
+    outline: 3px solid var(--foam);
+    outline-offset: 6px;
+    border-radius: 8px;
+}
+
+.planeRolling {
+    animation: planeRoll 0.9s ease-in-out;
+}
+
+@keyframes planeRoll {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
 .plane {
     display: block;
     width: min(300px, 62vw);
-    animation: planeCross 53s linear infinite;
+}
+
+/* Prop disc: fast enough to blur into the ellipse drawn behind it. */
+.plane :global(.planeProp) {
+    animation: propSpin 0.16s linear infinite;
+}
+
+@keyframes propSpin {
+    to {
+        transform: rotateX(360deg);
+    }
 }
 
 @keyframes planeCross {

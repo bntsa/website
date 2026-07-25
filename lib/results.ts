@@ -75,6 +75,25 @@ export function prizeClass(prize: string): string {
   return "";
 }
 
+/**
+ * The same badge in the width a phone can spare. The full wording costs 166px
+ * of a 375px screen, which is most of the room the contestant's name needs.
+ * Only the ranked prizes shorten — anything unrecognised keeps its own words.
+ */
+export function prizeShort(prize: string): string {
+  const p = prize.toLowerCase();
+  if (p.includes("grand grand")) return "GGF";
+  if (p.includes("grand first")) return "GF";
+  if (p.includes("first")) return "1st";
+  if (p.includes("second")) return "2nd";
+  if (p.includes("third")) return "3rd";
+  if (p.includes("honou") || p.includes("honor")) return "HM";
+  if (p.includes("gold")) return "Gold";
+  if (p.includes("silver")) return "Silver";
+  if (p.includes("bronze")) return "Bronze";
+  return prize;
+}
+
 export function topThree(competition: string, year: number): IndividualRow[] {
   return resultsFor(competition, year)?.individual?.rows.slice(0, 3) ?? [];
 }

@@ -26,4 +26,15 @@
     background: var(--ocean-deep);
     /* clip (not hidden) keeps position:sticky working inside */
     overflow-x: clip;
+    cursor: var(--cursor-play);
+}
+
+/* Anything you can hit or follow locks the reticle on. Declared once here
+   rather than per-component so everything clickable on the page agrees. The
+   reticle stays over prose too — a text caret in the middle of the ocean would
+   break the illusion more than it helps. */
+.root a,
+.root button,
+.root [role="button"] {
+    cursor: var(--cursor-target);
 }

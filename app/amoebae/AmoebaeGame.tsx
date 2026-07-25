@@ -6,6 +6,7 @@ import {
   useMemo,
   useRef,
   useState,
+  useSyncExternalStore,
   type CSSProperties,
 } from "react";
 import styles from "./amoebae.module.css";
@@ -49,6 +50,11 @@ function parseDifficulty(d: string | null | undefined): Difficulty {
   return DIFFICULTIES.includes(d as Difficulty) ? (d as Difficulty) : "medium";
 }
 
+/** Reads `false` while server-rendering and `true` once hydrated; never changes after. */
+const neverChanges = () => () => {};
+const onClient = () => true;
+const onServer = () => false;
+
 function dailySeed(): string {
   const d = new Date();
   const mm = String(d.getMonth() + 1).padStart(2, "0");
@@ -69,6 +75,17 @@ export default function AmoebaeGame({ className }: { className?: string }) {
   const [copied, setCopied] = useState(false);
   const historyRef = useRef<{ v: number[]; no: number[] }[]>([]);
   const [historyLen, setHistoryLen] = useState(0);
+  /**
+   * Nothing below the header is server-rendered. The puzzle only exists once
+   * the client has generated it, so the server had nothing real to say about
+   * the game anyway — but it did emit the controls, and a `<select>` carries a
+   * `selected` option. Firefox restores form values on back/forward *before*
+   * React hydrates, so returning to a game that had been switched to, say,
+   * 9×9 left the DOM disagreeing with the server's 6×6 and React reported a
+   * hydration mismatch. Rendering the controls only after mount means there is
+   * no form state in the served HTML for the browser to restore over.
+   */
+  const mounted = useSyncExternalStore(neverChanges, onClient, onServer);
 
   const startGame = useCallback((n: number, diff: Difficulty, seed: string) => {
     setBusy(true);
@@ -340,7 +357,12 @@ export default function AmoebaeGame({ className }: { className?: string }) {
   const noteCols = Math.ceil(Math.sqrt(n));
 
   return (
-    <main className={className ? `${styles.root} ${className}` : styles.root}>
+    // `--n` lives on the root, not the board, because the number pad sizes its
+    // columns from it too.
+    <main
+      className={className ? `${styles.root} ${className}` : styles.root}
+      style={{ "--n": n } as CSSProperties}
+    >
       <header className={styles.header}>
         <a className={styles.home} href="/">
           ← bentsa.eu
@@ -349,53 +371,60 @@ export default function AmoebaeGame({ className }: { className?: string }) {
         <p className={styles.tagline}>Each row, column and region must contain distinct digits</p>
       </header>
 
+      {/* see `mounted` above — the controls are client-only on purpose */}
       <div className={styles.controls}>
-        <label className={styles.control}>
-          size
-          <select
-            className={styles.select}
-            value={size}
-            onChange={(e) => setSize(parseInt(e.target.value, 10))}
-          >
-            {SIZES.map((s) => (
-              <option key={s} value={s}>
-                {s}×{s}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label className={styles.control}>
-          difficulty
-          <select
-            className={styles.select}
-            value={difficulty}
-            onChange={(e) => setDifficulty(e.target.value as Difficulty)}
-          >
-            {DIFFICULTIES.map((d) => (
-              <option key={d} value={d}>
-                {d}
-              </option>
-            ))}
-          </select>
-        </label>
-        <button
-          className={styles.btn}
-          onClick={() => startGame(size, difficulty, randomSeedString())}
-          disabled={busy}
-        >
-          New puzzle
-        </button>
-        <button
-          className={styles.btnAlt}
-          onClick={() => startGame(size, difficulty, dailySeed())}
-          disabled={busy}
-          title="Same puzzle for everyone today (per size and difficulty)"
-        >
-          Daily
-        </button>
+        {mounted ? (
+          <>
+            <label className={styles.control}>
+              size
+              <select
+                className={styles.select}
+                autoComplete="off"
+                value={size}
+                onChange={(e) => setSize(parseInt(e.target.value, 10))}
+              >
+                {SIZES.map((s) => (
+                  <option key={s} value={s}>
+                    {s}×{s}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label className={styles.control}>
+              difficulty
+              <select
+                className={styles.select}
+                autoComplete="off"
+                value={difficulty}
+                onChange={(e) => setDifficulty(e.target.value as Difficulty)}
+              >
+                {DIFFICULTIES.map((d) => (
+                  <option key={d} value={d}>
+                    {d}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <button
+              className={styles.btn}
+              onClick={() => startGame(size, difficulty, randomSeedString())}
+              disabled={busy}
+            >
+              New puzzle
+            </button>
+            <button
+              className={styles.btnAlt}
+              onClick={() => startGame(size, difficulty, dailySeed())}
+              disabled={busy}
+              title="Same puzzle for everyone today (per size and difficulty)"
+            >
+              Daily
+            </button>
+          </>
+        ) : null}
       </div>
 
-      {puzzle && !busy ? (
+      {mounted && puzzle && !busy ? (
         <>
           <div className={styles.meta}>
             <span>
@@ -411,11 +440,7 @@ export default function AmoebaeGame({ className }: { className?: string }) {
           </div>
 
           <div className={styles.boardWrap}>
-            <div
-              className={styles.board}
-              style={{ "--n": n } as CSSProperties}
-              aria-label={`Amoebae board, ${n} by ${n}`}
-            >
+            <div className={styles.board} aria-label={`Amoebae board, ${n} by ${n}`}>
               {values.map((val, i) => {
                 const r = Math.floor(i / n);
                 const c = i % n;

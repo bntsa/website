@@ -70,6 +70,45 @@ export function isTeamEntry(c: Contestant): boolean {
   return c.scores.length === 0;
 }
 
+/** One paper's worth of an entry's marks. */
+export type ScoreDay = {
+  /** Day as the problem slugs record it; null when the edition's are unknown. */
+  day: number | null;
+  /** Index into `scores` of this paper's first mark, so labels stay P1…Pn. */
+  offset: number;
+  scores: (number | null)[];
+};
+
+/**
+ * Split an entry's marks into one group per paper. The day lives in the problem
+ * slug ("imc-2015-d2-p6"), which is the only per-column day information the
+ * index carries; the split is read off the slugs rather than assumed even,
+ * because 2020–22 sat 4+4 where the other editions sat 5+5. Editions whose
+ * slugs are unknown fall back to a single undifferentiated group.
+ */
+export function scoresByDay(c: Contestant): ScoreDay[] {
+  const slugs = c.problemSlugs;
+  if (!slugs || slugs.length !== c.scores.length) {
+    return c.scores.length ? [{ day: null, offset: 0, scores: c.scores }] : [];
+  }
+  const groups: ScoreDay[] = [];
+  slugs.forEach((slug, i) => {
+    const m = /-d(\d+)-/.exec(slug);
+    const day = m ? Number(m[1]) : null;
+    const last = groups[groups.length - 1];
+    if (last && last.day === day) last.scores.push(c.scores[i]);
+    else groups.push({ day, offset: i, scores: [c.scores[i]] });
+  });
+  return groups;
+}
+
+/** The official subtotal for a paper, where the results list one. */
+export function dayTotal(c: Contestant, day: number | null): number | null {
+  if (day === 1) return c.day1;
+  if (day === 2) return c.day2;
+  return null;
+}
+
 /** One competition on one year: what a contestant's row lists as an entry. */
 export type Appearance = { competition: string; year: number };
 

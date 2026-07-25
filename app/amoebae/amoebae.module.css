@@ -9,29 +9,65 @@
     --gold: #f2c14e;
     --coral: #e0705a;
 
+    /* The board, the number pad and the tools are all sized off the root's own
+       content box (percentages, not 100vw — that counts the scrollbar and left
+       the frame a few px too wide), so a pad key lands on the same module as a
+       tile. `--frame` is the boardWrap's padding and border, which used to be
+       added on top of the board and pushed the frame outside the page gutters
+       on a phone. Everything below the frame subtracts it to match the board's
+       inner width rather than the wrapper's outer one. */
+    --gutter: 16px;
+    --frame: 28px;
+    /* Everything above and below the board frame, measured. The board is the
+       only elastic element, so capping it by the leftover height is what keeps
+       the whole game on one screen without scrolling. Re-measure this if the
+       header, controls, meta row, pad or footer change height. */
+    --chrome: 398px;
+    /* Fit the viewport height, but never shrink past the point where a 9×9
+       tile stops being readable — below that a short window scrolls instead. */
+    --max-board: max(240px, min(420px, 100svh - var(--chrome) - var(--frame)));
+
     min-height: 100svh;
     box-sizing: border-box;
+    /* the containing block for the back link, which sits at the page gutter
+       rather than at the header's centred column */
+    position: relative;
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: 24px 16px 40px;
+    padding: 18px var(--gutter) 22px;
     background: linear-gradient(to bottom, var(--ocean-mid), var(--ocean-deep));
     color: var(--foam);
     font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+    cursor: var(--cursor-play);
+}
+
+/* Same pair as the landing page: reticle over the playfield, locked-on
+   brackets over anything you can press. The `cursor: pointer` declarations on
+   individual controls further down stay as the no-custom-cursor fallback —
+   these selectors carry one more class and win on specificity, not order. */
+.root a,
+.root button,
+.root select,
+.root label {
+    cursor: var(--cursor-target);
+}
+
+.root button:disabled {
+    cursor: var(--cursor-play);
 }
 
 /* --- header --- */
 
 .header {
-    position: relative;
     width: min(92vw, 640px);
     text-align: center;
 }
 
 .home {
     position: absolute;
-    left: 0;
-    top: 6px;
+    left: var(--gutter);
+    top: 28px;
     color: var(--accent);
     text-decoration: none;
     font-weight: 700;
@@ -50,13 +86,13 @@
 .title {
     margin: 0;
     font-family: var(--font-display), var(--font-geist-sans), sans-serif;
-    font-size: clamp(2.2rem, 6vw, 3.2rem);
+    font-size: clamp(1.9rem, 4.4vw, 2.6rem);
     color: #ffffff;
     text-shadow: 0.05em 0.07em 0 var(--ink);
 }
 
 .tagline {
-    margin: 0 0 14px;
+    margin: 0 0 10px;
     font-size: 0.95rem;
     color: rgba(234, 247, 251, 0.75);
 }
@@ -69,7 +105,10 @@
     justify-content: center;
     align-items: flex-end;
     gap: 10px;
-    margin-bottom: 12px;
+    /* holds the row open while the client-only controls mount, so the board
+       does not jump up and back down on first paint */
+    min-height: 62px;
+    margin-bottom: 10px;
 }
 
 .control {
@@ -147,7 +186,7 @@
     justify-content: center;
     align-items: center;
     gap: 8px 18px;
-    margin-bottom: 14px;
+    margin-bottom: 10px;
     font-size: 0.85rem;
     color: rgba(234, 247, 251, 0.8);
 }
@@ -179,6 +218,9 @@
 /* --- board --- */
 
 .boardWrap {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: calc(var(--max-board) + var(--frame));
     padding: 10px;
     background: var(--foam);
     border: 4px solid var(--ink);
@@ -188,10 +230,13 @@
 
 .board {
     position: relative;
+    box-sizing: border-box;
     display: grid;
     grid-template-columns: repeat(var(--n), 1fr);
     grid-template-rows: repeat(var(--n), 1fr);
-    width: min(88vw, 520px);
+    /* A size container so the tiles scale off the board's measured width. */
+    container-type: inline-size;
+    width: 100%;
     aspect-ratio: 1;
     border: 3px solid var(--ink);
     border-radius: 12px;
@@ -206,7 +251,7 @@
     justify-content: center;
     padding: 0;
     font-family: var(--font-display), var(--font-geist-sans), sans-serif;
-    font-size: calc(min(88vw, 520px) / var(--n) * 0.52);
+    font-size: calc(52cqw / var(--n));
     font-weight: 600;
     line-height: 1;
     min-height: 0;
@@ -258,7 +303,7 @@
 .notes i {
     font-style: normal;
     font-family: var(--font-geist-sans), sans-serif;
-    font-size: calc(min(88vw, 520px) / var(--n) * 0.2);
+    font-size: calc(20cqw / var(--n));
     font-weight: 700;
     color: rgba(7, 26, 46, 0.62);
     line-height: 1;
@@ -318,41 +363,72 @@
     display: flex;
     flex-direction: column;
     align-items: center;
+    /* full width so the pad and tools below can measure against the root's
+       content box rather than against their own shrink-wrapped contents */
+    width: 100%;
     gap: 10px;
-    margin-top: 16px;
+    margin-top: 12px;
 }
 
+/* One panel with a column per digit, spanning the board's own width, so each
+   key sits under the board column it fills. The keys used to be separate
+   squares capped at 56px and centred in their column, which on a small board
+   left them islanded in a sea of gap. The 2px gaps here show the panel's own
+   ink background as hairline dividers. Its height is fixed rather than square,
+   which also keeps the pad the same height at every board size — the vertical
+   budget in `--chrome` depends on that. */
 .pad {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 8px;
+    display: grid;
+    grid-template-columns: repeat(var(--n), 1fr);
+    container-type: inline-size;
+    gap: 2px;
+    /* the board's inner width, so a key sits under the column it fills */
+    width: calc(100% - var(--frame));
+    max-width: var(--max-board);
+    height: 52px;
+    background: var(--ink);
+    border: 3px solid var(--ink);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 3px 4px 0 rgba(2, 8, 20, 0.6);
 }
 
 .padBtn {
     box-sizing: border-box;
-    width: 48px;
-    height: 48px;
-    border: 3px solid var(--ink);
-    border-radius: 14px;
+    /* A grid item's automatic minimum size is its content, which at 9 columns
+       on a phone is wider than the column it is given — the row then burst out
+       of the board's width. */
+    min-width: 0;
+    min-height: 0;
+    width: 100%;
+    height: 100%;
+    /* the digits sat on the baseline, low in the key, until these centred them */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    line-height: 1;
+    border: none;
     background: var(--sky);
     color: var(--ink);
     font-family: var(--font-display), var(--font-geist-sans), sans-serif;
-    font-size: 1.4rem;
+    /* scales with the column, but never taller than the panel */
+    font-size: min(calc(46cqw / var(--n)), 1.5rem);
     font-weight: 700;
-    box-shadow: 3px 4px 0 rgba(2, 8, 20, 0.6);
     cursor: pointer;
-    transition: transform 0.1s ease;
+    transition: filter 0.1s ease;
 }
 
+/* Lifting a key would tear it out of the panel, so it brightens in place. */
 .padBtn:hover {
-    transform: translateY(-2px);
+    filter: brightness(1.08);
 }
 
+/* Opaque rather than translucent: the panel behind is ink now, so a see-through
+   key would read as a hole rather than a spent digit. */
 .padDone {
-    background: rgba(154, 220, 240, 0.35);
-    color: rgba(7, 26, 46, 0.45);
-    box-shadow: none;
+    background: color-mix(in srgb, var(--sky) 30%, var(--ink));
+    color: rgba(234, 247, 251, 0.45);
 }
 
 .tools {
@@ -393,13 +469,19 @@
     outline-offset: 2px;
 }
 
+/* Drawn inside the key: the panel clips anything outside it. */
+.padBtn:focus-visible {
+    outline-offset: -3px;
+}
+
 /* --- loading & footer --- */
 
 .loading {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: min(88vw, 540px);
+    width: calc(100% - var(--frame));
+    max-width: var(--max-board);
     aspect-ratio: 1;
     font-family: var(--font-display), var(--font-geist-sans), sans-serif;
     font-size: 1.4rem;
@@ -418,7 +500,7 @@
 }
 
 .footer {
-    margin-top: 26px;
+    margin-top: 14px;
     font-size: 0.8rem;
     color: rgba(234, 247, 251, 0.55);
     text-align: center;
@@ -428,10 +510,119 @@
     color: var(--accent);
 }
 
-@media (max-width: 480px) {
-    .padBtn {
-        width: 42px;
-        height: 42px;
+/* Phones: the desktop layout is a column of centred rows that each wrap on
+   their own, which left the controls three rows tall and pushed the board off
+   the bottom of the screen. Everything below is pulled to the board's width
+   and laid out on a fixed grid so the row count stops depending on how wide a
+   label happens to render. */
+@media (max-width: 560px) {
+    .root {
+        --gutter: 12px;
+        /* the boardWrap's chrome is thinner here too, see below */
+        --frame: 18px;
+        /* taller than the desktop figure: the controls stack two rows here */
+        --chrome: 462px;
+        padding: 12px var(--gutter) 20px;
+    }
+
+    .header {
+        width: calc(100% - var(--frame));
+        max-width: var(--max-board);
+        margin-bottom: 2px;
+    }
+
+    .title {
+        font-size: 2rem;
+    }
+
+    .home {
+        top: 16px;
+        font-size: 0.82rem;
+    }
+
+    .tagline {
+        margin: 2px 0 10px;
+        font-size: 0.8rem;
+        line-height: 1.35;
+    }
+
+    /* Two even columns: the selects share the first row, the two actions the
+       second. "Daily" can no longer be squeezed off the edge by "New puzzle". */
+    .controls {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        width: calc(100% - var(--frame));
+        max-width: var(--max-board);
+        /* two 40px rows plus the label and gap — see the desktop rule */
+        min-height: 103px;
+        margin-bottom: 10px;
+    }
+
+    .control {
+        gap: 2px;
+        font-size: 0.62rem;
+    }
+
+    .select,
+    .btn,
+    .btnAlt {
+        width: 100%;
+        height: 40px;
+        padding: 0 10px;
+        font-size: 0.92rem;
+        box-shadow: 3px 4px 0 rgba(2, 8, 20, 0.6);
+    }
+
+    .meta {
+        gap: 4px 12px;
+        margin-bottom: 10px;
+        font-size: 0.75rem;
+    }
+
+    .seed {
+        font-size: 0.72rem;
+    }
+
+    .boardWrap {
+        padding: 6px;
+        border-width: 3px;
+        border-radius: 16px;
+        box-shadow: 6px 7px 0 rgba(2, 8, 20, 0.6);
+    }
+
+    .padWrap {
+        gap: 8px;
+        margin-top: 12px;
+    }
+
+    .pad {
+        height: 46px;
+        border-width: 2px;
+        border-radius: 10px;
+        box-shadow: 2px 3px 0 rgba(2, 8, 20, 0.6);
+    }
+
+    /* Four fixed columns rather than a wrapping row, which broke 3 + 1. */
+    .tools {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 6px;
+        width: calc(100% - var(--frame));
+        max-width: var(--max-board);
+    }
+
+    .toolBtn {
+        min-height: 40px;
+        padding: 6px 4px;
+        border-width: 2px;
+        font-size: 0.78rem;
+        box-shadow: 2px 3px 0 rgba(2, 8, 20, 0.6);
+    }
+
+    .footer {
+        margin-top: 16px;
+        font-size: 0.72rem;
     }
 }
 

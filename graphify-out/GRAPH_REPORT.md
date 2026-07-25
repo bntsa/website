@@ -1,158 +1,142 @@
-# Graph Report - db  (2026-07-17)
+# Graph Report - .  (2026-07-25)
 
 ## Corpus Check
-- 76 files · ~26,247 words
-- Verdict: corpus is large enough that graph structure adds value.
+- Large corpus: 884 files · ~1,487,615 words. Semantic extraction will be expensive (many Claude tokens). Consider running on a subfolder.
 
 ## Summary
-- 430 nodes · 769 edges · 33 communities (13 shown, 20 thin omitted)
-- Extraction: 98% EXTRACTED · 2% INFERRED · 0% AMBIGUOUS · INFERRED: 18 edges (avg confidence: 0.77)
+- 468 nodes · 1061 edges · 19 communities (15 shown, 4 thin omitted)
+- Extraction: 98% EXTRACTED · 2% INFERRED · 0% AMBIGUOUS · INFERRED: 20 edges (avg confidence: 0.7)
 - Token cost: 0 input · 0 output
 
-## Graph Freshness
-- Built from commit: `55eaaa70`
-- Run `git rev-parse HEAD` and compare to check if the graph is stale.
-- Run `graphify update .` after code changes (no API cost).
-
 ## Community Hubs (Navigation)
-- Landing Page Decor
-- Admin Table Import Tool
-- NPM Dependencies
-- TypeScript Compiler Config
-- Dev Tooling Dependencies
-- Ocean Scene Animation
-- Boilerplate README & Branding
-- TS Reference Libs
-- Admin Layout & Navbar
-- Main App Layout & Nav
+- UniComp Static Pages
+- Contest History & Facets UI
+- Problem Rendering & Index Loading
+- Amoebae Puzzle Game
+- People Search & Results
+- DB Admin Table Management
+- Landing Decor - Sky & Sea
+- Landing Decor - Shore & Flock
+- Landing Decor - Sealife
+- Contest RNG & Sampling
+- Landing Ocean Section & Projects
+- Landing Bubbles & RNG
+- Landing Page Composition
+- UniComp Layout & Theme Toggle
+- Contests Layout & Attribution
+- DB Nav & Layout
 - Root App Layout
-- Main Page & Search
-- Profile Schema
-- Default Icon Assets
-- ESLint Config
-- Next.js Config
-- PostCSS Config
-- generator.ts
-- AmoebaeGame.tsx
-- README.md
-- Vercel Triangle Logo
-- app/page.tsx
-- create-next-app
-- Geist Font
-- Learn Next.js Tutorial
-- next/font
-- Next.js Documentation
-- Next.js GitHub Repository
-- Vercel Platform (Deployment)
-- layout.tsx
-- page.tsx
-- page.tsx
-- page.tsx
+- Contest Review Page
+- DB Profile Schema
 
 ## God Nodes (most connected - your core abstractions)
 1. `ContestRunner()` - 17 edges
-2. `compilerOptions` - 16 edges
-3. `SetupScreen()` - 14 edges
-4. `saveAttempt()` - 14 edges
-5. `reconcile()` - 14 edges
-6. `ReviewScreen()` - 12 edges
-7. `loadMeta()` - 10 edges
-8. `subscribeStore()` - 9 edges
-9. `attempt()` - 8 edges
-10. `generateRegions()` - 8 edges
+2. `SetupScreen()` - 14 edges
+3. `saveAttempt()` - 14 edges
+4. `reconcile()` - 14 edges
+5. `YearPage()` - 14 edges
+6. `COMPETITIONS` - 13 edges
+7. `getCompetition()` - 13 edges
+8. `ReviewScreen()` - 12 edges
+9. `Home()` - 12 edges
+10. `resultsFor()` - 12 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `Next.js Wordmark Logo` --references--> `Next.js`  [INFERRED]
-  public/next.svg → README.md
-- `Vercel Triangle Logo` --references--> `Vercel`  [INFERRED]
-  public/vercel.svg → README.md
-- `normalize()` --references--> `PROBLEM_TYPES`  [EXTRACTED]
-  scripts/mathnet/normalize.ts → app/contests/lib/types.ts
-- `File Icon (document/page glyph)` --semantically_similar_to--> `Globe Icon`  [INFERRED] [semantically similar]
-  public/file.svg → public/globe.svg
-- `File Icon (document/page glyph)` --semantically_similar_to--> `Window Icon (browser window glyph)`  [INFERRED] [semantically similar]
-  public/file.svg → public/window.svg
+- `generateStaticParams()` --references--> `COMPETITIONS`  [EXTRACTED]
+  app/unicomp/competitions/[slug]/[year]/page.tsx → lib/competitions.ts
+- `generateMetadata()` --calls--> `getCompetition()`  [EXTRACTED]
+  app/unicomp/competitions/[slug]/[year]/page.tsx → lib/competitions.ts
+- `generateMetadata()` --calls--> `getCompetition()`  [EXTRACTED]
+  app/unicomp/competitions/[slug]/[year]/results/page.tsx → lib/competitions.ts
+- `ResultsPage()` --calls--> `prizeClass()`  [EXTRACTED]
+  app/unicomp/competitions/[slug]/[year]/results/page.tsx → lib/results.ts
+- `generateMetadata()` --calls--> `getCompetition()`  [EXTRACTED]
+  app/unicomp/competitions/[slug]/page.tsx → lib/competitions.ts
 
 ## Import Cycles
 - None detected.
 
-## Hyperedges (group relationships)
-- **Default create-next-app Icon Assets** — public_file_file_icon, public_globe_globe_icon, public_window_window_icon [INFERRED 0.75]
-- **Next.js/Vercel Branding and Documentation** — readme_next_js, readme_vercel, public_next_next_js_logo, public_vercel_vercel_logo [INFERRED 0.80]
+## Communities (19 total, 4 thin omitted)
 
-## Communities (33 total, 20 thin omitted)
-
-### Community 0 - "Landing Page Decor"
-Cohesion: 0.05
-Nodes (39): BubbleConfig, Bubbles(), makeBubbles(), BannerPlane(), Buoy(), Chest(), Chevron(), Crab() (+31 more)
-
-### Community 1 - "Admin Table Import Tool"
-Cohesion: 0.10
-Nodes (20): addContest(), addProfiles(), addResults(), formatName(), names, namesToAdd, geistMono, geistSans (+12 more)
-
-### Community 2 - "NPM Dependencies"
-Cohesion: 0.10
-Nodes (21): katex, mongoose, motion, next, dependencies, katex, mongoose, motion (+13 more)
-
-### Community 3 - "TypeScript Compiler Config"
-Cohesion: 0.06
-Nodes (30): ./*, dom, dom.iterable, esnext, **/*.mts, .next/dev/types/**/*.ts, next-env.d.ts, .next/types/**/*.ts (+22 more)
-
-### Community 4 - "Dev Tooling Dependencies"
+### Community 0 - "UniComp Static Pages"
 Cohesion: 0.07
-Nodes (27): eslint, eslint-config-next, devDependencies, eslint, eslint-config-next, tailwindcss, @tailwindcss/postcss, @types/mongoose (+19 more)
+Nodes (67): AboutPage(), host(), metadata, BrowsePage(), metadata, CompetitionsPage(), metadata, CompetitionPage() (+59 more)
 
-### Community 5 - "Ocean Scene Animation"
-Cohesion: 0.10
-Nodes (48): CountdownTimer(), FacetOption, TopicCounts, HistoryScreen(), finishAttempt(), buildShareLink(), formatClock(), formatDate() (+40 more)
-
-### Community 7 - "TS Reference Libs"
+### Community 1 - "Contest History & Facets UI"
 Cohesion: 0.06
-Nodes (46): MarkdownErrorBoundary, MathMarkdown(), buildAttempt(), normalizeTexDelimiters(), fetchIndex(), LoadedIndex, loadIndex(), AttemptProblem (+38 more)
+Nodes (60): CountdownTimer(), FacetOption, TopicCounts, HistoryScreen(), metadata, buildAttempt(), finishAttempt(), buildShareLink() (+52 more)
 
-### Community 8 - "Admin Layout & Navbar"
-Cohesion: 0.24
-Nodes (12): hashSeed(), mulberry32(), Rand, randInt(), shuffle(), EMPTY_FILTERS, filterPool(), matchesFilters() (+4 more)
+### Community 2 - "Problem Rendering & Index Loading"
+Cohesion: 0.06
+Nodes (44): MarkdownErrorBoundary, MathMarkdown(), normalizeTexDelimiters(), fetchIndex(), LoadedIndex, loadIndex(), AttemptProblem, AttemptSummary (+36 more)
 
-### Community 10 - "Root App Layout"
+### Community 3 - "Amoebae Puzzle Game"
+Cohesion: 0.08
+Nodes (44): AmoebaeGame(), clampSize(), dailySeed(), GRADE_LABEL, neverChanges(), onClient(), onServer(), parseDifficulty() (+36 more)
+
+### Community 4 - "People Search & Results"
+Cohesion: 0.12
+Nodes (31): metadata, ContestantTable(), PeopleSearch(), ProfileView(), ResultsTable(), CompetitionLabel, Appearance, byScore() (+23 more)
+
+### Community 5 - "DB Admin Table Management"
+Cohesion: 0.11
+Nodes (18): addContest(), addProfiles(), addResults(), formatName(), names, namesToAdd, metadata, AdminBar() (+10 more)
+
+### Community 6 - "Landing Decor - Sky & Sea"
+Cohesion: 0.13
+Nodes (12): BannerPlane(), Buoy(), Chevron(), Fish(), Island(), Sailboat(), LeapingFish(), BANNER (+4 more)
+
+### Community 7 - "Landing Decor - Shore & Flock"
+Cohesion: 0.21
+Nodes (12): Chest(), Crab(), DecorProps, GULL_VARIANTS, GullVariant, Pebble(), Poof(), Seagull() (+4 more)
+
+### Community 8 - "Landing Decor - Sealife"
+Cohesion: 0.14
+Nodes (11): Jellyfish(), SmallFish(), TropicalFish(), Turtle(), Drifter, FAR_SWIMMERS, JELLIES, NEAR_SWIMMERS (+3 more)
+
+### Community 9 - "Contest RNG & Sampling"
+Cohesion: 0.26
+Nodes (11): hashSeed(), mulberry32(), Rand, randInt(), shuffle(), EMPTY_FILTERS, matchesFilters(), SampledPaper (+3 more)
+
+### Community 10 - "Landing Ocean Section & Projects"
+Cohesion: 0.36
+Nodes (3): Seaweed(), Project, PROJECTS
+
+### Community 11 - "Landing Bubbles & RNG"
+Cohesion: 0.43
+Nodes (5): BubbleConfig, Bubbles(), makeBubbles(), mulberry32(), SchoolEl()
+
+### Community 12 - "Landing Page Composition"
+Cohesion: 0.29
+Nodes (3): Seafloor(), SurfaceHero(), display
+
+### Community 13 - "UniComp Layout & Theme Toggle"
+Cohesion: 0.43
+Nodes (4): metadata, read(), subscribe(), ThemeToggle()
+
+### Community 16 - "Root App Layout"
 Cohesion: 0.40
 Nodes (3): geistMono, geistSans, metadata
 
-### Community 11 - "Main Page & Search"
-Cohesion: 0.31
-Nodes (7): fetchContestProblems(), fetchProblemContent(), fetchRow(), imageCache, RawRowResponse, sleep(), StaleIndexError
-
-### Community 13 - "Default Icon Assets"
-Cohesion: 0.67
-Nodes (3): File Icon (document/page glyph), Globe Icon, Window Icon (browser window glyph)
-
-### Community 17 - "generator.ts"
-Cohesion: 0.10
-Nodes (39): AmoebaeGame(), clampSize(), dailySeed(), GRADE_LABEL, parseDifficulty(), REGION_COLORS, SaveV1, SIZES (+31 more)
-
-### Community 19 - "README.md"
-Cohesion: 0.50
-Nodes (3): Deploy on Vercel, Getting Started, Learn More
-
 ## Knowledge Gaps
-- **135 isolated node(s):** `BubbleConfig`, `DecorProps`, `Swimmer`, `FAR_SWIMMERS`, `NEAR_SWIMMERS` (+130 more)
+- **89 isolated node(s):** `BubbleConfig`, `DecorProps`, `GULL_VARIANTS`, `GULLS`, `BANNER` (+84 more)
   These have ≤1 connection - possible missing edges or undocumented components.
-- **20 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **4 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `dependencies` connect `NPM Dependencies` to `Dev Tooling Dependencies`?**
-  _High betweenness centrality (0.008) - this node is a cross-community bridge._
-- **Why does `PROBLEM_TYPES` connect `TS Reference Libs` to `Ocean Scene Animation`?**
-  _High betweenness centrality (0.006) - this node is a cross-community bridge._
+- **Why does `PROBLEM_TYPES` connect `Problem Rendering & Index Loading` to `Contest History & Facets UI`?**
+  _High betweenness centrality (0.005) - this node is a cross-community bridge._
+- **Why does `COMPETITIONS` connect `UniComp Static Pages` to `People Search & Results`, `UniComp Layout & Theme Toggle`?**
+  _High betweenness centrality (0.004) - this node is a cross-community bridge._
 - **Are the 4 inferred relationships involving `ContestRunner()` (e.g. with `getMetaSnapshot()` and `getServerAttemptSnapshot()`) actually correct?**
   _`ContestRunner()` has 4 INFERRED edges - model-reasoned connections that need verification._
 - **Are the 4 inferred relationships involving `SetupScreen()` (e.g. with `getMetaSnapshot()` and `getServerAttemptSnapshot()`) actually correct?**
   _`SetupScreen()` has 4 INFERRED edges - model-reasoned connections that need verification._
-- **What connects `BubbleConfig`, `DecorProps`, `Swimmer` to the rest of the system?**
-  _135 weakly-connected nodes found - possible documentation gaps or missing edges._
-- **Should `Landing Page Decor` be split into smaller, more focused modules?**
-  _Cohesion score 0.05376972530683811 - nodes in this community are weakly interconnected._
-- **Should `Admin Table Import Tool` be split into smaller, more focused modules?**
-  _Cohesion score 0.1036036036036036 - nodes in this community are weakly interconnected._
+- **What connects `BubbleConfig`, `DecorProps`, `GULL_VARIANTS` to the rest of the system?**
+  _89 weakly-connected nodes found - possible documentation gaps or missing edges._
+- **Should `UniComp Static Pages` be split into smaller, more focused modules?**
+  _Cohesion score 0.06687565308254964 - nodes in this community are weakly interconnected._
+- **Should `Contest History & Facets UI` be split into smaller, more focused modules?**
+  _Cohesion score 0.06414565826330532 - nodes in this community are weakly interconnected._

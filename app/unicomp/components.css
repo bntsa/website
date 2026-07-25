@@ -1,7 +1,11 @@
 /* ---------- page furniture ---------- */
 
+/* Longhand on purpose: .section is combined with .wrap on the same element and
+   loads after globals.css, so a `padding` shorthand here would zero out the
+   wrapper's horizontal gutters (invisible on desktop where the max-width leaves
+   margins anyway, but on mobile the cards ran flush to the screen edge). */
 .section {
-  padding: 44px 0 0;
+  padding-top: 44px;
 }
 
 .page-title {
@@ -347,10 +351,52 @@ a.comp-card:hover {
 
 /* ---------- year grid and tables ---------- */
 
+/* Exactly one row at every width. The column count is spelled out rather than
+   left to auto-fill so the matching `:nth-child` cut-off below is knowable —
+   auto-fill would decide the count itself and leave a ragged second row. */
 .year-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  grid-template-columns: repeat(5, 1fr);
   gap: 12px;
+}
+
+@media (max-width: 1000px) {
+  .year-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .year-card:nth-child(n + 5) {
+    display: none;
+  }
+}
+
+@media (max-width: 800px) {
+  .year-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .year-card:nth-child(n + 4) {
+    display: none;
+  }
+}
+
+/* Two is the floor: one card per row reads as a list, not a row of editions. */
+@media (max-width: 620px) {
+  .year-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .year-card:nth-child(n + 3) {
+    display: none;
+  }
+}
+
+.year-card-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.comp-tag-sm {
+  padding: 1px 7px;
+  font-size: 10.5px;
 }
 
 .year-card {
@@ -1027,6 +1073,15 @@ td.full {
   max-width: 150px;
 }
 
+/* All three are the narrow-layout halves of a pair; the wide layout hides them
+   and shows the full column instead. See the scoreboard block in the phone
+   media query below. */
+.row-uni,
+.prize-short,
+.table-hint {
+  display: none;
+}
+
 .profile-stats {
   margin: 18px 0 26px;
   padding: 0;
@@ -1077,11 +1132,33 @@ td.full {
   margin: 4px 0 12px;
 }
 
+/* One row per paper. Ten cells never fit a phone on one line, and letting them
+   wrap wherever they landed split a day across two rows; grouping by day means
+   the break falls where the competition itself breaks. */
+.scoredays {
+  margin-bottom: 12px;
+}
+
+.scoreday + .scoreday {
+  margin-top: 10px;
+}
+
+.scoreday-label {
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  margin: 0 0 5px;
+}
+
+.scoreday-total {
+  font-variant-numeric: tabular-nums;
+}
+
 .scorestrip {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
-  margin-bottom: 12px;
 }
 
 .scorecell {
@@ -1121,10 +1198,6 @@ a.scorecell:hover {
 .scorecell.zero .scorecell-v {
   color: var(--ink-faint);
   font-weight: 400;
-}
-
-.scorecell-day {
-  min-width: 74px;
 }
 
 .profile-caveat {
@@ -1331,13 +1404,137 @@ a.scorecell:hover {
   .team-score {
     grid-column: 2;
   }
-  .stats {
-    gap: 8px 26px;
-  }
-  .stats dd {
-    font-size: 24px;
-  }
   .prevnext-link {
     min-width: 0;
+  }
+
+  /* --- scoreboard --- */
+  /* Sixteen columns came to 1137px of table inside a 327px viewport, so the
+     ranking itself was three screens of sideways scrolling away. Everything the
+     ranking does not depend on is dropped here: the per-problem marks, the city
+     and the university column, whose value reappears under the contestant's
+     name. What is left — position, who, total, prize — is the scoreboard. */
+  .results-table .col-drop {
+    display: none;
+  }
+
+  .results-table .row-uni {
+    display: block;
+    margin-top: 2px;
+    font-size: 11.5px;
+    line-height: 1.3;
+    color: var(--ink-faint);
+    /* the name cell is nowrap; a long institution still needs to wrap */
+    white-space: normal;
+  }
+
+  .results-table th,
+  .results-table td {
+    padding-left: 7px;
+    padding-right: 7px;
+  }
+
+  /* The name is held on one line at full width so the column reads cleanly;
+     here that one line sets the column's minimum and is the last thing still
+     forcing the table wider than the screen. */
+  .results-table td.nowrap {
+    white-space: normal;
+  }
+
+  /* "Honourable Mention" alone was 166px of a 375px screen. */
+  .prize-long {
+    display: none;
+  }
+
+  .prize-short {
+    display: inline;
+  }
+
+  .table-hint {
+    display: block;
+    margin: 8px 0 0;
+  }
+
+  /* --- mobile density & touch tuning --- */
+  /* The hero dominated the first screen: shrink its padding and headline. */
+  .hero {
+    padding-top: 34px;
+  }
+  .hero h1 {
+    font-size: 27px;
+    margin: 8px 0 14px;
+  }
+  .hero-lead {
+    font-size: 16px;
+    margin-bottom: 22px;
+  }
+  .stats {
+    margin-top: 26px;
+    padding-bottom: 26px;
+    gap: 10px 22px;
+  }
+  .stats dd {
+    font-size: 22px;
+  }
+  /* The cards dominated the screen because each carried its full multi-line
+     blurb. Tighten them and clamp the blurb to three lines — the complete text
+     is on the competition's own page. */
+  .comp-card {
+    padding: 14px 16px 15px;
+  }
+  .comp-card h3 {
+    font-size: 17px;
+    margin: 9px 0 6px;
+  }
+  .comp-card p.muted {
+    font-size: 13.5px;
+    line-height: 1.5;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .comp-meta {
+    margin-top: 10px;
+  }
+  .section {
+    padding-top: 28px;
+  }
+  .sub-head {
+    font-size: 20px;
+    margin: 28px 0 12px;
+  }
+  .page-lead {
+    font-size: 16px;
+  }
+  /* Bigger tap targets; 16px inputs stop iOS zooming in on focus. */
+  .launcher-form input,
+  .filter-search,
+  .table-controls input {
+    font-size: 16px;
+  }
+  .chip {
+    padding: 6px 14px;
+    font-size: 14px;
+  }
+  .filters {
+    padding: 14px 16px;
+    margin: 16px 0 18px;
+  }
+  /* Denser tables; drop the ordinal "Edition" column so the editions list
+     fits the screen without sideways scrolling. */
+  .edition-table table,
+  .results-table table {
+    font-size: 13.5px;
+  }
+  .edition-table th,
+  .results-table th,
+  .edition-table td,
+  .results-table td {
+    padding: 9px 10px;
+  }
+  .edition-table th:nth-child(2),
+  .edition-table td:nth-child(2) {
+    display: none;
   }
 }

@@ -27,6 +27,7 @@ export default function SearchLauncher() {
       >
         <input
           type="search"
+          autoComplete="off"
           value={q}
           onChange={(e) => setQ(e.target.value)}
           placeholder="Search contestants and universities"

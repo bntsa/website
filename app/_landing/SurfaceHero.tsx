@@ -1,6 +1,8 @@
 import styles from "./surface.module.css";
-import { BannerPlane, Buoy, Chevron, Island, Sailboat, Seagull } from "./Decor";
+import { Buoy, Chevron, Island, Sailboat } from "./Decor";
+import Flock from "./Flock";
 import LeapingFish from "./LeapingFish";
+import Plane from "./Plane";
 
 // Irregular wave band: humps of varying width/height. Each set sums to 600,
 // and the 1200-wide path repeats it twice, so shifting the 200%-wide strip
@@ -71,37 +73,9 @@ export default function SurfaceHero() {
       <div className={`${styles.cloud} ${styles.cloudB}`} />
       <div className={`${styles.cloud} ${styles.cloudC}`} />
 
-      <span className={`${styles.gullTrack} ${styles.gullA}`}>
-        <span className={styles.gullBob}>
-          <Seagull className={styles.gullSvg} />
-        </span>
-      </span>
-      <span className={`${styles.gullTrack} ${styles.gullB}`}>
-        <span className={styles.gullBob}>
-          <Seagull className={styles.gullSvg} variant="grey" />
-        </span>
-      </span>
-      <span className={`${styles.gullTrack} ${styles.gullC}`}>
-        <span className={styles.gullBob}>
-          <Seagull className={styles.gullSvg} variant="brown" />
-        </span>
-      </span>
-      <span className={`${styles.gullTrack} ${styles.gullD}`}>
-        <span className={styles.gullBob}>
-          <Seagull className={styles.gullSvg} variant="grey" />
-        </span>
-      </span>
-      <span className={`${styles.gullTrack} ${styles.gullE}`}>
-        <span className={styles.gullBob}>
-          <Seagull className={styles.gullSvg} variant="brown" />
-        </span>
-      </span>
+      <Flock />
 
-      <div className={styles.planeTrack} aria-hidden="true">
-        <div className={styles.planeBob}>
-          <BannerPlane className={styles.plane} />
-        </div>
-      </div>
+      <Plane />
 
       <Island className={styles.island} />
 

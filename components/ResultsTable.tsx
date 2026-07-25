@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { prizeClass, type IndividualRow } from "@/lib/results";
+import { prizeClass, prizeShort, type IndividualRow } from "@/lib/results";
 
 const PAGE = 60;
 
@@ -36,6 +36,7 @@ export default function ResultsTable({
       <div className="table-controls">
         <input
           type="search"
+          autoComplete="off"
           value={q}
           onChange={(e) => {
             setQ(e.target.value);
@@ -56,10 +57,10 @@ export default function ResultsTable({
             <tr>
               <th className="num">#</th>
               <th>Contestant</th>
-              <th>University</th>
-              {hasCity ? <th>City</th> : null}
+              <th className="col-drop">University</th>
+              {hasCity ? <th className="col-drop">City</th> : null}
               {problems.map((p) => (
-                <th key={p} className="num tight">
+                <th key={p} className="num tight col-drop">
                   {p.replace("P", "")}
                 </th>
               ))}
@@ -78,8 +79,13 @@ export default function ResultsTable({
                   >
                     {r.first} {r.family}
                   </Link>
+                  {/* Shown only once the University column is dropped, so the
+                      affiliation survives the narrow layout. */}
+                  {r.university ? (
+                    <span className="row-uni">{r.university}</span>
+                  ) : null}
                 </td>
-                <td className="muted uni-cell">
+                <td className="muted uni-cell col-drop">
                   {r.university ? (
                     <Link
                       href={`/unicomp/results?uni=${encodeURIComponent(r.university)}`}
@@ -92,9 +98,12 @@ export default function ResultsTable({
                     "–"
                   )}
                 </td>
-                {hasCity ? <td className="muted">{r.city}</td> : null}
+                {hasCity ? <td className="muted col-drop">{r.city}</td> : null}
                 {r.scores.map((s, j) => (
-                  <td key={j} className={`num tight ${s === 10 ? "full" : ""}`}>
+                  <td
+                    key={j}
+                    className={`num tight col-drop ${s === 10 ? "full" : ""}`}
+                  >
                     {s ?? "–"}
                   </td>
                 ))}
@@ -108,9 +117,16 @@ export default function ResultsTable({
                       const [rank, ...gift] = r.prize.split("\n");
                       return (
                         <>
-                          <span className={`prize ${prizeClass(rank)}`}>{rank}</span>
+                          {/* Both spellings ship; CSS picks one by width, which
+                              keeps the server and client markup identical. */}
+                          <span className={`prize ${prizeClass(rank)}`}>
+                            <span className="prize-long">{rank}</span>
+                            <span className="prize-short">{prizeShort(rank)}</span>
+                          </span>
                           {gift.length ? (
-                            <span className="prize-gift">{gift.join(" ")}</span>
+                            <span className="prize-gift col-drop">
+                              {gift.join(" ")}
+                            </span>
                           ) : null}
                         </>
                       );
@@ -124,6 +140,11 @@ export default function ResultsTable({
           </tbody>
         </table>
       </div>
+
+      {/* Only rendered visible at the width where those columns are dropped. */}
+      <p className="muted small table-hint">
+        {`Per-problem marks${hasCity ? ", city" : ""} and university are on each contestant’s own page.`}
+      </p>
 
       {limit < filtered.length ? (
         <button className="btn btn-wide" onClick={() => setLimit(limit + PAGE * 4)}>

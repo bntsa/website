@@ -304,12 +304,22 @@ a {
     padding-left: 16px;
   }
   .nav {
-    gap: 15px;
-    font-size: 13.5px;
+    gap: 20px;
+    font-size: 14px;
     width: 100%;
-    justify-content: space-between;
+    justify-content: flex-start;
+  }
+  /* Keep the theme toggle pinned to the right instead of stretching the four
+     links evenly across the row. */
+  .nav .theme-btn {
+    margin-left: auto;
   }
   .brand {
     font-size: 17px;
+  }
+  /* Compact the back link so the header isn't three tall rows on a phone. */
+  .home-link {
+    padding: 8px 16px 2px;
+    font-size: 0.82rem;
   }
 }

@@ -17,25 +17,19 @@ export const metadata: Metadata = {
     "international mathematics competitions for university students.",
 };
 
-// Applied before paint so a stored dark preference never flashes light.
-const THEME_BOOT = `(function(){try{var t=localStorage.getItem("theme");
-if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";
-document.documentElement.setAttribute("data-theme",t);}catch(e){}})();`;
-
 // This is a nested layout under the site-wide root layout in app/layout.tsx,
 // which already renders <html>/<body>. Rendering them again here produced two
 // hoisted <body> nodes whose attributes disagreed between server and client
 // (React 19 collapses them to one, but the reconciliation mismatches) — the
 // source of the hydration warning. So this returns a fragment, exactly as the
 // other sub-apps (amoebae, contests) do. The theme lives on documentElement,
-// written by the boot script below and the toggle, both already targeting it;
-// the root <html> carries suppressHydrationWarning for that attribute.
+// written by the root layout's boot script and the toggle, both already
+// targeting it; the root <html> carries suppressHydrationWarning for it.
 export default function UnicompLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <>
-      <script dangerouslySetInnerHTML={{ __html: THEME_BOOT }} />
       <header className="site-header">
           <Link href="/" className="home-link" title="Back to bentsa.eu">
             ← bentsa.eu

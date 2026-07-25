@@ -10,9 +10,9 @@
     "semantic_hash": "9c31dbbcefcd6477760cd3fb0d7cea66"
   },
   "app/_landing/Decor.tsx": {
-    "mtime": 1784277386.7349918,
-    "ast_hash": "5fb5cf0b953821428b54ef541388d58c",
-    "semantic_hash": ""
+    "mtime": 1784973247.0877013,
+    "ast_hash": "3117617df97f2238c50d11a43d82bd79",
+    "semantic_hash": "3117617df97f2238c50d11a43d82bd79"
   },
   "app/_landing/Landing.tsx": {
     "mtime": 1783926433.3664105,
@@ -25,9 +25,9 @@
     "semantic_hash": "a7ed547165a15dc378953b08f27a9da5"
   },
   "app/_landing/OceanSection.tsx": {
-    "mtime": 1784153441.375784,
-    "ast_hash": "16039246ac192f9a0d0dc4bd8252a0da",
-    "semantic_hash": ""
+    "mtime": 1784907537.0618267,
+    "ast_hash": "44fc26e10e3344dd917f86397cf8ce62",
+    "semantic_hash": "44fc26e10e3344dd917f86397cf8ce62"
   },
   "app/_landing/ProjectCard.tsx": {
     "mtime": 1783891510.3526025,
@@ -37,17 +37,17 @@
   "app/_landing/Seafloor.tsx": {
     "mtime": 1784152562.2469816,
     "ast_hash": "204cf3b7da59844f73af38093b7634bd",
-    "semantic_hash": ""
+    "semantic_hash": "204cf3b7da59844f73af38093b7634bd"
   },
   "app/_landing/SurfaceHero.tsx": {
-    "mtime": 1784288363.6244726,
-    "ast_hash": "f519dac1df81b39c2f0bd7f60aeaee99",
-    "semantic_hash": ""
+    "mtime": 1784973288.1006236,
+    "ast_hash": "508a5c478f6c0215b450ee0970c07383",
+    "semantic_hash": "508a5c478f6c0215b450ee0970c07383"
   },
   "app/_landing/projects.ts": {
-    "mtime": 1784293046.1496212,
-    "ast_hash": "86aa77298001da3da1df2f949b1d96df",
-    "semantic_hash": ""
+    "mtime": 1784907352.4024835,
+    "ast_hash": "02bec4a45c44b4d763e96be0ef8feea1",
+    "semantic_hash": "02bec4a45c44b4d763e96be0ef8feea1"
   },
   "app/_landing/random.ts": {
     "mtime": 1783926435.3076398,
@@ -65,9 +65,9 @@
     "semantic_hash": "d1a52c94a0c836a6072fb0c880775078"
   },
   "app/db/(admin)/admin/layout.tsx": {
-    "mtime": 1773767621.1659844,
-    "ast_hash": "6ebd8fb63d84da55b87e111b45faaad2",
-    "semantic_hash": "6ebd8fb63d84da55b87e111b45faaad2"
+    "mtime": 1784900709.5123346,
+    "ast_hash": "925cbee9ced6d9e8036a4b85a15f36a8",
+    "semantic_hash": "925cbee9ced6d9e8036a4b85a15f36a8"
   },
   "app/db/(admin)/admin/page.tsx": {
     "mtime": 1776887252.5970068,
@@ -80,9 +80,9 @@
     "semantic_hash": "f6d225aa6263c53798b10c12aea0fba5"
   },
   "app/db/(main)/layout.tsx": {
-    "mtime": 1776854021.9306078,
-    "ast_hash": "d2902d0bcff4ac716ad0266c9682354a",
-    "semantic_hash": "d2902d0bcff4ac716ad0266c9682354a"
+    "mtime": 1784900701.0695302,
+    "ast_hash": "926a347a1c5dab4179671e8a204fa3fb",
+    "semantic_hash": "926a347a1c5dab4179671e8a204fa3fb"
   },
   "app/db/(main)/page.tsx": {
     "mtime": 1777232307.60034,
@@ -130,9 +130,9 @@
     "semantic_hash": "3f4efbacdc6bf37c90a108fde48a24a2"
   },
   "app/layout.tsx": {
-    "mtime": 1784128836.8232346,
-    "ast_hash": "64b7a6940ee16204c7990368385ebd5c",
-    "semantic_hash": ""
+    "mtime": 1784925618.5192862,
+    "ast_hash": "61b220d8b70484f0a7f602e7bc389cea",
+    "semantic_hash": "61b220d8b70484f0a7f602e7bc389cea"
   },
   "app/page.tsx": {
     "mtime": 1783891584.0166647,
@@ -195,44 +195,44 @@
     "semantic_hash": "a2760511c65806022ad20adf74370ff3"
   },
   "app/amoebae/AmoebaeGame.tsx": {
-    "mtime": 1784152679.4237707,
-    "ast_hash": "ed8b34ff0f832db25bd64c007a42ccd0",
-    "semantic_hash": ""
+    "mtime": 1784926474.489501,
+    "ast_hash": "97f360a184f1551a3f31682e8a0056f0",
+    "semantic_hash": "97f360a184f1551a3f31682e8a0056f0"
   },
   "app/amoebae/engine/generator.ts": {
     "mtime": 1784140211.8064034,
     "ast_hash": "69572f4dfaf4c2d1e7c8bcc09ddbc98c",
-    "semantic_hash": ""
+    "semantic_hash": "69572f4dfaf4c2d1e7c8bcc09ddbc98c"
   },
   "app/amoebae/engine/grader.ts": {
     "mtime": 1783977913.4296353,
     "ast_hash": "dfe9cc761aba1722585b91557856b9bf",
-    "semantic_hash": ""
+    "semantic_hash": "dfe9cc761aba1722585b91557856b9bf"
   },
   "app/amoebae/engine/partition.ts": {
     "mtime": 1783979514.7712884,
     "ast_hash": "f2feed5cb9c5a45274d67bc08bd6990b",
-    "semantic_hash": ""
+    "semantic_hash": "f2feed5cb9c5a45274d67bc08bd6990b"
   },
   "app/amoebae/engine/rng.ts": {
     "mtime": 1783977685.0908961,
     "ast_hash": "189d0911feaf2b79bcb8845c5101b984",
-    "semantic_hash": ""
+    "semantic_hash": "189d0911feaf2b79bcb8845c5101b984"
   },
   "app/amoebae/engine/solver.ts": {
     "mtime": 1783977781.1745408,
     "ast_hash": "f836732485352e076ca8e480952e2bd0",
-    "semantic_hash": ""
+    "semantic_hash": "f836732485352e076ca8e480952e2bd0"
   },
   "app/amoebae/page.tsx": {
     "mtime": 1783978206.4926908,
     "ast_hash": "2159543d2dc190e8138bb868eac45be0",
-    "semantic_hash": ""
+    "semantic_hash": "2159543d2dc190e8138bb868eac45be0"
   },
   "scripts/test-amoebae-gen.ts": {
     "mtime": 1784140097.8525279,
     "ast_hash": "b9cdcdcde2f467e070fc3849581ab10f",
-    "semantic_hash": ""
+    "semantic_hash": "b9cdcdcde2f467e070fc3849581ab10f"
   },
   ".claude/launch.json": {
     "mtime": 1784293279.1841927,
@@ -242,132 +242,132 @@
   "app/_landing/Sealife.tsx": {
     "mtime": 1784277448.014709,
     "ast_hash": "63bee85ea73e0474060bbfb4db3cf525",
-    "semantic_hash": ""
+    "semantic_hash": "63bee85ea73e0474060bbfb4db3cf525"
   },
   "app/contests/SetupScreen.tsx": {
-    "mtime": 1784297334.7124991,
-    "ast_hash": "1620923f0a3d13c1d82f8f9a2ec30413",
-    "semantic_hash": ""
+    "mtime": 1784298468.2806873,
+    "ast_hash": "1a2b009f8866cbfc07bde0f47a54271f",
+    "semantic_hash": "1a2b009f8866cbfc07bde0f47a54271f"
   },
   "app/contests/components/AttributionFooter.tsx": {
     "mtime": 1784293021.7845433,
     "ast_hash": "f0bcab210a18ffeb0665d4930ec1a1a1",
-    "semantic_hash": ""
+    "semantic_hash": "f0bcab210a18ffeb0665d4930ec1a1a1"
   },
   "app/contests/components/CountdownTimer.tsx": {
     "mtime": 1784294092.8323872,
     "ast_hash": "c4397cd03b73097fb5e3baaf8714e63c",
-    "semantic_hash": ""
+    "semantic_hash": "c4397cd03b73097fb5e3baaf8714e63c"
   },
   "app/contests/components/FacetMultiSelect.tsx": {
     "mtime": 1784293931.221318,
     "ast_hash": "d032ed93d88092760fd3df23a58d7fd9",
-    "semantic_hash": ""
+    "semantic_hash": "d032ed93d88092760fd3df23a58d7fd9"
   },
   "app/contests/components/MathMarkdown.tsx": {
     "mtime": 1784294048.5725384,
     "ast_hash": "5ddea4116690efaeae3ba72c9740978f",
-    "semantic_hash": ""
+    "semantic_hash": "5ddea4116690efaeae3ba72c9740978f"
   },
   "app/contests/components/ProblemReviewCard.tsx": {
     "mtime": 1784297004.0161223,
     "ast_hash": "eca604c742bdc50ae896f9600f9ebcec",
-    "semantic_hash": ""
+    "semantic_hash": "eca604c742bdc50ae896f9600f9ebcec"
   },
   "app/contests/components/ProblemTabs.tsx": {
     "mtime": 1784294099.267565,
     "ast_hash": "22064599c30f5dbd4bb038dc066cf8ba",
-    "semantic_hash": ""
+    "semantic_hash": "22064599c30f5dbd4bb038dc066cf8ba"
   },
   "app/contests/components/TopicPicker.tsx": {
     "mtime": 1784293943.31591,
     "ast_hash": "3ad64f8321eb729eb86564529fb22f73",
-    "semantic_hash": ""
+    "semantic_hash": "3ad64f8321eb729eb86564529fb22f73"
   },
   "app/contests/history/HistoryScreen.tsx": {
     "mtime": 1784297347.954826,
     "ast_hash": "736e3d222010953cd8f7f04daa340f41",
-    "semantic_hash": ""
+    "semantic_hash": "736e3d222010953cd8f7f04daa340f41"
   },
   "app/contests/history/page.tsx": {
     "mtime": 1784293040.2138622,
     "ast_hash": "429de06ef09147537f52e2efa57c1a0f",
-    "semantic_hash": ""
+    "semantic_hash": "429de06ef09147537f52e2efa57c1a0f"
   },
   "app/contests/layout.tsx": {
     "mtime": 1784293026.1321607,
     "ast_hash": "5fa2a09b7f9032b4fad3cd9086dfe4c3",
-    "semantic_hash": ""
+    "semantic_hash": "5fa2a09b7f9032b4fad3cd9086dfe4c3"
   },
   "app/contests/lib/contest.ts": {
     "mtime": 1784293871.5423741,
     "ast_hash": "1f3b4bc99bc2f7034a4e4d17350c9ef5",
-    "semantic_hash": ""
+    "semantic_hash": "1f3b4bc99bc2f7034a4e4d17350c9ef5"
   },
   "app/contests/lib/format.ts": {
     "mtime": 1784292959.394943,
     "ast_hash": "ea99b10fce14509ad786f3fdd7674e48",
-    "semantic_hash": ""
+    "semantic_hash": "ea99b10fce14509ad786f3fdd7674e48"
   },
   "app/contests/lib/hf.ts": {
     "mtime": 1784293775.3832245,
     "ast_hash": "02910eb5fbe606adc5bc4fd293363207",
-    "semantic_hash": ""
+    "semantic_hash": "02910eb5fbe606adc5bc4fd293363207"
   },
   "app/contests/lib/index-loader.ts": {
     "mtime": 1784293752.5599635,
     "ast_hash": "0979d9ee705d377d6a0ad4e7c77136b4",
-    "semantic_hash": ""
+    "semantic_hash": "0979d9ee705d377d6a0ad4e7c77136b4"
   },
   "app/contests/lib/rng.ts": {
     "mtime": 1784292949.7109425,
     "ast_hash": "471f904eb6e312d86dac261b5f9629e8",
-    "semantic_hash": ""
+    "semantic_hash": "471f904eb6e312d86dac261b5f9629e8"
   },
   "app/contests/lib/sampling.ts": {
     "mtime": 1784293763.4854045,
     "ast_hash": "089da8b141a22393103f286cb5aa5b0e",
-    "semantic_hash": ""
+    "semantic_hash": "089da8b141a22393103f286cb5aa5b0e"
   },
   "app/contests/lib/store.ts": {
     "mtime": 1784297283.1053965,
     "ast_hash": "e49084bea3cb342e6bfb60ede511f680",
-    "semantic_hash": ""
+    "semantic_hash": "e49084bea3cb342e6bfb60ede511f680"
   },
   "app/contests/lib/types.ts": {
     "mtime": 1784292943.7210753,
     "ast_hash": "72abd4df5ba5454a85b13122a8d3c704",
-    "semantic_hash": ""
+    "semantic_hash": "72abd4df5ba5454a85b13122a8d3c704"
   },
   "app/contests/lib/useHydrated.ts": {
     "mtime": 1784297285.208697,
     "ast_hash": "b0de4747c6becc6c68b1c86664b741d9",
-    "semantic_hash": ""
+    "semantic_hash": "b0de4747c6becc6c68b1c86664b741d9"
   },
   "app/contests/page.tsx": {
     "mtime": 1784297292.4707885,
     "ast_hash": "824b55a95c61ee4295ce36ec78b9ec53",
-    "semantic_hash": ""
+    "semantic_hash": "824b55a95c61ee4295ce36ec78b9ec53"
   },
   "app/contests/review/[id]/ReviewScreen.tsx": {
     "mtime": 1784297493.1586585,
     "ast_hash": "2211ee25a1909bb1c856627ad25cc720",
-    "semantic_hash": ""
+    "semantic_hash": "2211ee25a1909bb1c856627ad25cc720"
   },
   "app/contests/review/[id]/page.tsx": {
     "mtime": 1784293037.3015785,
     "ast_hash": "daaaeff1a275e049b438f4d2d42c9fbe",
-    "semantic_hash": ""
+    "semantic_hash": "daaaeff1a275e049b438f4d2d42c9fbe"
   },
   "app/contests/run/ContestRunner.tsx": {
     "mtime": 1784297427.987797,
     "ast_hash": "433e750dcfacbf80b5c6f5cf5376ac2c",
-    "semantic_hash": ""
+    "semantic_hash": "433e750dcfacbf80b5c6f5cf5376ac2c"
   },
   "app/contests/run/page.tsx": {
     "mtime": 1784293034.527869,
     "ast_hash": "1deb845f691ec1d281a1d3216187659e",
-    "semantic_hash": ""
+    "semantic_hash": "1deb845f691ec1d281a1d3216187659e"
   },
   "public/contests/index-meta.json": {
     "mtime": 1784297382.1568112,
@@ -382,26 +382,166 @@
   "scripts/build-mathnet-index.ts": {
     "mtime": 1784293517.912171,
     "ast_hash": "c5c8f4a33e2d0e8be8bf75de822114bc",
-    "semantic_hash": ""
+    "semantic_hash": "c5c8f4a33e2d0e8be8bf75de822114bc"
   },
   "scripts/mathnet/encode-index.ts": {
     "mtime": 1784293639.242494,
     "ast_hash": "6dd6ed946f9be5ce9ad38bcfc5546eda",
-    "semantic_hash": ""
+    "semantic_hash": "6dd6ed946f9be5ce9ad38bcfc5546eda"
   },
   "scripts/mathnet/fetch-pages.ts": {
     "mtime": 1784293833.9841235,
     "ast_hash": "f0f42fe5352ac1a8b968222b29952737",
-    "semantic_hash": ""
+    "semantic_hash": "f0f42fe5352ac1a8b968222b29952737"
   },
   "scripts/mathnet/filter-language.ts": {
     "mtime": 1784293480.9803753,
     "ast_hash": "3d2d435617e3b9ecf1ac297ce66f9ac3",
-    "semantic_hash": ""
+    "semantic_hash": "3d2d435617e3b9ecf1ac297ce66f9ac3"
   },
   "scripts/mathnet/normalize.ts": {
     "mtime": 1784293633.6052144,
     "ast_hash": "438646916435f39d59dd712a03a146a5",
-    "semantic_hash": ""
+    "semantic_hash": "438646916435f39d59dd712a03a146a5"
+  },
+  "app/_landing/Flock.tsx": {
+    "mtime": 1784973261.9195766,
+    "ast_hash": "4ce2f87c04621b3e7af0f06139dd943f",
+    "semantic_hash": "4ce2f87c04621b3e7af0f06139dd943f"
+  },
+  "app/_landing/Plane.tsx": {
+    "mtime": 1784974064.956986,
+    "ast_hash": "43dd710df3f3eb6f73e3fc4760148e5a",
+    "semantic_hash": "43dd710df3f3eb6f73e3fc4760148e5a"
+  },
+  "app/unicomp/about/page.tsx": {
+    "mtime": 1784894865.5096736,
+    "ast_hash": "ce98e9cd680624bcde171aba7b684c5e",
+    "semantic_hash": "ce98e9cd680624bcde171aba7b684c5e"
+  },
+  "app/unicomp/browse/page.tsx": {
+    "mtime": 1784894865.6876793,
+    "ast_hash": "c60ea054dc1172d1237d745e7b0b115a",
+    "semantic_hash": "c60ea054dc1172d1237d745e7b0b115a"
+  },
+  "app/unicomp/competitions/[slug]/[year]/page.tsx": {
+    "mtime": 1784894866.2019367,
+    "ast_hash": "a2620b34f00a0a1c4644af1b00f29134",
+    "semantic_hash": "a2620b34f00a0a1c4644af1b00f29134"
+  },
+  "app/unicomp/competitions/[slug]/[year]/results/page.tsx": {
+    "mtime": 1784894866.3691106,
+    "ast_hash": "c9aaff07e45f026b8c812a907b53784a",
+    "semantic_hash": "c9aaff07e45f026b8c812a907b53784a"
+  },
+  "app/unicomp/competitions/[slug]/page.tsx": {
+    "mtime": 1784894866.033013,
+    "ast_hash": "5eaa43605f50b12e68debb52669ad276",
+    "semantic_hash": "5eaa43605f50b12e68debb52669ad276"
+  },
+  "app/unicomp/competitions/page.tsx": {
+    "mtime": 1784894865.865305,
+    "ast_hash": "ee245e609f61bf51537176455d74b4a9",
+    "semantic_hash": "ee245e609f61bf51537176455d74b4a9"
+  },
+  "app/unicomp/layout.tsx": {
+    "mtime": 1784925618.5281427,
+    "ast_hash": "ea8c09beb819e3ed7ea62bd6977b8b10",
+    "semantic_hash": "ea8c09beb819e3ed7ea62bd6977b8b10"
+  },
+  "app/unicomp/page.tsx": {
+    "mtime": 1784969814.1601589,
+    "ast_hash": "566bcb7a447391308746e52f695385ae",
+    "semantic_hash": "566bcb7a447391308746e52f695385ae"
+  },
+  "app/unicomp/problems/[slug]/page.tsx": {
+    "mtime": 1784894866.8627288,
+    "ast_hash": "c4dc416d7899372877734d44d1223c2d",
+    "semantic_hash": "c4dc416d7899372877734d44d1223c2d"
+  },
+  "app/unicomp/results/page.tsx": {
+    "mtime": 1784894867.0347254,
+    "ast_hash": "365b03c9b46fda361fcc333f1b3ca1f2",
+    "semantic_hash": "365b03c9b46fda361fcc333f1b3ca1f2"
+  },
+  "components/BrowseClient.tsx": {
+    "mtime": 1784925618.5318525,
+    "ast_hash": "1746482716d6fa2ccf83eb35825bedfb",
+    "semantic_hash": "1746482716d6fa2ccf83eb35825bedfb"
+  },
+  "components/MathText.tsx": {
+    "mtime": 1784894867.3661652,
+    "ast_hash": "8bf803945376a3bac215756c971c32db",
+    "semantic_hash": "8bf803945376a3bac215756c971c32db"
+  },
+  "components/PeopleSearch.tsx": {
+    "mtime": 1784969152.7630088,
+    "ast_hash": "e5060f80a22f30bba76b6ddd077a1c93",
+    "semantic_hash": "e5060f80a22f30bba76b6ddd077a1c93"
+  },
+  "components/ProblemBody.tsx": {
+    "mtime": 1784894867.6856115,
+    "ast_hash": "450c8bb2ee34ecb4919dccdd1a9ca9c0",
+    "semantic_hash": "450c8bb2ee34ecb4919dccdd1a9ca9c0"
+  },
+  "components/ProblemFigure.tsx": {
+    "mtime": 1784894867.8746395,
+    "ast_hash": "89461421b9f6102f0ad7f3b115f82f21",
+    "semantic_hash": "89461421b9f6102f0ad7f3b115f82f21"
+  },
+  "components/ResultsTable.tsx": {
+    "mtime": 1784970035.537074,
+    "ast_hash": "38b7f7745965316efd4b96bef18f3928",
+    "semantic_hash": "38b7f7745965316efd4b96bef18f3928"
+  },
+  "components/SearchLauncher.tsx": {
+    "mtime": 1784925618.538876,
+    "ast_hash": "5823f58f6d3e79c13ef2d80bd8e0d9a4",
+    "semantic_hash": "5823f58f6d3e79c13ef2d80bd8e0d9a4"
+  },
+  "components/SolutionPanel.tsx": {
+    "mtime": 1784894868.3973188,
+    "ast_hash": "92346fd5f424913755bef8a5bd420d91",
+    "semantic_hash": "92346fd5f424913755bef8a5bd420d91"
+  },
+  "components/ThemeToggle.tsx": {
+    "mtime": 1784894868.5615757,
+    "ast_hash": "d5a92fc4f6627b1f5b1f15ffa20dd254",
+    "semantic_hash": "d5a92fc4f6627b1f5b1f15ffa20dd254"
+  },
+  "data/problems.json": {
+    "mtime": 1784894835.1484423,
+    "ast_hash": "37f06c10765900aed49df4278bc26668",
+    "semantic_hash": "37f06c10765900aed49df4278bc26668"
+  },
+  "data/results.json": {
+    "mtime": 1784894835.1404855,
+    "ast_hash": "729543234a78d07c9e47f1f640163e7f",
+    "semantic_hash": "729543234a78d07c9e47f1f640163e7f"
+  },
+  "data/transcripts.json": {
+    "mtime": 1784894835.1290941,
+    "ast_hash": "3e549262111be5b132b4f290eabd236f",
+    "semantic_hash": "3e549262111be5b132b4f290eabd236f"
+  },
+  "lib/competitions.ts": {
+    "mtime": 1784894834.7007241,
+    "ast_hash": "13cfb4dfec1dc7fb4386a9b342aec366",
+    "semantic_hash": "13cfb4dfec1dc7fb4386a9b342aec366"
+  },
+  "lib/people.ts": {
+    "mtime": 1784925618.541281,
+    "ast_hash": "da07327f00f7e92b0e3a6f8a4ac81f5d",
+    "semantic_hash": "da07327f00f7e92b0e3a6f8a4ac81f5d"
+  },
+  "lib/problems.ts": {
+    "mtime": 1784894834.711276,
+    "ast_hash": "3b7c1114134215e92119aa6fba78e7a5",
+    "semantic_hash": "3b7c1114134215e92119aa6fba78e7a5"
+  },
+  "lib/results.ts": {
+    "mtime": 1784969943.0957677,
+    "ast_hash": "026b403873c7160ac9ec30adcaae8e45",
+    "semantic_hash": "026b403873c7160ac9ec30adcaae8e45"
   }
 }
