@@ -4,23 +4,12 @@
     {
       "name": "dev",
       "runtimeExecutable": "npm",
-      "runtimeArgs": ["run", "dev"],
+      "runtimeArgs": [
+        "run",
+        "dev"
+      ],
       "port": 3000,
       "autoPort": true
-    },
-    {
-      "name": "unicomp",
-      "runtimeExecutable": "npm",
-      "runtimeArgs": [
-        "--prefix",
-        "../unicomp",
-        "run",
-        "dev",
-        "--",
-        "--port",
-        "3010"
-      ],
-      "port": 3010
     }
   ]
 }

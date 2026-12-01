@@ -92,6 +92,7 @@ const IMC_EDITIONS: Omit<Edition, "edition">[] = [
   { year: 2023, city: "Blagoevgrad", country: "Bulgaria", papers: ["2 August", "3 August"] },
   { year: 2024, city: "Blagoevgrad", country: "Bulgaria", papers: ["7 August", "8 August"] },
   { year: 2025, city: "Blagoevgrad", country: "Bulgaria", papers: ["30 July", "31 July"] },
+  { year: 2026, city: "Blagoevgrad", country: "Bulgaria", papers: ["29 July", "30 July"] },
 ];
 
 // Host cities from the World Finals table on Wikipedia's ICPC article, checked
