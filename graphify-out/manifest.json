@@ -1,8 +1,8 @@
 {
   ".claude/settings.local.json": {
-    "mtime": 1783931110.96341,
-    "ast_hash": "b0a6406e76c91624d8e64925032c400c",
-    "semantic_hash": "b0a6406e76c91624d8e64925032c400c"
+    "mtime": 1786220892.8795888,
+    "ast_hash": "52805b525c1937c498ae5a8518dad46c",
+    "semantic_hash": "52805b525c1937c498ae5a8518dad46c"
   },
   "app/_landing/Bubbles.tsx": {
     "mtime": 1783926448.9255416,
@@ -45,9 +45,9 @@
     "semantic_hash": "508a5c478f6c0215b450ee0970c07383"
   },
   "app/_landing/projects.ts": {
-    "mtime": 1784907352.4024835,
-    "ast_hash": "02bec4a45c44b4d763e96be0ef8feea1",
-    "semantic_hash": "02bec4a45c44b4d763e96be0ef8feea1"
+    "mtime": 1788559699.3431373,
+    "ast_hash": "8c007d6fd6140768b08cba128a77ad8e",
+    "semantic_hash": "8c007d6fd6140768b08cba128a77ad8e"
   },
   "app/_landing/random.ts": {
     "mtime": 1783926435.3076398,
@@ -145,14 +145,14 @@
     "semantic_hash": "dfa1f5f6a7037bf39dc510f30b180002"
   },
   "next.config.ts": {
-    "mtime": 1774043679.6655178,
-    "ast_hash": "833f080c800a5cbc6eda320864558ecb",
-    "semantic_hash": "833f080c800a5cbc6eda320864558ecb"
+    "mtime": 1784902941.90832,
+    "ast_hash": "27ab0ec9e97009eb5ee4ba879784a9e5",
+    "semantic_hash": "27ab0ec9e97009eb5ee4ba879784a9e5"
   },
   "package.json": {
-    "mtime": 1784293224.059484,
-    "ast_hash": "0b5ddbadb5825fba0887e34e1e506ad8",
-    "semantic_hash": ""
+    "mtime": 1784925618.5492487,
+    "ast_hash": "0b5fadbb40f1a28eb0d910458d61f99c",
+    "semantic_hash": "0b5fadbb40f1a28eb0d910458d61f99c"
   },
   "postcss.config.mjs": {
     "mtime": 1769717462.5249405,
@@ -165,9 +165,9 @@
     "semantic_hash": "02fc19ad21338c2ab820a70136310db4"
   },
   "README.md": {
-    "mtime": 1769717462.4767826,
-    "ast_hash": "f15aaa42d5d299d091b1171097ea56ad",
-    "semantic_hash": "f15aaa42d5d299d091b1171097ea56ad"
+    "mtime": 1788561125.6573193,
+    "ast_hash": "fa19752dbbd1e45d208e7cea5bbd4f7c",
+    "semantic_hash": "fa19752dbbd1e45d208e7cea5bbd4f7c"
   },
   "public/file.svg": {
     "mtime": 1769717462.5346637,
@@ -235,9 +235,9 @@
     "semantic_hash": "b9cdcdcde2f467e070fc3849581ab10f"
   },
   ".claude/launch.json": {
-    "mtime": 1784293279.1841927,
-    "ast_hash": "64f537f85d563f28b9c8624e78157f5c",
-    "semantic_hash": ""
+    "mtime": 1784755027.871812,
+    "ast_hash": "4913d2ceea290a14d555e4fdce5f6bad",
+    "semantic_hash": "4913d2ceea290a14d555e4fdce5f6bad"
   },
   "app/_landing/Sealife.tsx": {
     "mtime": 1784277448.014709,
@@ -372,12 +372,12 @@
   "public/contests/index-meta.json": {
     "mtime": 1784297382.1568112,
     "ast_hash": "2bb5445e8478350e2e3bd709020f6c76",
-    "semantic_hash": ""
+    "semantic_hash": "2bb5445e8478350e2e3bd709020f6c76"
   },
   "public/contests/index.json": {
     "mtime": 1784297382.1557853,
     "ast_hash": "2f9ee4b8d9a8e49bc4066dbe05e5bdf7",
-    "semantic_hash": ""
+    "semantic_hash": "2f9ee4b8d9a8e49bc4066dbe05e5bdf7"
   },
   "scripts/build-mathnet-index.ts": {
     "mtime": 1784293517.912171,
@@ -405,9 +405,9 @@
     "semantic_hash": "438646916435f39d59dd712a03a146a5"
   },
   "app/_landing/Flock.tsx": {
-    "mtime": 1784973261.9195766,
-    "ast_hash": "4ce2f87c04621b3e7af0f06139dd943f",
-    "semantic_hash": "4ce2f87c04621b3e7af0f06139dd943f"
+    "mtime": 1784993662.0626993,
+    "ast_hash": "2e080163034b4bd7002d56a820a60f4b",
+    "semantic_hash": "2e080163034b4bd7002d56a820a60f4b"
   },
   "app/_landing/Plane.tsx": {
     "mtime": 1784974064.956986,
@@ -543,5 +543,3980 @@
     "mtime": 1784969943.0957677,
     "ast_hash": "026b403873c7160ac9ec30adcaae8e45",
     "semantic_hash": "026b403873c7160ac9ec30adcaae8e45"
+  },
+  "app/api/durak/rooms/[code]/route.ts": {
+    "mtime": 1788561002.9847667,
+    "ast_hash": "1a53ef7f5d95f034db1fe277e319650e",
+    "semantic_hash": "1a53ef7f5d95f034db1fe277e319650e"
+  },
+  "app/api/durak/rooms/route.ts": {
+    "mtime": 1788559216.9249616,
+    "ast_hash": "4ab1354b7630151326e7abc5e5403e76",
+    "semantic_hash": "4ab1354b7630151326e7abc5e5403e76"
+  },
+  "app/durak/Entry.tsx": {
+    "mtime": 1788559607.250553,
+    "ast_hash": "bc2bcecf1ed3ebdff2bdc5ff74bc5d5c",
+    "semantic_hash": "bc2bcecf1ed3ebdff2bdc5ff74bc5d5c"
+  },
+  "app/durak/components/Card.tsx": {
+    "mtime": 1788560272.4014149,
+    "ast_hash": "70a40a4f233823f66d739abaef7c0081",
+    "semantic_hash": "70a40a4f233823f66d739abaef7c0081"
+  },
+  "app/durak/components/Options.tsx": {
+    "mtime": 1788559535.04065,
+    "ast_hash": "26bdf1c2bcd7d3641b9fe7d322103da6",
+    "semantic_hash": "26bdf1c2bcd7d3641b9fe7d322103da6"
+  },
+  "app/durak/components/Seat.tsx": {
+    "mtime": 1788559548.2319472,
+    "ast_hash": "e096a38ca1cd5c50c941c0f03e680e6f",
+    "semantic_hash": "e096a38ca1cd5c50c941c0f03e680e6f"
+  },
+  "app/durak/components/Table.tsx": {
+    "mtime": 1788560051.7552857,
+    "ast_hash": "c0ef0812eb6550c2a1f303e9089799b4",
+    "semantic_hash": "c0ef0812eb6550c2a1f303e9089799b4"
+  },
+  "app/durak/engine/actions.ts": {
+    "mtime": 1788558835.6595454,
+    "ast_hash": "c26fe1229839dbcb58f8b0cc9a88d77d",
+    "semantic_hash": "c26fe1229839dbcb58f8b0cc9a88d77d"
+  },
+  "app/durak/engine/cards.ts": {
+    "mtime": 1788558760.4546423,
+    "ast_hash": "4d4a193a78edceae56a61db0f368f395",
+    "semantic_hash": "4d4a193a78edceae56a61db0f368f395"
+  },
+  "app/durak/engine/reducer.ts": {
+    "mtime": 1788560179.5297332,
+    "ast_hash": "76b2aa12b77534d3ca6e2ac121063838",
+    "semantic_hash": "76b2aa12b77534d3ca6e2ac121063838"
+  },
+  "app/durak/engine/types.ts": {
+    "mtime": 1788560179.5287187,
+    "ast_hash": "94b24ce5f883cd2f886f43dfedb65db3",
+    "semantic_hash": "94b24ce5f883cd2f886f43dfedb65db3"
+  },
+  "app/durak/layout.tsx": {
+    "mtime": 1788559574.3364425,
+    "ast_hash": "8f473effc0bf66eb520a1b6f97ed8d1d",
+    "semantic_hash": "8f473effc0bf66eb520a1b6f97ed8d1d"
+  },
+  "app/durak/net/identity.ts": {
+    "mtime": 1788559249.1706078,
+    "ast_hash": "249e903b43bb2c49c3df87512b47d534",
+    "semantic_hash": "249e903b43bb2c49c3df87512b47d534"
+  },
+  "app/durak/net/useRoom.ts": {
+    "mtime": 1788561002.9857695,
+    "ast_hash": "75e4e41a4ad511b29f93faef00bf4770",
+    "semantic_hash": "75e4e41a4ad511b29f93faef00bf4770"
+  },
+  "app/durak/page.tsx": {
+    "mtime": 1788559610.5299354,
+    "ast_hash": "cd895b2ab1ba2764ca6e12821d267aef",
+    "semantic_hash": "cd895b2ab1ba2764ca6e12821d267aef"
+  },
+  "app/durak/room/[code]/RoomClient.tsx": {
+    "mtime": 1788560824.1852949,
+    "ast_hash": "50324f840ad5990a0d39558ed3ce3959",
+    "semantic_hash": "50324f840ad5990a0d39558ed3ce3959"
+  },
+  "app/durak/room/[code]/page.tsx": {
+    "mtime": 1788559694.2215235,
+    "ast_hash": "f61d6740ed899fd12dfbbb1aaf11d419",
+    "semantic_hash": "f61d6740ed899fd12dfbbb1aaf11d419"
+  },
+  "lib/durak/store.ts": {
+    "mtime": 1788561038.7793043,
+    "ast_hash": "ea794c2ab4a2bd130c24f2223fe9c0b1",
+    "semantic_hash": "ea794c2ab4a2bd130c24f2223fe9c0b1"
+  },
+  "lib/durak/validate.ts": {
+    "mtime": 1788559198.7269092,
+    "ast_hash": "07cef4152c2a80a6a139624334d18e3b",
+    "semantic_hash": "07cef4152c2a80a6a139624334d18e3b"
+  },
+  "public/people-index.json": {
+    "mtime": 1784894840.5934477,
+    "ast_hash": "2465b631bdf197a32e2797a975308aff",
+    "semantic_hash": "2465b631bdf197a32e2797a975308aff"
+  },
+  "scripts/durak-fuzz.ts": {
+    "mtime": 1788559094.5517206,
+    "ast_hash": "575e46b91c5d27d6a4ad1dda826e57be",
+    "semantic_hash": "575e46b91c5d27d6a4ad1dda826e57be"
+  },
+  "public/problems/icpc-2000-d1-p8-fig1.webp": {
+    "mtime": 1784894840.3188937,
+    "ast_hash": "f1749fb52e7a6e18052e138fe21397a9",
+    "semantic_hash": "f1749fb52e7a6e18052e138fe21397a9"
+  },
+  "public/problems/icpc-2001-d1-p3-fig1.webp": {
+    "mtime": 1784894835.920552,
+    "ast_hash": "6153a72635bc8355a70a4e8155ed70b2",
+    "semantic_hash": "6153a72635bc8355a70a4e8155ed70b2"
+  },
+  "public/problems/icpc-2001-d1-p5-fig1.webp": {
+    "mtime": 1784894836.146418,
+    "ast_hash": "8e72320222dd091c55d93ca98c4ec8f0",
+    "semantic_hash": "8e72320222dd091c55d93ca98c4ec8f0"
+  },
+  "public/problems/icpc-2003-d1-p10-fig1.webp": {
+    "mtime": 1784894836.2062974,
+    "ast_hash": "07cd1c71c865195eb60875bf60a2a9cc",
+    "semantic_hash": "07cd1c71c865195eb60875bf60a2a9cc"
+  },
+  "public/problems/icpc-2003-d1-p10-fig2.webp": {
+    "mtime": 1784894836.04757,
+    "ast_hash": "ed49744c46cee2aaecaa58c227d3843c",
+    "semantic_hash": "ed49744c46cee2aaecaa58c227d3843c"
+  },
+  "public/problems/icpc-2006-d1-p8-fig1.webp": {
+    "mtime": 1784894836.707113,
+    "ast_hash": "9b33094755fd6f0a3286103c7e38809e",
+    "semantic_hash": "9b33094755fd6f0a3286103c7e38809e"
+  },
+  "public/problems/icpc-2006-d1-p8-fig2.webp": {
+    "mtime": 1784894836.4154887,
+    "ast_hash": "152730f1857029bf57b5b9e060a7480a",
+    "semantic_hash": "152730f1857029bf57b5b9e060a7480a"
+  },
+  "public/problems/icpc-2011-d1-p3-fig1.webp": {
+    "mtime": 1784894835.9265926,
+    "ast_hash": "d01c53f23a00ec591986c98dd503c3b5",
+    "semantic_hash": "d01c53f23a00ec591986c98dd503c3b5"
+  },
+  "public/problems/icpc-2011-d1-p3-fig2.webp": {
+    "mtime": 1784894835.6703343,
+    "ast_hash": "75a1e8270bd4eaba8eef6b2a59fe9e0b",
+    "semantic_hash": "75a1e8270bd4eaba8eef6b2a59fe9e0b"
+  },
+  "public/problems/icpc-2011-d1-p9-fig1.webp": {
+    "mtime": 1784894835.8257616,
+    "ast_hash": "019a9271b263c522cd4fd55275b6dd43",
+    "semantic_hash": "019a9271b263c522cd4fd55275b6dd43"
+  },
+  "public/problems/icpc-2013-d1-p1-fig1.webp": {
+    "mtime": 1784894835.677558,
+    "ast_hash": "6e304a22af0376ec3e9f3e9516b59fdd",
+    "semantic_hash": "6e304a22af0376ec3e9f3e9516b59fdd"
+  },
+  "public/problems/icpc-2013-d1-p10-fig1.webp": {
+    "mtime": 1784894835.7348268,
+    "ast_hash": "567d07c2c24c7267d55e3d587158d0f1",
+    "semantic_hash": "567d07c2c24c7267d55e3d587158d0f1"
+  },
+  "public/problems/icpc-2013-d1-p3-fig1.webp": {
+    "mtime": 1784894835.6840706,
+    "ast_hash": "2650968198cfd9d6a1f1b36b842896e1",
+    "semantic_hash": "2650968198cfd9d6a1f1b36b842896e1"
+  },
+  "public/problems/icpc-2013-d1-p7-fig1.webp": {
+    "mtime": 1784894835.931812,
+    "ast_hash": "a7c77d5380b1648964991b8f7ad3869a",
+    "semantic_hash": "a7c77d5380b1648964991b8f7ad3869a"
+  },
+  "public/problems/icpc-2013-d1-p9-fig1.webp": {
+    "mtime": 1784894835.583474,
+    "ast_hash": "b351b119cea0b3e1705cc6005b565095",
+    "semantic_hash": "b351b119cea0b3e1705cc6005b565095"
+  },
+  "public/problems/icpc-2014-d1-p1-fig1.webp": {
+    "mtime": 1784894835.5302384,
+    "ast_hash": "0048a559620e87bc9cf3491f58be769f",
+    "semantic_hash": "0048a559620e87bc9cf3491f58be769f"
+  },
+  "public/problems/icpc-2014-d1-p10-fig1.webp": {
+    "mtime": 1784894835.5367765,
+    "ast_hash": "c0e28d9b7bcaf743d508e39a8349034e",
+    "semantic_hash": "c0e28d9b7bcaf743d508e39a8349034e"
+  },
+  "public/problems/icpc-2014-d1-p12-fig1.webp": {
+    "mtime": 1784894835.5890167,
+    "ast_hash": "811e703c5c37f7220cc1f6b06fa9cc06",
+    "semantic_hash": "811e703c5c37f7220cc1f6b06fa9cc06"
+  },
+  "public/problems/icpc-2014-d1-p3-fig1.webp": {
+    "mtime": 1784894835.541001,
+    "ast_hash": "0268ce3b705703bf4fd6f7a557760e39",
+    "semantic_hash": "0268ce3b705703bf4fd6f7a557760e39"
+  },
+  "public/problems/icpc-2015-d1-p1-fig1.webp": {
+    "mtime": 1784894835.54708,
+    "ast_hash": "3cdc6a648c9ea3958c9d653fb4ab0626",
+    "semantic_hash": "3cdc6a648c9ea3958c9d653fb4ab0626"
+  },
+  "public/problems/icpc-2015-d1-p10-fig1.webp": {
+    "mtime": 1784894835.553521,
+    "ast_hash": "66e72d37dbea28861e126eb344de5b06",
+    "semantic_hash": "66e72d37dbea28861e126eb344de5b06"
+  },
+  "public/problems/icpc-2015-d1-p11-fig1.webp": {
+    "mtime": 1784894835.559584,
+    "ast_hash": "09eceb1a98802a1d88445ab915e4ea2d",
+    "semantic_hash": "09eceb1a98802a1d88445ab915e4ea2d"
+  },
+  "public/problems/icpc-2015-d1-p13-fig1.webp": {
+    "mtime": 1784894836.054649,
+    "ast_hash": "449cea2d2099ff7598dd040f22250c97",
+    "semantic_hash": "449cea2d2099ff7598dd040f22250c97"
+  },
+  "public/problems/icpc-2015-d1-p2-fig1.webp": {
+    "mtime": 1784894837.1000948,
+    "ast_hash": "6f63cccabd3912d39dd79bce77eebe46",
+    "semantic_hash": "6f63cccabd3912d39dd79bce77eebe46"
+  },
+  "public/problems/icpc-2015-d1-p6-fig1.webp": {
+    "mtime": 1784894836.4215045,
+    "ast_hash": "c76456cc053925c5b874496e22fcbbac",
+    "semantic_hash": "c76456cc053925c5b874496e22fcbbac"
+  },
+  "public/problems/icpc-2015-d1-p8-fig1.webp": {
+    "mtime": 1784894836.4269361,
+    "ast_hash": "b412abc433ee0bb887c3e08ee725f1fb",
+    "semantic_hash": "b412abc433ee0bb887c3e08ee725f1fb"
+  },
+  "public/problems/icpc-2015-d1-p8-fig2.webp": {
+    "mtime": 1784894836.1522284,
+    "ast_hash": "a03c4d6351a107012a2d4eb48eea05e4",
+    "semantic_hash": "a03c4d6351a107012a2d4eb48eea05e4"
+  },
+  "public/problems/icpc-2015-d1-p9-fig1.webp": {
+    "mtime": 1784894836.0617516,
+    "ast_hash": "2930ffd8d9e4cef2a58217c17286211a",
+    "semantic_hash": "2930ffd8d9e4cef2a58217c17286211a"
+  },
+  "public/problems/icpc-2016-d1-p3-fig1.webp": {
+    "mtime": 1784894835.9910579,
+    "ast_hash": "cbbc0b1411cec12b9fad9f49158b35a5",
+    "semantic_hash": "cbbc0b1411cec12b9fad9f49158b35a5"
+  },
+  "public/problems/icpc-2016-d1-p4-fig1.webp": {
+    "mtime": 1784894835.5963469,
+    "ast_hash": "c654dfc73e907e24cbb6ac19150bd45f",
+    "semantic_hash": "c654dfc73e907e24cbb6ac19150bd45f"
+  },
+  "public/problems/icpc-2016-d1-p6-fig1.webp": {
+    "mtime": 1784894836.4332478,
+    "ast_hash": "5b1b7688abed50cce331ab3c2332c07f",
+    "semantic_hash": "5b1b7688abed50cce331ab3c2332c07f"
+  },
+  "public/problems/icpc-2016-d1-p7-fig1.webp": {
+    "mtime": 1784894835.6894593,
+    "ast_hash": "95e10257f8803194fa34e23fccabce05",
+    "semantic_hash": "95e10257f8803194fa34e23fccabce05"
+  },
+  "public/problems/icpc-2016-d1-p8-fig1.webp": {
+    "mtime": 1784894835.7412379,
+    "ast_hash": "e5f716bb8e78d5decfc2d273ddcd4407",
+    "semantic_hash": "e5f716bb8e78d5decfc2d273ddcd4407"
+  },
+  "public/problems/icpc-2016-d1-p8-fig2.webp": {
+    "mtime": 1784894835.6936169,
+    "ast_hash": "23aeae12dd07a82b14c86dc8c213f4ef",
+    "semantic_hash": "23aeae12dd07a82b14c86dc8c213f4ef"
+  },
+  "public/problems/icpc-2017-d1-p1-fig1.webp": {
+    "mtime": 1784894835.3287158,
+    "ast_hash": "342d41d2e30d430630c941f0cd81bb74",
+    "semantic_hash": "342d41d2e30d430630c941f0cd81bb74"
+  },
+  "public/problems/icpc-2017-d1-p3-fig1.webp": {
+    "mtime": 1784894835.3650546,
+    "ast_hash": "d910e52cc0514c3a8a43bd9c617e38ba",
+    "semantic_hash": "d910e52cc0514c3a8a43bd9c617e38ba"
+  },
+  "public/problems/icpc-2017-d1-p3-fig2.webp": {
+    "mtime": 1784894835.4587395,
+    "ast_hash": "1370a29cc271b85aed9ad9158869d317",
+    "semantic_hash": "1370a29cc271b85aed9ad9158869d317"
+  },
+  "public/problems/icpc-2017-d1-p7-fig1.webp": {
+    "mtime": 1784894836.2118738,
+    "ast_hash": "395910fb2bd514b5fc680088bfc56c03",
+    "semantic_hash": "395910fb2bd514b5fc680088bfc56c03"
+  },
+  "public/problems/icpc-2017-d1-p7-fig2.webp": {
+    "mtime": 1784894835.566424,
+    "ast_hash": "b9b8a836ded3de1a021d62a5b0808edb",
+    "semantic_hash": "b9b8a836ded3de1a021d62a5b0808edb"
+  },
+  "public/problems/icpc-2018-d1-p10-fig1.webp": {
+    "mtime": 1784894836.2965393,
+    "ast_hash": "1781dd5dc7cb3482078ae472b7d78394",
+    "semantic_hash": "1781dd5dc7cb3482078ae472b7d78394"
+  },
+  "public/problems/icpc-2018-d1-p11-fig1.webp": {
+    "mtime": 1784894835.7476034,
+    "ast_hash": "98a87abef2400ca26d5a62f35e1c642d",
+    "semantic_hash": "98a87abef2400ca26d5a62f35e1c642d"
+  },
+  "public/problems/icpc-2018-d1-p5-fig1.webp": {
+    "mtime": 1784894835.600341,
+    "ast_hash": "488ee6df12178ec41024df9b00b27dac",
+    "semantic_hash": "488ee6df12178ec41024df9b00b27dac"
+  },
+  "public/problems/icpc-2018-d1-p6-fig1.webp": {
+    "mtime": 1784894835.699224,
+    "ast_hash": "58dcd3dc70d7f79dfc638b9fe65be007",
+    "semantic_hash": "58dcd3dc70d7f79dfc638b9fe65be007"
+  },
+  "public/problems/icpc-2018-d1-p7-fig1.webp": {
+    "mtime": 1784894835.4647732,
+    "ast_hash": "7cb0ec5a982e98b5fe58a57b4f9959ec",
+    "semantic_hash": "7cb0ec5a982e98b5fe58a57b4f9959ec"
+  },
+  "public/problems/icpc-2018-d1-p8-fig1.webp": {
+    "mtime": 1784894835.605023,
+    "ast_hash": "824836ba8751d15a860f681b60f0fc34",
+    "semantic_hash": "824836ba8751d15a860f681b60f0fc34"
+  },
+  "public/problems/icpc-2018-d1-p9-fig1.webp": {
+    "mtime": 1784894835.7527769,
+    "ast_hash": "d40259d62bcaa012f5646e806969f739",
+    "semantic_hash": "d40259d62bcaa012f5646e806969f739"
+  },
+  "public/problems/icpc-2019-d1-p2-fig1.webp": {
+    "mtime": 1784894835.6120596,
+    "ast_hash": "5da1d09f8afee15123ee9a58f029b80b",
+    "semantic_hash": "5da1d09f8afee15123ee9a58f029b80b"
+  },
+  "public/problems/icpc-2019-d1-p3-fig1.webp": {
+    "mtime": 1784894835.5729647,
+    "ast_hash": "947c6ee9137f5701cd6a74e305201040",
+    "semantic_hash": "947c6ee9137f5701cd6a74e305201040"
+  },
+  "public/problems/icpc-2019-d1-p4-fig1.webp": {
+    "mtime": 1784894836.4408803,
+    "ast_hash": "518b210b2562f31b4d4009c0e39e7a7a",
+    "semantic_hash": "518b210b2562f31b4d4009c0e39e7a7a"
+  },
+  "public/problems/icpc-2019-d1-p5-fig1.webp": {
+    "mtime": 1784894836.068173,
+    "ast_hash": "0c04453148487fdaf180a64d11d33035",
+    "semantic_hash": "0c04453148487fdaf180a64d11d33035"
+  },
+  "public/problems/icpc-2019-d1-p6-fig1.webp": {
+    "mtime": 1784894835.7578,
+    "ast_hash": "e81fa045891b0a5c76a7fc64fc22d4ac",
+    "semantic_hash": "e81fa045891b0a5c76a7fc64fc22d4ac"
+  },
+  "public/problems/icpc-2019-d1-p8-fig1.webp": {
+    "mtime": 1784894835.6165726,
+    "ast_hash": "1aefe9d401228e87200ee436afc07270",
+    "semantic_hash": "1aefe9d401228e87200ee436afc07270"
+  },
+  "public/problems/icpc-2020-d1-p10-fig1.webp": {
+    "mtime": 1784894835.9999888,
+    "ast_hash": "612244e27cc90e5a249d40b270306989",
+    "semantic_hash": "612244e27cc90e5a249d40b270306989"
+  },
+  "public/problems/icpc-2020-d1-p11-fig1.webp": {
+    "mtime": 1784894835.8333905,
+    "ast_hash": "1edf334ffe80f336fc9bdc7d178d849b",
+    "semantic_hash": "1edf334ffe80f336fc9bdc7d178d849b"
+  },
+  "public/problems/icpc-2020-d1-p2-fig1.webp": {
+    "mtime": 1784894835.4717636,
+    "ast_hash": "0e87ee920f76cb2f2fe736ba16168ad2",
+    "semantic_hash": "0e87ee920f76cb2f2fe736ba16168ad2"
+  },
+  "public/problems/icpc-2020-d1-p3-fig1.webp": {
+    "mtime": 1784894835.76484,
+    "ast_hash": "210a90800b0377129222306942ee95b2",
+    "semantic_hash": "210a90800b0377129222306942ee95b2"
+  },
+  "public/problems/icpc-2020-d1-p3-fig2.webp": {
+    "mtime": 1784894836.0735776,
+    "ast_hash": "4471869165296c5c1e6541a49996425e",
+    "semantic_hash": "4471869165296c5c1e6541a49996425e"
+  },
+  "public/problems/icpc-2020-d1-p5-fig1.webp": {
+    "mtime": 1784894835.623046,
+    "ast_hash": "d32912b841e28283fa7f5b88ea781079",
+    "semantic_hash": "d32912b841e28283fa7f5b88ea781079"
+  },
+  "public/problems/icpc-2020-d1-p5-fig2.webp": {
+    "mtime": 1784894835.477295,
+    "ast_hash": "eb0323ad8e568af068285f95569c2ed5",
+    "semantic_hash": "eb0323ad8e568af068285f95569c2ed5"
+  },
+  "public/problems/icpc-2021-d1-p10-fig1.webp": {
+    "mtime": 1784894835.4834738,
+    "ast_hash": "bfc46f48c66bd8c86a3516d6b9d62aa7",
+    "semantic_hash": "bfc46f48c66bd8c86a3516d6b9d62aa7"
+  },
+  "public/problems/icpc-2021-d1-p12-fig1.webp": {
+    "mtime": 1784894835.629925,
+    "ast_hash": "ea2e070dd1bab9e85b0e64b6196cc2e8",
+    "semantic_hash": "ea2e070dd1bab9e85b0e64b6196cc2e8"
+  },
+  "public/problems/icpc-2021-d1-p4-fig1.webp": {
+    "mtime": 1784894835.841259,
+    "ast_hash": "6222c1096ceb33182a6da9e901d61f28",
+    "semantic_hash": "6222c1096ceb33182a6da9e901d61f28"
+  },
+  "public/problems/icpc-2021-d1-p6-fig1.webp": {
+    "mtime": 1784894835.487477,
+    "ast_hash": "935c328a2cfcfd427e1b4d20f19e29b5",
+    "semantic_hash": "935c328a2cfcfd427e1b4d20f19e29b5"
+  },
+  "public/problems/icpc-2021-d1-p7-fig1.webp": {
+    "mtime": 1784894835.49448,
+    "ast_hash": "9bfc43bfd860aead2164218d147703db",
+    "semantic_hash": "9bfc43bfd860aead2164218d147703db"
+  },
+  "public/problems/icpc-2021-d1-p9-fig1.webp": {
+    "mtime": 1784894835.500357,
+    "ast_hash": "d53946dce38c36db8c3ed919dbca20ac",
+    "semantic_hash": "d53946dce38c36db8c3ed919dbca20ac"
+  },
+  "public/problems/icpc-2022-d1-p1-fig1.webp": {
+    "mtime": 1784894836.1572785,
+    "ast_hash": "0c3330f2d4faa0429c6c8f8989af725f",
+    "semantic_hash": "0c3330f2d4faa0429c6c8f8989af725f"
+  },
+  "public/problems/icpc-2022-d1-p11-fig1.webp": {
+    "mtime": 1784894835.8472984,
+    "ast_hash": "8c04ed4eeb7b27181aa89f91d804bbb2",
+    "semantic_hash": "8c04ed4eeb7b27181aa89f91d804bbb2"
+  },
+  "public/problems/icpc-2022-d1-p5-fig1.webp": {
+    "mtime": 1784894835.637015,
+    "ast_hash": "586086c8bccf7f65c092f49f0c4eb16b",
+    "semantic_hash": "586086c8bccf7f65c092f49f0c4eb16b"
+  },
+  "public/problems/icpc-2022-d1-p6-fig1.webp": {
+    "mtime": 1784894836.0060048,
+    "ast_hash": "0a784ec51b525bb6f1f9ce65fba2b596",
+    "semantic_hash": "0a784ec51b525bb6f1f9ce65fba2b596"
+  },
+  "public/problems/icpc-2022-d1-p6-fig2.webp": {
+    "mtime": 1784894835.939115,
+    "ast_hash": "a9bb2b92e1e422dfc337281229a74cfc",
+    "semantic_hash": "a9bb2b92e1e422dfc337281229a74cfc"
+  },
+  "public/problems/icpc-2023-d1-p11-fig1.webp": {
+    "mtime": 1784894835.5781152,
+    "ast_hash": "73ecccb639e3a779ba6e388960849d7d",
+    "semantic_hash": "73ecccb639e3a779ba6e388960849d7d"
+  },
+  "public/problems/icpc-2023-d1-p4-fig1.webp": {
+    "mtime": 1784894835.504643,
+    "ast_hash": "586086c8bccf7f65c092f49f0c4eb16b",
+    "semantic_hash": "586086c8bccf7f65c092f49f0c4eb16b"
+  },
+  "public/problems/icpc-2023-d1-p6-fig1.webp": {
+    "mtime": 1784894835.3716078,
+    "ast_hash": "02a6fa0f7e386ca6daff07a97e7fd15c",
+    "semantic_hash": "02a6fa0f7e386ca6daff07a97e7fd15c"
+  },
+  "public/problems/icpc-2023-d1-p7-fig1.webp": {
+    "mtime": 1784894835.945127,
+    "ast_hash": "76636f86d339f52d4cbda9a1dcece98e",
+    "semantic_hash": "76636f86d339f52d4cbda9a1dcece98e"
+  },
+  "public/problems/icpc-2024-d1-p1-fig1.webp": {
+    "mtime": 1784894835.950713,
+    "ast_hash": "56ca2a36da362c8a6b1082f6bfe56382",
+    "semantic_hash": "56ca2a36da362c8a6b1082f6bfe56382"
+  },
+  "public/problems/icpc-2024-d1-p1-fig2.webp": {
+    "mtime": 1784894835.8532865,
+    "ast_hash": "5d78c5724f7265d4fb61fb8b61701d40",
+    "semantic_hash": "5d78c5724f7265d4fb61fb8b61701d40"
+  },
+  "public/problems/icpc-2024-d1-p11-fig1.webp": {
+    "mtime": 1784894835.7689443,
+    "ast_hash": "de79b39b5750af82630adfc8e1694132",
+    "semantic_hash": "de79b39b5750af82630adfc8e1694132"
+  },
+  "public/problems/icpc-2024-d1-p8-fig1.webp": {
+    "mtime": 1784894835.9577987,
+    "ast_hash": "428f7043ba8d4adf7260b2b0020cbeae",
+    "semantic_hash": "428f7043ba8d4adf7260b2b0020cbeae"
+  },
+  "public/problems/icpc-2025-d1-p1-fig1.webp": {
+    "mtime": 1784894835.7756004,
+    "ast_hash": "fddc98ea21ee707851e2c578a3fe229a",
+    "semantic_hash": "fddc98ea21ee707851e2c578a3fe229a"
+  },
+  "public/problems/icpc-2025-d1-p10-fig1.webp": {
+    "mtime": 1784894835.37658,
+    "ast_hash": "e8cd5e82c057de20d7722ef0f7f699d5",
+    "semantic_hash": "e8cd5e82c057de20d7722ef0f7f699d5"
+  },
+  "public/problems/icpc-2025-d1-p11-fig1.webp": {
+    "mtime": 1784894835.6426642,
+    "ast_hash": "46550553829300924a59f57597b2a1c2",
+    "semantic_hash": "46550553829300924a59f57597b2a1c2"
+  },
+  "public/problems/icpc-2025-d1-p12-fig1.webp": {
+    "mtime": 1784894835.646225,
+    "ast_hash": "f773c9d8182f9da5bdec80d5e9ba8053",
+    "semantic_hash": "f773c9d8182f9da5bdec80d5e9ba8053"
+  },
+  "public/problems/icpc-2025-d1-p3-fig1.webp": {
+    "mtime": 1784894835.5127828,
+    "ast_hash": "f63655b794cb4a01c39e18a8a5374381",
+    "semantic_hash": "f63655b794cb4a01c39e18a8a5374381"
+  },
+  "public/problems/icpc-2025-d1-p6-fig1.webp": {
+    "mtime": 1784894835.8606722,
+    "ast_hash": "4b347002768fc9dd379b7c01a2cc6758",
+    "semantic_hash": "4b347002768fc9dd379b7c01a2cc6758"
+  },
+  "public/problems/icpc-2025-d1-p7-fig1.webp": {
+    "mtime": 1784894835.7811477,
+    "ast_hash": "8a5579613484c46d4afe8fb73eee79f5",
+    "semantic_hash": "8a5579613484c46d4afe8fb73eee79f5"
+  },
+  "public/problems/icpc-2025-d1-p9-fig1.webp": {
+    "mtime": 1784894835.786144,
+    "ast_hash": "79ac0c73cd82950c85df784df1ecc03e",
+    "semantic_hash": "79ac0c73cd82950c85df784df1ecc03e"
+  },
+  "public/problems/imc-1994-d1-p1-solution.webp": {
+    "mtime": 1784894837.3605347,
+    "ast_hash": "5d7c2ea44d97d12911c4394b1c74aec3",
+    "semantic_hash": "5d7c2ea44d97d12911c4394b1c74aec3"
+  },
+  "public/problems/imc-1994-d1-p1-statement.webp": {
+    "mtime": 1784894836.3037982,
+    "ast_hash": "cc644f7af8102901e6a069dac9aba4fc",
+    "semantic_hash": "cc644f7af8102901e6a069dac9aba4fc"
+  },
+  "public/problems/imc-1994-d1-p2-solution.webp": {
+    "mtime": 1784894840.3289523,
+    "ast_hash": "972c974c6fa04d1e0af231791d324297",
+    "semantic_hash": "972c974c6fa04d1e0af231791d324297"
+  },
+  "public/problems/imc-1994-d1-p2-statement.webp": {
+    "mtime": 1784894840.3545218,
+    "ast_hash": "7815497dc9d9d8972136b75273615a55",
+    "semantic_hash": "7815497dc9d9d8972136b75273615a55"
+  },
+  "public/problems/imc-1994-d1-p3-solution.webp": {
+    "mtime": 1784894840.337908,
+    "ast_hash": "b2184498ffd9d89da512806e57b70ede",
+    "semantic_hash": "b2184498ffd9d89da512806e57b70ede"
+  },
+  "public/problems/imc-1994-d1-p3-statement.webp": {
+    "mtime": 1784894840.34417,
+    "ast_hash": "45955dc32fbe53064c53f8ac3b6d68d5",
+    "semantic_hash": "45955dc32fbe53064c53f8ac3b6d68d5"
+  },
+  "public/problems/imc-1994-d1-p4-solution.webp": {
+    "mtime": 1784894840.3495102,
+    "ast_hash": "52076a2e310525ddf2700d9669b795fd",
+    "semantic_hash": "52076a2e310525ddf2700d9669b795fd"
+  },
+  "public/problems/imc-1994-d1-p4-statement.webp": {
+    "mtime": 1784894840.3600523,
+    "ast_hash": "ad2fd353af5158355607f3c811c91fbb",
+    "semantic_hash": "ad2fd353af5158355607f3c811c91fbb"
+  },
+  "public/problems/imc-1994-d1-p5-solution.webp": {
+    "mtime": 1784894839.8768153,
+    "ast_hash": "acaf2c069c48a58ef3073cc59268da9b",
+    "semantic_hash": "acaf2c069c48a58ef3073cc59268da9b"
+  },
+  "public/problems/imc-1994-d1-p5-statement.webp": {
+    "mtime": 1784894839.7582483,
+    "ast_hash": "b2c1507531766abb83b2b8c87595166e",
+    "semantic_hash": "b2c1507531766abb83b2b8c87595166e"
+  },
+  "public/problems/imc-1994-d1-p6-solution.webp": {
+    "mtime": 1784894838.208037,
+    "ast_hash": "9f3fec7264e1cfe823a8e323e7c1b695",
+    "semantic_hash": "9f3fec7264e1cfe823a8e323e7c1b695"
+  },
+  "public/problems/imc-1994-d1-p6-statement.webp": {
+    "mtime": 1784894837.5223496,
+    "ast_hash": "5a57de26d13c9a3e788a9f29b31263dc",
+    "semantic_hash": "5a57de26d13c9a3e788a9f29b31263dc"
+  },
+  "public/problems/imc-1994-d2-p1-solution.webp": {
+    "mtime": 1784894837.3842833,
+    "ast_hash": "53ec509ae656e74c03eb4ad2d79918ee",
+    "semantic_hash": "53ec509ae656e74c03eb4ad2d79918ee"
+  },
+  "public/problems/imc-1994-d2-p1-statement.webp": {
+    "mtime": 1784894837.4024923,
+    "ast_hash": "827914b5182e9243c2ea45781333d81f",
+    "semantic_hash": "827914b5182e9243c2ea45781333d81f"
+  },
+  "public/problems/imc-1994-d2-p2-solution.webp": {
+    "mtime": 1784894837.5010617,
+    "ast_hash": "787ca31b0ce6a5e8d0cc68b0f5f8ad77",
+    "semantic_hash": "787ca31b0ce6a5e8d0cc68b0f5f8ad77"
+  },
+  "public/problems/imc-1994-d2-p2-statement.webp": {
+    "mtime": 1784894837.353122,
+    "ast_hash": "b1e81723090e4e4756cffa4c94c0cba6",
+    "semantic_hash": "b1e81723090e4e4756cffa4c94c0cba6"
+  },
+  "public/problems/imc-1994-d2-p3-solution.webp": {
+    "mtime": 1784894837.3085406,
+    "ast_hash": "a90ae92e9531371b81dc12eac9dc96e5",
+    "semantic_hash": "a90ae92e9531371b81dc12eac9dc96e5"
+  },
+  "public/problems/imc-1994-d2-p3-statement.webp": {
+    "mtime": 1784894838.479127,
+    "ast_hash": "6d1acfbfc6dbace138783c37e21ca89b",
+    "semantic_hash": "6d1acfbfc6dbace138783c37e21ca89b"
+  },
+  "public/problems/imc-1994-d2-p4-solution.webp": {
+    "mtime": 1784894840.2859943,
+    "ast_hash": "9a2acbddd8c2ac4058b62ea9cac5c934",
+    "semantic_hash": "9a2acbddd8c2ac4058b62ea9cac5c934"
+  },
+  "public/problems/imc-1994-d2-p4-statement.webp": {
+    "mtime": 1784894836.0154574,
+    "ast_hash": "adf20d718249c3813296607fd91a7a0c",
+    "semantic_hash": "adf20d718249c3813296607fd91a7a0c"
+  },
+  "public/problems/imc-1994-d2-p5-solution.webp": {
+    "mtime": 1784894839.3386073,
+    "ast_hash": "aa621548c13430838a2b8c38edade511",
+    "semantic_hash": "aa621548c13430838a2b8c38edade511"
+  },
+  "public/problems/imc-1994-d2-p5-statement.webp": {
+    "mtime": 1784894836.5774674,
+    "ast_hash": "350be92bd5ba5005d4d8107f1049eecd",
+    "semantic_hash": "350be92bd5ba5005d4d8107f1049eecd"
+  },
+  "public/problems/imc-1994-d2-p6-solution.webp": {
+    "mtime": 1784894836.7162738,
+    "ast_hash": "8690e0b9e1461dd307d06fc99c358805",
+    "semantic_hash": "8690e0b9e1461dd307d06fc99c358805"
+  },
+  "public/problems/imc-1994-d2-p6-statement.webp": {
+    "mtime": 1784894836.162505,
+    "ast_hash": "5557d4dc83dbd01af41868566c721783",
+    "semantic_hash": "5557d4dc83dbd01af41868566c721783"
+  },
+  "public/problems/imc-1995-d1-p1-solution.webp": {
+    "mtime": 1784894836.0798008,
+    "ast_hash": "7076024b3832320da41a92b3559a9ecf",
+    "semantic_hash": "7076024b3832320da41a92b3559a9ecf"
+  },
+  "public/problems/imc-1995-d1-p1-statement.webp": {
+    "mtime": 1784894836.0850203,
+    "ast_hash": "8381def782bfee109ef7f875112d52f6",
+    "semantic_hash": "8381def782bfee109ef7f875112d52f6"
+  },
+  "public/problems/imc-1995-d1-p2-solution.webp": {
+    "mtime": 1784894836.0912647,
+    "ast_hash": "8cc4feb88992bd8c1b7fc944bdd514f5",
+    "semantic_hash": "8cc4feb88992bd8c1b7fc944bdd514f5"
+  },
+  "public/problems/imc-1995-d1-p2-statement.webp": {
+    "mtime": 1784894839.8836508,
+    "ast_hash": "54f485d132456b0f79507a4f21dc0745",
+    "semantic_hash": "54f485d132456b0f79507a4f21dc0745"
+  },
+  "public/problems/imc-1995-d1-p3-solution.webp": {
+    "mtime": 1784894839.7647421,
+    "ast_hash": "e5efe41bd83fcf4a43f98bfde5351b5a",
+    "semantic_hash": "e5efe41bd83fcf4a43f98bfde5351b5a"
+  },
+  "public/problems/imc-1995-d1-p3-statement.webp": {
+    "mtime": 1784894840.2108195,
+    "ast_hash": "3d98924f436e78feeb998a3c1737790c",
+    "semantic_hash": "3d98924f436e78feeb998a3c1737790c"
+  },
+  "public/problems/imc-1995-d1-p4-solution.webp": {
+    "mtime": 1784894839.0772724,
+    "ast_hash": "709914d2bfd30480a4a5443137d88674",
+    "semantic_hash": "709914d2bfd30480a4a5443137d88674"
+  },
+  "public/problems/imc-1995-d1-p4-statement.webp": {
+    "mtime": 1784894839.5352044,
+    "ast_hash": "6621661cd00f05ba30850d7013b88514",
+    "semantic_hash": "6621661cd00f05ba30850d7013b88514"
+  },
+  "public/problems/imc-1995-d1-p5-solution.webp": {
+    "mtime": 1784894838.4886436,
+    "ast_hash": "f60914d99d0ee7fa9fb644dd3c595336",
+    "semantic_hash": "f60914d99d0ee7fa9fb644dd3c595336"
+  },
+  "public/problems/imc-1995-d1-p5-statement.webp": {
+    "mtime": 1784894839.7707806,
+    "ast_hash": "3090c718befd9d8707b420a2d4734403",
+    "semantic_hash": "3090c718befd9d8707b420a2d4734403"
+  },
+  "public/problems/imc-1995-d1-p6-solution.webp": {
+    "mtime": 1784894838.810455,
+    "ast_hash": "d5ee9b9a53a1f5fc791b5a236d770680",
+    "semantic_hash": "d5ee9b9a53a1f5fc791b5a236d770680"
+  },
+  "public/problems/imc-1995-d1-p6-statement.webp": {
+    "mtime": 1784894839.0842516,
+    "ast_hash": "a553557a54d6d365a7d129c67e323fe7",
+    "semantic_hash": "a553557a54d6d365a7d129c67e323fe7"
+  },
+  "public/problems/imc-1995-d2-p1-solution.webp": {
+    "mtime": 1784894839.9586256,
+    "ast_hash": "3436c468f5498d8fa9774a4dfd860299",
+    "semantic_hash": "3436c468f5498d8fa9774a4dfd860299"
+  },
+  "public/problems/imc-1995-d2-p1-statement.webp": {
+    "mtime": 1784894840.290943,
+    "ast_hash": "b694da587a66242912340c64912540b7",
+    "semantic_hash": "b694da587a66242912340c64912540b7"
+  },
+  "public/problems/imc-1995-d2-p2-solution.webp": {
+    "mtime": 1784894840.0252392,
+    "ast_hash": "6a8cb2671a16529b355f1efa24504dac",
+    "semantic_hash": "6a8cb2671a16529b355f1efa24504dac"
+  },
+  "public/problems/imc-1995-d2-p2-statement.webp": {
+    "mtime": 1784894839.5411208,
+    "ast_hash": "b1e8ccf7f9243adeedc0a75add877486",
+    "semantic_hash": "b1e8ccf7f9243adeedc0a75add877486"
+  },
+  "public/problems/imc-1995-d2-p3-solution.webp": {
+    "mtime": 1784894840.178913,
+    "ast_hash": "6f0b9ced4c6efaf1555a2772c3241e90",
+    "semantic_hash": "6f0b9ced4c6efaf1555a2772c3241e90"
+  },
+  "public/problems/imc-1995-d2-p3-statement.webp": {
+    "mtime": 1784894838.8165085,
+    "ast_hash": "bb58dd053adb8cafc99394c543162667",
+    "semantic_hash": "bb58dd053adb8cafc99394c543162667"
+  },
+  "public/problems/imc-1995-d2-p4-solution.webp": {
+    "mtime": 1784894840.1853888,
+    "ast_hash": "9192bdef01cf2d92fe3c0a617535a27e",
+    "semantic_hash": "9192bdef01cf2d92fe3c0a617535a27e"
+  },
+  "public/problems/imc-1995-d2-p4-statement.webp": {
+    "mtime": 1784894837.9215863,
+    "ast_hash": "12cc121b231c654e5371e37cce7ecdc7",
+    "semantic_hash": "12cc121b231c654e5371e37cce7ecdc7"
+  },
+  "public/problems/imc-1995-d2-p5-solution.webp": {
+    "mtime": 1784894838.2140505,
+    "ast_hash": "f3131afbb42544ae6857a299b9ce39b5",
+    "semantic_hash": "f3131afbb42544ae6857a299b9ce39b5"
+  },
+  "public/problems/imc-1995-d2-p5-statement.webp": {
+    "mtime": 1784894840.248935,
+    "ast_hash": "937794e7daad8dfd5d36bddc02af9d7b",
+    "semantic_hash": "937794e7daad8dfd5d36bddc02af9d7b"
+  },
+  "public/problems/imc-1995-d2-p6-solution.webp": {
+    "mtime": 1784894840.031735,
+    "ast_hash": "95c0c18287fef55faf58fd753d308c13",
+    "semantic_hash": "95c0c18287fef55faf58fd753d308c13"
+  },
+  "public/problems/imc-1995-d2-p6-statement.webp": {
+    "mtime": 1784894839.8918219,
+    "ast_hash": "d2c42df88478de00469c7c0c95bf83ec",
+    "semantic_hash": "d2c42df88478de00469c7c0c95bf83ec"
+  },
+  "public/problems/imc-1996-d1-p1-solution.webp": {
+    "mtime": 1784894838.824134,
+    "ast_hash": "005d802af97142a18aeb75868476c59c",
+    "semantic_hash": "005d802af97142a18aeb75868476c59c"
+  },
+  "public/problems/imc-1996-d1-p1-statement.webp": {
+    "mtime": 1784894838.219599,
+    "ast_hash": "3e5087c3f164e3856ffa7d14b3847f08",
+    "semantic_hash": "3e5087c3f164e3856ffa7d14b3847f08"
+  },
+  "public/problems/imc-1996-d1-p2-solution.webp": {
+    "mtime": 1784894839.5484955,
+    "ast_hash": "4e864f230a5f3aba285aca36be2f5e9a",
+    "semantic_hash": "4e864f230a5f3aba285aca36be2f5e9a"
+  },
+  "public/problems/imc-1996-d1-p2-statement.webp": {
+    "mtime": 1784894839.3440816,
+    "ast_hash": "3fca9d834ba315f48d1db8a06150e8d0",
+    "semantic_hash": "3fca9d834ba315f48d1db8a06150e8d0"
+  },
+  "public/problems/imc-1996-d1-p3-solution.webp": {
+    "mtime": 1784894836.723908,
+    "ast_hash": "d75f76a4d18938f16a91eb3a3b3a068e",
+    "semantic_hash": "d75f76a4d18938f16a91eb3a3b3a068e"
+  },
+  "public/problems/imc-1996-d1-p3-statement.webp": {
+    "mtime": 1784894836.4464762,
+    "ast_hash": "3565b39368ff8bbced1083fc730ccb01",
+    "semantic_hash": "3565b39368ff8bbced1083fc730ccb01"
+  },
+  "public/problems/imc-1996-d1-p4-solution.webp": {
+    "mtime": 1784894838.2268412,
+    "ast_hash": "71a7aa49ff26ce2713f59a927f47fa6e",
+    "semantic_hash": "71a7aa49ff26ce2713f59a927f47fa6e"
+  },
+  "public/problems/imc-1996-d1-p4-statement.webp": {
+    "mtime": 1784894836.7313359,
+    "ast_hash": "a2c16e83cfb15f8763f7e7d2e9f6ee3f",
+    "semantic_hash": "a2c16e83cfb15f8763f7e7d2e9f6ee3f"
+  },
+  "public/problems/imc-1996-d1-p5-solution.webp": {
+    "mtime": 1784894840.3234136,
+    "ast_hash": "50643e47a2474e77daa98e6aac53c6c4",
+    "semantic_hash": "50643e47a2474e77daa98e6aac53c6c4"
+  },
+  "public/problems/imc-1996-d1-p5-statement.webp": {
+    "mtime": 1784894839.555905,
+    "ast_hash": "21bcbaca1155bad4aa0e481fa35e5faa",
+    "semantic_hash": "21bcbaca1155bad4aa0e481fa35e5faa"
+  },
+  "public/problems/imc-1996-d1-p6-solution.webp": {
+    "mtime": 1784894839.0908065,
+    "ast_hash": "b020498f8e496d07b52d0d3d3d7a6001",
+    "semantic_hash": "b020498f8e496d07b52d0d3d3d7a6001"
+  },
+  "public/problems/imc-1996-d1-p6-statement.webp": {
+    "mtime": 1784894839.099298,
+    "ast_hash": "042653138484fd706459292c3311c1fb",
+    "semantic_hash": "042653138484fd706459292c3311c1fb"
+  },
+  "public/problems/imc-1996-d2-p1-solution.webp": {
+    "mtime": 1784894839.5640254,
+    "ast_hash": "7fae600acea6f63e447d02415f42fe0f",
+    "semantic_hash": "7fae600acea6f63e447d02415f42fe0f"
+  },
+  "public/problems/imc-1996-d2-p1-statement.webp": {
+    "mtime": 1784894838.4938335,
+    "ast_hash": "e58e96adfd76642d33e4f6aa0fffbddc",
+    "semantic_hash": "e58e96adfd76642d33e4f6aa0fffbddc"
+  },
+  "public/problems/imc-1996-d2-p2-solution.webp": {
+    "mtime": 1784894837.7148542,
+    "ast_hash": "870071147b7ed58d3564093b52e4350c",
+    "semantic_hash": "870071147b7ed58d3564093b52e4350c"
+  },
+  "public/problems/imc-1996-d2-p2-statement.webp": {
+    "mtime": 1784894839.5705335,
+    "ast_hash": "bd7ab2d30cb9a945305eb5579ade5ae0",
+    "semantic_hash": "bd7ab2d30cb9a945305eb5579ade5ae0"
+  },
+  "public/problems/imc-1996-d2-p3-solution.webp": {
+    "mtime": 1784894837.7236147,
+    "ast_hash": "0eca66b4718294b52453e984568d1295",
+    "semantic_hash": "0eca66b4718294b52453e984568d1295"
+  },
+  "public/problems/imc-1996-d2-p3-statement.webp": {
+    "mtime": 1784894838.8287268,
+    "ast_hash": "9a7c648b5b2a2fbea23a4890fc3794c1",
+    "semantic_hash": "9a7c648b5b2a2fbea23a4890fc3794c1"
+  },
+  "public/problems/imc-1996-d2-p4-solution.webp": {
+    "mtime": 1784894837.6186152,
+    "ast_hash": "dde7ed5113d02d3256ddb541361c3bcd",
+    "semantic_hash": "dde7ed5113d02d3256ddb541361c3bcd"
+  },
+  "public/problems/imc-1996-d2-p4-statement.webp": {
+    "mtime": 1784894839.578548,
+    "ast_hash": "6cc094ed5638986c503527743ab39a80",
+    "semantic_hash": "6cc094ed5638986c503527743ab39a80"
+  },
+  "public/problems/imc-1996-d2-p5-solution.webp": {
+    "mtime": 1784894837.9292257,
+    "ast_hash": "170769807a8486d9e07ca7b3f6171868",
+    "semantic_hash": "170769807a8486d9e07ca7b3f6171868"
+  },
+  "public/problems/imc-1996-d2-p5-statement.webp": {
+    "mtime": 1784894837.7281077,
+    "ast_hash": "03299d1e3d6102b22850361516afaf5f",
+    "semantic_hash": "03299d1e3d6102b22850361516afaf5f"
+  },
+  "public/problems/imc-1996-d2-p6-solution.webp": {
+    "mtime": 1784894837.9385679,
+    "ast_hash": "3c7af846983167f5e72f10f6ffb5defa",
+    "semantic_hash": "3c7af846983167f5e72f10f6ffb5defa"
+  },
+  "public/problems/imc-1996-d2-p6-statement.webp": {
+    "mtime": 1784894837.9463856,
+    "ast_hash": "60ba9b1ac5b44ba405811f67435a42c6",
+    "semantic_hash": "60ba9b1ac5b44ba405811f67435a42c6"
+  },
+  "public/problems/imc-1997-d1-p1-solution.webp": {
+    "mtime": 1784894838.230836,
+    "ast_hash": "91019f08a12d736aeabaa304709cb706",
+    "semantic_hash": "91019f08a12d736aeabaa304709cb706"
+  },
+  "public/problems/imc-1997-d1-p1-statement.webp": {
+    "mtime": 1784894838.501785,
+    "ast_hash": "fa5c8a0772988b43bbe793b07e2929ef",
+    "semantic_hash": "fa5c8a0772988b43bbe793b07e2929ef"
+  },
+  "public/problems/imc-1997-d1-p2-solution.webp": {
+    "mtime": 1784894837.4632614,
+    "ast_hash": "f247742fd46a9a22f6bb8eb8910197a2",
+    "semantic_hash": "f247742fd46a9a22f6bb8eb8910197a2"
+  },
+  "public/problems/imc-1997-d1-p2-statement.webp": {
+    "mtime": 1784894838.5058174,
+    "ast_hash": "314b38915d6dd7a8e1f3784217eec714",
+    "semantic_hash": "314b38915d6dd7a8e1f3784217eec714"
+  },
+  "public/problems/imc-1997-d1-p3-solution.webp": {
+    "mtime": 1784894837.733387,
+    "ast_hash": "b3be3413fc790af460c5e788263df94f",
+    "semantic_hash": "b3be3413fc790af460c5e788263df94f"
+  },
+  "public/problems/imc-1997-d1-p3-statement.webp": {
+    "mtime": 1784894839.7798665,
+    "ast_hash": "dbbfdc9e472d9c28cfb9a546d648323c",
+    "semantic_hash": "dbbfdc9e472d9c28cfb9a546d648323c"
+  },
+  "public/problems/imc-1997-d1-p4-solution.webp": {
+    "mtime": 1784894839.356658,
+    "ast_hash": "aeffb35c99ccab91d3eb466f197599c9",
+    "semantic_hash": "aeffb35c99ccab91d3eb466f197599c9"
+  },
+  "public/problems/imc-1997-d1-p4-statement.webp": {
+    "mtime": 1784894837.952851,
+    "ast_hash": "e1e73743adef783051cbc85bac943b31",
+    "semantic_hash": "e1e73743adef783051cbc85bac943b31"
+  },
+  "public/problems/imc-1997-d1-p5-solution.webp": {
+    "mtime": 1784894839.104309,
+    "ast_hash": "6c932399a45a9fe205698a75380a5c19",
+    "semantic_hash": "6c932399a45a9fe205698a75380a5c19"
+  },
+  "public/problems/imc-1997-d1-p5-statement.webp": {
+    "mtime": 1784894837.5613203,
+    "ast_hash": "d5c735a5eb198ae85df367e938277127",
+    "semantic_hash": "d5c735a5eb198ae85df367e938277127"
+  },
+  "public/problems/imc-1997-d1-p6-solution.webp": {
+    "mtime": 1784894837.7388005,
+    "ast_hash": "f7dd15f1475284ed809ed84ce89f804a",
+    "semantic_hash": "f7dd15f1475284ed809ed84ce89f804a"
+  },
+  "public/problems/imc-1997-d1-p6-statement.webp": {
+    "mtime": 1784894836.5834932,
+    "ast_hash": "caa8773ff7b6fd88151b20ca663bf27c",
+    "semantic_hash": "caa8773ff7b6fd88151b20ca663bf27c"
+  },
+  "public/problems/imc-1997-d2-p1-solution.webp": {
+    "mtime": 1784894839.5834966,
+    "ast_hash": "1fda9de5f239c4a5d3fd9b421d037d45",
+    "semantic_hash": "1fda9de5f239c4a5d3fd9b421d037d45"
+  },
+  "public/problems/imc-1997-d2-p1-statement.webp": {
+    "mtime": 1784894839.3616624,
+    "ast_hash": "ec67477a977ac5e3f30597e3131b7bf8",
+    "semantic_hash": "ec67477a977ac5e3f30597e3131b7bf8"
+  },
+  "public/problems/imc-1997-d2-p2-solution.webp": {
+    "mtime": 1784894837.962541,
+    "ast_hash": "6d7f97e0ed2bc1a9aa47056f01a04f6e",
+    "semantic_hash": "6d7f97e0ed2bc1a9aa47056f01a04f6e"
+  },
+  "public/problems/imc-1997-d2-p2-statement.webp": {
+    "mtime": 1784894838.512113,
+    "ast_hash": "0e5a86c0ed9f5395e1fb26e168bceedd",
+    "semantic_hash": "0e5a86c0ed9f5395e1fb26e168bceedd"
+  },
+  "public/problems/imc-1997-d2-p3-solution.webp": {
+    "mtime": 1784894837.7438328,
+    "ast_hash": "32e8f2f29b58a761e7e92cf4af084da9",
+    "semantic_hash": "32e8f2f29b58a761e7e92cf4af084da9"
+  },
+  "public/problems/imc-1997-d2-p3-statement.webp": {
+    "mtime": 1784894837.75121,
+    "ast_hash": "8fda479323ad250448538bd33671c458",
+    "semantic_hash": "8fda479323ad250448538bd33671c458"
+  },
+  "public/problems/imc-1997-d2-p4-solution.webp": {
+    "mtime": 1784894839.5903263,
+    "ast_hash": "0ec610c4d8a3856071018a17088d1944",
+    "semantic_hash": "0ec610c4d8a3856071018a17088d1944"
+  },
+  "public/problems/imc-1997-d2-p4-statement.webp": {
+    "mtime": 1784894838.23839,
+    "ast_hash": "2cf6fe2fba68f4d575c7d7e577dcdd02",
+    "semantic_hash": "2cf6fe2fba68f4d575c7d7e577dcdd02"
+  },
+  "public/problems/imc-1997-d2-p5-solution.webp": {
+    "mtime": 1784894837.6269329,
+    "ast_hash": "a17fd314af0004685d58d7f00d266c11",
+    "semantic_hash": "a17fd314af0004685d58d7f00d266c11"
+  },
+  "public/problems/imc-1997-d2-p5-statement.webp": {
+    "mtime": 1784894838.2419946,
+    "ast_hash": "40eb9089d336df2bd6bf4a78fade3286",
+    "semantic_hash": "40eb9089d336df2bd6bf4a78fade3286"
+  },
+  "public/problems/imc-1997-d2-p6-solution.webp": {
+    "mtime": 1784894838.835218,
+    "ast_hash": "779621caf7f5f306383a6cf0581262dd",
+    "semantic_hash": "779621caf7f5f306383a6cf0581262dd"
+  },
+  "public/problems/imc-1997-d2-p6-statement.webp": {
+    "mtime": 1784894837.9709897,
+    "ast_hash": "3b5448905d7dfd7c94d3b483ec66905a",
+    "semantic_hash": "3b5448905d7dfd7c94d3b483ec66905a"
+  },
+  "public/problems/imc-1998-d1-p1-solution.webp": {
+    "mtime": 1784894837.7564967,
+    "ast_hash": "24659acdf7c5c4e0e76e53eb426ce5ac",
+    "semantic_hash": "24659acdf7c5c4e0e76e53eb426ce5ac"
+  },
+  "public/problems/imc-1998-d1-p1-statement.webp": {
+    "mtime": 1784894838.8393018,
+    "ast_hash": "da7119f4553775893c71f1992f14f5d6",
+    "semantic_hash": "da7119f4553775893c71f1992f14f5d6"
+  },
+  "public/problems/imc-1998-d1-p2-solution.webp": {
+    "mtime": 1784894839.109845,
+    "ast_hash": "161b8bb500722742a6ef7ee3c56726c7",
+    "semantic_hash": "161b8bb500722742a6ef7ee3c56726c7"
+  },
+  "public/problems/imc-1998-d1-p2-statement.webp": {
+    "mtime": 1784894837.5066855,
+    "ast_hash": "3aee6e5b60e5660271d4575df4fdfdc4",
+    "semantic_hash": "3aee6e5b60e5660271d4575df4fdfdc4"
+  },
+  "public/problems/imc-1998-d1-p3-solution.webp": {
+    "mtime": 1784894839.367504,
+    "ast_hash": "3c9278729239a6e88b9f26bc08c62d49",
+    "semantic_hash": "3c9278729239a6e88b9f26bc08c62d49"
+  },
+  "public/problems/imc-1998-d1-p3-statement.webp": {
+    "mtime": 1784894837.9785244,
+    "ast_hash": "b942fa1da4bc37c3e7d02007dda2886a",
+    "semantic_hash": "b942fa1da4bc37c3e7d02007dda2886a"
+  },
+  "public/problems/imc-1998-d1-p4-solution.webp": {
+    "mtime": 1784894837.7638807,
+    "ast_hash": "033c502719792b4c06327c6614252dd9",
+    "semantic_hash": "033c502719792b4c06327c6614252dd9"
+  },
+  "public/problems/imc-1998-d1-p4-statement.webp": {
+    "mtime": 1784894836.5874808,
+    "ast_hash": "66bf56ab9d6db2e0994ccfa86df052e0",
+    "semantic_hash": "66bf56ab9d6db2e0994ccfa86df052e0"
+  },
+  "public/problems/imc-1998-d1-p5-solution.webp": {
+    "mtime": 1784894838.2480855,
+    "ast_hash": "2c3b782c70c748bf700bacfe8d9223a6",
+    "semantic_hash": "2c3b782c70c748bf700bacfe8d9223a6"
+  },
+  "public/problems/imc-1998-d1-p5-statement.webp": {
+    "mtime": 1784894837.7704122,
+    "ast_hash": "8613b82db260bd66ab58f146f9b9a6d8",
+    "semantic_hash": "8613b82db260bd66ab58f146f9b9a6d8"
+  },
+  "public/problems/imc-1998-d1-p6-solution.webp": {
+    "mtime": 1784894839.3759964,
+    "ast_hash": "d2df0caa39239be9539404821d1c6756",
+    "semantic_hash": "d2df0caa39239be9539404821d1c6756"
+  },
+  "public/problems/imc-1998-d1-p6-statement.webp": {
+    "mtime": 1784894837.7771904,
+    "ast_hash": "31c6407eeba8cc29176445053a5811a8",
+    "semantic_hash": "31c6407eeba8cc29176445053a5811a8"
+  },
+  "public/problems/imc-1998-d2-p1-solution.webp": {
+    "mtime": 1784894837.9869726,
+    "ast_hash": "ddad914aa24bed8dba4809f7e634f56b",
+    "semantic_hash": "ddad914aa24bed8dba4809f7e634f56b"
+  },
+  "public/problems/imc-1998-d2-p1-statement.webp": {
+    "mtime": 1784894838.8461125,
+    "ast_hash": "0f40cca19fb3576497488cded63292c7",
+    "semantic_hash": "0f40cca19fb3576497488cded63292c7"
+  },
+  "public/problems/imc-1998-d2-p2-solution.webp": {
+    "mtime": 1784894837.7825892,
+    "ast_hash": "49150156db4d44cf65dde53885f6a32a",
+    "semantic_hash": "49150156db4d44cf65dde53885f6a32a"
+  },
+  "public/problems/imc-1998-d2-p2-statement.webp": {
+    "mtime": 1784894838.518605,
+    "ast_hash": "a2b24b8bc7bf47ac8f4a520847fdd8d1",
+    "semantic_hash": "a2b24b8bc7bf47ac8f4a520847fdd8d1"
+  },
+  "public/problems/imc-1998-d2-p3-solution.webp": {
+    "mtime": 1784894839.7844188,
+    "ast_hash": "bdcb3a7b933c44193e14612567c0b64f",
+    "semantic_hash": "bdcb3a7b933c44193e14612567c0b64f"
+  },
+  "public/problems/imc-1998-d2-p3-statement.webp": {
+    "mtime": 1784894839.5963655,
+    "ast_hash": "4e3b0992153a35711c25370b40b5e9d2",
+    "semantic_hash": "4e3b0992153a35711c25370b40b5e9d2"
+  },
+  "public/problems/imc-1998-d2-p4-solution.webp": {
+    "mtime": 1784894838.5252073,
+    "ast_hash": "ad6ed9b16af427edb34d7411b3fa0541",
+    "semantic_hash": "ad6ed9b16af427edb34d7411b3fa0541"
+  },
+  "public/problems/imc-1998-d2-p4-statement.webp": {
+    "mtime": 1784894838.5345967,
+    "ast_hash": "19b3d1abee6dd4f91fcf6da2cca4a2d8",
+    "semantic_hash": "19b3d1abee6dd4f91fcf6da2cca4a2d8"
+  },
+  "public/problems/imc-1998-d2-p5-solution.webp": {
+    "mtime": 1784894837.9951923,
+    "ast_hash": "acab90fb2605ed1f67d442d8e0c87346",
+    "semantic_hash": "acab90fb2605ed1f67d442d8e0c87346"
+  },
+  "public/problems/imc-1998-d2-p5-statement.webp": {
+    "mtime": 1784894838.8521042,
+    "ast_hash": "ca2d3e7233df61c2a6eb4e34c10b0a06",
+    "semantic_hash": "ca2d3e7233df61c2a6eb4e34c10b0a06"
+  },
+  "public/problems/imc-1998-d2-p6-solution.webp": {
+    "mtime": 1784894836.591921,
+    "ast_hash": "d971da80cdd78632b35590ee6af3c324",
+    "semantic_hash": "d971da80cdd78632b35590ee6af3c324"
+  },
+  "public/problems/imc-1998-d2-p6-statement.webp": {
+    "mtime": 1784894837.7890413,
+    "ast_hash": "02cd25ebc875eba0b5b10651a8350762",
+    "semantic_hash": "02cd25ebc875eba0b5b10651a8350762"
+  },
+  "public/problems/imc-1999-d1-p1-solution.webp": {
+    "mtime": 1784894839.6024973,
+    "ast_hash": "ea6b00b8321b1ad4dc1d44dc39ea4754",
+    "semantic_hash": "ea6b00b8321b1ad4dc1d44dc39ea4754"
+  },
+  "public/problems/imc-1999-d1-p1-statement.webp": {
+    "mtime": 1784894839.3823116,
+    "ast_hash": "2e4320fcfc000d238fa2f77dec4b3816",
+    "semantic_hash": "2e4320fcfc000d238fa2f77dec4b3816"
+  },
+  "public/problems/imc-1999-d1-p2-solution.webp": {
+    "mtime": 1784894836.5966525,
+    "ast_hash": "2196b1d8aa9539980ce4dd9b47ba31f2",
+    "semantic_hash": "2196b1d8aa9539980ce4dd9b47ba31f2"
+  },
+  "public/problems/imc-1999-d1-p2-statement.webp": {
+    "mtime": 1784894836.3094113,
+    "ast_hash": "e0d032fad7844f3ab9d6782dbd203846",
+    "semantic_hash": "e0d032fad7844f3ab9d6782dbd203846"
+  },
+  "public/problems/imc-1999-d1-p3-solution.webp": {
+    "mtime": 1784894839.1160758,
+    "ast_hash": "75b10c5a36894ef322da3058030e31ec",
+    "semantic_hash": "75b10c5a36894ef322da3058030e31ec"
+  },
+  "public/problems/imc-1999-d1-p3-statement.webp": {
+    "mtime": 1784894836.4506552,
+    "ast_hash": "f812b4a33cf122fdcfab1686fe0384c1",
+    "semantic_hash": "f812b4a33cf122fdcfab1686fe0384c1"
+  },
+  "public/problems/imc-1999-d1-p4-solution.webp": {
+    "mtime": 1784894839.122795,
+    "ast_hash": "7e4e2feba4a0b6d045b45e8d8ae7d206",
+    "semantic_hash": "7e4e2feba4a0b6d045b45e8d8ae7d206"
+  },
+  "public/problems/imc-1999-d1-p4-statement.webp": {
+    "mtime": 1784894839.1286273,
+    "ast_hash": "24c06245506392b38810b20f566f26dc",
+    "semantic_hash": "24c06245506392b38810b20f566f26dc"
+  },
+  "public/problems/imc-1999-d1-p5-solution.webp": {
+    "mtime": 1784894838.8573184,
+    "ast_hash": "768c294c137c21ac71697b823d538ae6",
+    "semantic_hash": "768c294c137c21ac71697b823d538ae6"
+  },
+  "public/problems/imc-1999-d1-p5-statement.webp": {
+    "mtime": 1784894837.794617,
+    "ast_hash": "ad6d84f34193a4f1b82ed54993f31efb",
+    "semantic_hash": "ad6d84f34193a4f1b82ed54993f31efb"
+  },
+  "public/problems/imc-1999-d1-p6-solution.webp": {
+    "mtime": 1784894838.541579,
+    "ast_hash": "09ce346c51e4bbd7d9dd949abfd2eb3e",
+    "semantic_hash": "09ce346c51e4bbd7d9dd949abfd2eb3e"
+  },
+  "public/problems/imc-1999-d1-p6-statement.webp": {
+    "mtime": 1784894839.6086688,
+    "ast_hash": "bdff3a546eaaa77744f5a1151998112f",
+    "semantic_hash": "bdff3a546eaaa77744f5a1151998112f"
+  },
+  "public/problems/imc-1999-d2-p1-solution.webp": {
+    "mtime": 1784894839.967323,
+    "ast_hash": "82e339efd2a7626b0a68fdbce1f5c6d6",
+    "semantic_hash": "82e339efd2a7626b0a68fdbce1f5c6d6"
+  },
+  "public/problems/imc-1999-d2-p1-statement.webp": {
+    "mtime": 1784894838.0026524,
+    "ast_hash": "9e3fde3f0639e791a64d3bb4e02cba4d",
+    "semantic_hash": "9e3fde3f0639e791a64d3bb4e02cba4d"
+  },
+  "public/problems/imc-1999-d2-p2-solution.webp": {
+    "mtime": 1784894838.0092902,
+    "ast_hash": "60091964356c8a13078e7da0b4fd3200",
+    "semantic_hash": "60091964356c8a13078e7da0b4fd3200"
+  },
+  "public/problems/imc-1999-d2-p2-statement.webp": {
+    "mtime": 1784894838.5475862,
+    "ast_hash": "00f4d70b2a0ce3b8b0a00a5960583c02",
+    "semantic_hash": "00f4d70b2a0ce3b8b0a00a5960583c02"
+  },
+  "public/problems/imc-1999-d2-p3-solution.webp": {
+    "mtime": 1784894838.8629093,
+    "ast_hash": "47aa1746c152f6884f5caf7664c6082a",
+    "semantic_hash": "47aa1746c152f6884f5caf7664c6082a"
+  },
+  "public/problems/imc-1999-d2-p3-statement.webp": {
+    "mtime": 1784894839.3876412,
+    "ast_hash": "556e7ed12e483f7cad021034fb11f0d0",
+    "semantic_hash": "556e7ed12e483f7cad021034fb11f0d0"
+  },
+  "public/problems/imc-1999-d2-p4-solution.webp": {
+    "mtime": 1784894837.6345801,
+    "ast_hash": "8f540fa822f9ea6bed958bb1413bc168",
+    "semantic_hash": "8f540fa822f9ea6bed958bb1413bc168"
+  },
+  "public/problems/imc-1999-d2-p4-statement.webp": {
+    "mtime": 1784894838.2544913,
+    "ast_hash": "46f78f4342fa801e601bfd23b651844a",
+    "semantic_hash": "46f78f4342fa801e601bfd23b651844a"
+  },
+  "public/problems/imc-1999-d2-p5-solution.webp": {
+    "mtime": 1784894839.13372,
+    "ast_hash": "d24d85b2b3923f3d3e0daa618bd23634",
+    "semantic_hash": "d24d85b2b3923f3d3e0daa618bd23634"
+  },
+  "public/problems/imc-1999-d2-p5-statement.webp": {
+    "mtime": 1784894838.260028,
+    "ast_hash": "e338baf0fa21b4d7373d652f1f88a961",
+    "semantic_hash": "e338baf0fa21b4d7373d652f1f88a961"
+  },
+  "public/problems/imc-1999-d2-p6-solution.webp": {
+    "mtime": 1784894837.799727,
+    "ast_hash": "2afb1729f97f36454ecb309aa1e69ad4",
+    "semantic_hash": "2afb1729f97f36454ecb309aa1e69ad4"
+  },
+  "public/problems/imc-1999-d2-p6-statement.webp": {
+    "mtime": 1784894838.2661822,
+    "ast_hash": "2bfcd48af6363ed3196bad03ac3097d0",
+    "semantic_hash": "2bfcd48af6363ed3196bad03ac3097d0"
+  },
+  "public/problems/imc-2000-d1-p1-solution.webp": {
+    "mtime": 1784894839.1395788,
+    "ast_hash": "f7fe0c19585624dc9b6980abf36e1d7b",
+    "semantic_hash": "f7fe0c19585624dc9b6980abf36e1d7b"
+  },
+  "public/problems/imc-2000-d1-p1-statement.webp": {
+    "mtime": 1784894837.8052526,
+    "ast_hash": "2f41dfc30626d09831e7720c212714fc",
+    "semantic_hash": "2f41dfc30626d09831e7720c212714fc"
+  },
+  "public/problems/imc-2000-d1-p2-solution.webp": {
+    "mtime": 1784894838.271213,
+    "ast_hash": "7bbe7c111ebf1fc712068a0da04d7821",
+    "semantic_hash": "7bbe7c111ebf1fc712068a0da04d7821"
+  },
+  "public/problems/imc-2000-d1-p2-statement.webp": {
+    "mtime": 1784894838.0156841,
+    "ast_hash": "09b4ebeaf4f0c04bf1b3ac189cedc812",
+    "semantic_hash": "09b4ebeaf4f0c04bf1b3ac189cedc812"
+  },
+  "public/problems/imc-2000-d1-p3-solution.webp": {
+    "mtime": 1784894838.8680947,
+    "ast_hash": "e8cab875ca76d6206cec4ce25481c572",
+    "semantic_hash": "e8cab875ca76d6206cec4ce25481c572"
+  },
+  "public/problems/imc-2000-d1-p3-statement.webp": {
+    "mtime": 1784894837.5313847,
+    "ast_hash": "40b88fcef3e5e173ee8a044b75c4c2c1",
+    "semantic_hash": "40b88fcef3e5e173ee8a044b75c4c2c1"
+  },
+  "public/problems/imc-2000-d1-p4-solution.webp": {
+    "mtime": 1784894838.2782626,
+    "ast_hash": "bfeee2d4ed11c1141dc8a3e00c137b1e",
+    "semantic_hash": "bfeee2d4ed11c1141dc8a3e00c137b1e"
+  },
+  "public/problems/imc-2000-d1-p4-statement.webp": {
+    "mtime": 1784894838.5541184,
+    "ast_hash": "d6c343376f5360753b3c484179b46b3f",
+    "semantic_hash": "d6c343376f5360753b3c484179b46b3f"
+  },
+  "public/problems/imc-2000-d1-p5-solution.webp": {
+    "mtime": 1784894838.2847707,
+    "ast_hash": "bc475dda6102942d04b76ff057a24ab7",
+    "semantic_hash": "bc475dda6102942d04b76ff057a24ab7"
+  },
+  "public/problems/imc-2000-d1-p5-statement.webp": {
+    "mtime": 1784894838.0224998,
+    "ast_hash": "5558d8b00d18335eed811866de7c109f",
+    "semantic_hash": "5558d8b00d18335eed811866de7c109f"
+  },
+  "public/problems/imc-2000-d1-p6-solution.webp": {
+    "mtime": 1784894838.2910962,
+    "ast_hash": "27cff76c8f07fef256b2dd02a0023675",
+    "semantic_hash": "27cff76c8f07fef256b2dd02a0023675"
+  },
+  "public/problems/imc-2000-d1-p6-statement.webp": {
+    "mtime": 1784894839.146269,
+    "ast_hash": "72eb2c61f89d0454afb1d8482450de9b",
+    "semantic_hash": "72eb2c61f89d0454afb1d8482450de9b"
+  },
+  "public/problems/imc-2000-d2-p1-solution.webp": {
+    "mtime": 1784894838.2978487,
+    "ast_hash": "b6bafce7f15b6c2692a6d23c56435c87",
+    "semantic_hash": "b6bafce7f15b6c2692a6d23c56435c87"
+  },
+  "public/problems/imc-2000-d2-p1-statement.webp": {
+    "mtime": 1784894839.1544628,
+    "ast_hash": "892dc538c9ec8876580df095a475cd20",
+    "semantic_hash": "892dc538c9ec8876580df095a475cd20"
+  },
+  "public/problems/imc-2000-d2-p2-solution.webp": {
+    "mtime": 1784894837.4692948,
+    "ast_hash": "885b0b2ff49b39f8df53402b63874b80",
+    "semantic_hash": "885b0b2ff49b39f8df53402b63874b80"
+  },
+  "public/problems/imc-2000-d2-p2-statement.webp": {
+    "mtime": 1784894839.1601365,
+    "ast_hash": "64009d583cc6e864e9abb1542ed4c0ad",
+    "semantic_hash": "64009d583cc6e864e9abb1542ed4c0ad"
+  },
+  "public/problems/imc-2000-d2-p3-solution.webp": {
+    "mtime": 1784894839.166571,
+    "ast_hash": "e901286c34a7c35f6a06b2c4d897f2df",
+    "semantic_hash": "e901286c34a7c35f6a06b2c4d897f2df"
+  },
+  "public/problems/imc-2000-d2-p3-statement.webp": {
+    "mtime": 1784894838.560112,
+    "ast_hash": "bad11b003a85356a3b16b0a36fe283b2",
+    "semantic_hash": "bad11b003a85356a3b16b0a36fe283b2"
+  },
+  "public/problems/imc-2000-d2-p4-solution.webp": {
+    "mtime": 1784894837.640664,
+    "ast_hash": "c46aabf00a231b94ba99e75f1f8971d8",
+    "semantic_hash": "c46aabf00a231b94ba99e75f1f8971d8"
+  },
+  "public/problems/imc-2000-d2-p4-statement.webp": {
+    "mtime": 1784894837.6465714,
+    "ast_hash": "003f47295e1266942388eb8b0307e52b",
+    "semantic_hash": "003f47295e1266942388eb8b0307e52b"
+  },
+  "public/problems/imc-2000-d2-p5-solution.webp": {
+    "mtime": 1784894840.3119164,
+    "ast_hash": "9819ad1f1490b1926f391a52b22d2e75",
+    "semantic_hash": "9819ad1f1490b1926f391a52b22d2e75"
+  },
+  "public/problems/imc-2000-d2-p5-statement.webp": {
+    "mtime": 1784894839.3935657,
+    "ast_hash": "3181fe40759c52717bf2048977140b25",
+    "semantic_hash": "3181fe40759c52717bf2048977140b25"
+  },
+  "public/problems/imc-2000-d2-p6-solution.webp": {
+    "mtime": 1784894839.613663,
+    "ast_hash": "121bb43af0693684a88e1df3ca7049d5",
+    "semantic_hash": "121bb43af0693684a88e1df3ca7049d5"
+  },
+  "public/problems/imc-2000-d2-p6-statement.webp": {
+    "mtime": 1784894839.1730123,
+    "ast_hash": "ed8e28e9c6f7d3c2d1712cfcc443535a",
+    "semantic_hash": "ed8e28e9c6f7d3c2d1712cfcc443535a"
+  },
+  "public/problems/imc-2001-d1-p1-solution.webp": {
+    "mtime": 1784894838.8755352,
+    "ast_hash": "709af049dafab6705df582e42ad24591",
+    "semantic_hash": "709af049dafab6705df582e42ad24591"
+  },
+  "public/problems/imc-2001-d1-p1-statement.webp": {
+    "mtime": 1784894838.0296538,
+    "ast_hash": "1aa0a24abd86069d03b494e6a9fe2c75",
+    "semantic_hash": "1aa0a24abd86069d03b494e6a9fe2c75"
+  },
+  "public/problems/imc-2001-d1-p2-solution.webp": {
+    "mtime": 1784894837.6531775,
+    "ast_hash": "f38c055f5fc35cd8a60629c8815c71c0",
+    "semantic_hash": "f38c055f5fc35cd8a60629c8815c71c0"
+  },
+  "public/problems/imc-2001-d1-p2-statement.webp": {
+    "mtime": 1784894836.4566555,
+    "ast_hash": "6811d00120aec7216516d97c07b0ab75",
+    "semantic_hash": "6811d00120aec7216516d97c07b0ab75"
+  },
+  "public/problems/imc-2001-d1-p3-solution.webp": {
+    "mtime": 1784894838.5661814,
+    "ast_hash": "2d6064ec9ef9c2df0374c3df8a8682b5",
+    "semantic_hash": "2d6064ec9ef9c2df0374c3df8a8682b5"
+  },
+  "public/problems/imc-2001-d1-p3-statement.webp": {
+    "mtime": 1784894838.8839097,
+    "ast_hash": "ff739c0651900bc99cee9b79e3d0c27e",
+    "semantic_hash": "ff739c0651900bc99cee9b79e3d0c27e"
+  },
+  "public/problems/imc-2001-d1-p4-solution.webp": {
+    "mtime": 1784894838.3043022,
+    "ast_hash": "834dfc70231b64f909893c82769b6905",
+    "semantic_hash": "834dfc70231b64f909893c82769b6905"
+  },
+  "public/problems/imc-2001-d1-p4-statement.webp": {
+    "mtime": 1784894837.4761803,
+    "ast_hash": "26b05200499fcf55e0de371fdfa54028",
+    "semantic_hash": "26b05200499fcf55e0de371fdfa54028"
+  },
+  "public/problems/imc-2001-d1-p5-solution.webp": {
+    "mtime": 1784894839.1789963,
+    "ast_hash": "6ea887618f22457ae0ee24a29dff9711",
+    "semantic_hash": "6ea887618f22457ae0ee24a29dff9711"
+  },
+  "public/problems/imc-2001-d1-p5-statement.webp": {
+    "mtime": 1784894838.3103385,
+    "ast_hash": "f32c6f5bf6404b634638c3d6028fb217",
+    "semantic_hash": "f32c6f5bf6404b634638c3d6028fb217"
+  },
+  "public/problems/imc-2001-d1-p6-solution.webp": {
+    "mtime": 1784894836.949718,
+    "ast_hash": "97787d6b2fc28f4ca41a0cc528a69dda",
+    "semantic_hash": "97787d6b2fc28f4ca41a0cc528a69dda"
+  },
+  "public/problems/imc-2001-d1-p6-statement.webp": {
+    "mtime": 1784894839.7885077,
+    "ast_hash": "0bd224a0f10d0421898d9defdd71bb84",
+    "semantic_hash": "0bd224a0f10d0421898d9defdd71bb84"
+  },
+  "public/problems/imc-2001-d2-p1-solution.webp": {
+    "mtime": 1784894839.7962785,
+    "ast_hash": "ac34bb2a0df07250d246e8b3644d60d8",
+    "semantic_hash": "ac34bb2a0df07250d246e8b3644d60d8"
+  },
+  "public/problems/imc-2001-d2-p1-statement.webp": {
+    "mtime": 1784894839.6213038,
+    "ast_hash": "9ff634f13e78fc8dde74a70a8ffa67b3",
+    "semantic_hash": "9ff634f13e78fc8dde74a70a8ffa67b3"
+  },
+  "public/problems/imc-2001-d2-p2-solution.webp": {
+    "mtime": 1784894838.3163326,
+    "ast_hash": "d28381501fe646b931c8a46444a1ac85",
+    "semantic_hash": "d28381501fe646b931c8a46444a1ac85"
+  },
+  "public/problems/imc-2001-d2-p2-statement.webp": {
+    "mtime": 1784894838.8935807,
+    "ast_hash": "64a76f282da6d2e1bbe020d9a94b2267",
+    "semantic_hash": "64a76f282da6d2e1bbe020d9a94b2267"
+  },
+  "public/problems/imc-2001-d2-p3-solution.webp": {
+    "mtime": 1784894838.5721905,
+    "ast_hash": "277d474141f78a0d2a5ebfefb96b19d3",
+    "semantic_hash": "277d474141f78a0d2a5ebfefb96b19d3"
+  },
+  "public/problems/imc-2001-d2-p3-statement.webp": {
+    "mtime": 1784894838.321327,
+    "ast_hash": "fd053509fbf68da9163c7f3f41e218dc",
+    "semantic_hash": "fd053509fbf68da9163c7f3f41e218dc"
+  },
+  "public/problems/imc-2001-d2-p4-solution.webp": {
+    "mtime": 1784894838.8987353,
+    "ast_hash": "00e39dd3b1ced75d2c94bd67f18892b2",
+    "semantic_hash": "00e39dd3b1ced75d2c94bd67f18892b2"
+  },
+  "public/problems/imc-2001-d2-p4-statement.webp": {
+    "mtime": 1784894837.6594973,
+    "ast_hash": "63fc36aa3bfb53e51ab7ea5a22079f1e",
+    "semantic_hash": "63fc36aa3bfb53e51ab7ea5a22079f1e"
+  },
+  "public/problems/imc-2001-d2-p5-solution.webp": {
+    "mtime": 1784894837.8106537,
+    "ast_hash": "3b93deae521250a56f73fccc6d446b6c",
+    "semantic_hash": "3b93deae521250a56f73fccc6d446b6c"
+  },
+  "public/problems/imc-2001-d2-p5-statement.webp": {
+    "mtime": 1784894838.9066327,
+    "ast_hash": "fcbdee3bb0fd98e0f2a2badaeb42275c",
+    "semantic_hash": "fcbdee3bb0fd98e0f2a2badaeb42275c"
+  },
+  "public/problems/imc-2001-d2-p6-solution.webp": {
+    "mtime": 1784894838.3256168,
+    "ast_hash": "62cc1990ebad6f0614b8d82ab92957e1",
+    "semantic_hash": "62cc1990ebad6f0614b8d82ab92957e1"
+  },
+  "public/problems/imc-2001-d2-p6-statement.webp": {
+    "mtime": 1784894837.666121,
+    "ast_hash": "f695fbf9e0faa92174c336fec3ef842c",
+    "semantic_hash": "f695fbf9e0faa92174c336fec3ef842c"
+  },
+  "public/problems/imc-2002-d1-p1-solution.webp": {
+    "mtime": 1784894838.5785997,
+    "ast_hash": "6773296598e8e74e29fccb046c1eea2e",
+    "semantic_hash": "6773296598e8e74e29fccb046c1eea2e"
+  },
+  "public/problems/imc-2002-d1-p1-statement.webp": {
+    "mtime": 1784894839.1852176,
+    "ast_hash": "32559c40bcfa3a637a265e4a6d41a2cd",
+    "semantic_hash": "32559c40bcfa3a637a265e4a6d41a2cd"
+  },
+  "public/problems/imc-2002-d1-p2-solution.webp": {
+    "mtime": 1784894837.8170295,
+    "ast_hash": "b2f5abaa7d7d107e2569ae8fedd93098",
+    "semantic_hash": "b2f5abaa7d7d107e2569ae8fedd93098"
+  },
+  "public/problems/imc-2002-d1-p2-statement.webp": {
+    "mtime": 1784894837.6728222,
+    "ast_hash": "2078e73b249221f22197e42b8374e656",
+    "semantic_hash": "2078e73b249221f22197e42b8374e656"
+  },
+  "public/problems/imc-2002-d1-p3-solution.webp": {
+    "mtime": 1784894839.1911323,
+    "ast_hash": "e5d8a27186a3b06d2ae218dbeeabb483",
+    "semantic_hash": "e5d8a27186a3b06d2ae218dbeeabb483"
+  },
+  "public/problems/imc-2002-d1-p3-statement.webp": {
+    "mtime": 1784894838.9117136,
+    "ast_hash": "41b49dca493414b6734ebce3685f892f",
+    "semantic_hash": "41b49dca493414b6734ebce3685f892f"
+  },
+  "public/problems/imc-2002-d1-p4-solution.webp": {
+    "mtime": 1784894840.1913378,
+    "ast_hash": "998c29387d5fa7f9f916327d3988941c",
+    "semantic_hash": "998c29387d5fa7f9f916327d3988941c"
+  },
+  "public/problems/imc-2002-d1-p4-statement.webp": {
+    "mtime": 1784894838.5852816,
+    "ast_hash": "cdcf709cb582ac473296918758991773",
+    "semantic_hash": "cdcf709cb582ac473296918758991773"
+  },
+  "public/problems/imc-2002-d1-p5-solution.webp": {
+    "mtime": 1784894838.9187489,
+    "ast_hash": "2a5f9fcad425ceb5f57eef115d35efc2",
+    "semantic_hash": "2a5f9fcad425ceb5f57eef115d35efc2"
+  },
+  "public/problems/imc-2002-d1-p5-statement.webp": {
+    "mtime": 1784894839.6264348,
+    "ast_hash": "f42f2f810c8c298cd4c36fd88014be69",
+    "semantic_hash": "f42f2f810c8c298cd4c36fd88014be69"
+  },
+  "public/problems/imc-2002-d1-p6-solution.webp": {
+    "mtime": 1784894839.6316395,
+    "ast_hash": "3d307ca8ecc2756768ac68c78ecf1b9f",
+    "semantic_hash": "3d307ca8ecc2756768ac68c78ecf1b9f"
+  },
+  "public/problems/imc-2002-d1-p6-statement.webp": {
+    "mtime": 1784894838.5892806,
+    "ast_hash": "b86b9f68998cea9f8dd525c6da6a81f2",
+    "semantic_hash": "b86b9f68998cea9f8dd525c6da6a81f2"
+  },
+  "public/problems/imc-2002-d2-p1-solution.webp": {
+    "mtime": 1784894838.924749,
+    "ast_hash": "b64e3c7474a00b3dab291893e77c7b52",
+    "semantic_hash": "b64e3c7474a00b3dab291893e77c7b52"
+  },
+  "public/problems/imc-2002-d2-p1-statement.webp": {
+    "mtime": 1784894838.5967464,
+    "ast_hash": "132c60ec316ecfb29b0692fad8b1fe00",
+    "semantic_hash": "132c60ec316ecfb29b0692fad8b1fe00"
+  },
+  "public/problems/imc-2002-d2-p2-solution.webp": {
+    "mtime": 1784894838.6018775,
+    "ast_hash": "5a23c9b39e7ef5d98852ce1ef3276d52",
+    "semantic_hash": "5a23c9b39e7ef5d98852ce1ef3276d52"
+  },
+  "public/problems/imc-2002-d2-p2-statement.webp": {
+    "mtime": 1784894839.3976736,
+    "ast_hash": "07351dd249083d2255f88fb3c90eaf13",
+    "semantic_hash": "07351dd249083d2255f88fb3c90eaf13"
+  },
+  "public/problems/imc-2002-d2-p3-solution.webp": {
+    "mtime": 1784894840.1094544,
+    "ast_hash": "5fcff24e5205772302b165ccae7330d5",
+    "semantic_hash": "5fcff24e5205772302b165ccae7330d5"
+  },
+  "public/problems/imc-2002-d2-p3-statement.webp": {
+    "mtime": 1784894839.6387486,
+    "ast_hash": "ec8d1b2578a1de1a3ea75816e03a2ab3",
+    "semantic_hash": "ec8d1b2578a1de1a3ea75816e03a2ab3"
+  },
+  "public/problems/imc-2002-d2-p4-solution.webp": {
+    "mtime": 1784894838.6067996,
+    "ast_hash": "d72143562e9b2644944cbc4a187e0eff",
+    "semantic_hash": "d72143562e9b2644944cbc4a187e0eff"
+  },
+  "public/problems/imc-2002-d2-p4-statement.webp": {
+    "mtime": 1784894839.9730325,
+    "ast_hash": "5ad33d57082b35eecfa42553f9b3377e",
+    "semantic_hash": "5ad33d57082b35eecfa42553f9b3377e"
+  },
+  "public/problems/imc-2002-d2-p5-solution.webp": {
+    "mtime": 1784894839.3510835,
+    "ast_hash": "b6c02f141ea22d2697da9911a4f370da",
+    "semantic_hash": "b6c02f141ea22d2697da9911a4f370da"
+  },
+  "public/problems/imc-2002-d2-p5-statement.webp": {
+    "mtime": 1784894835.7914383,
+    "ast_hash": "c52091f191ce2f07b39cf8aded9e5244",
+    "semantic_hash": "c52091f191ce2f07b39cf8aded9e5244"
+  },
+  "public/problems/imc-2002-d2-p6-solution.webp": {
+    "mtime": 1784894839.8036346,
+    "ast_hash": "f0d0764fcd633c92f5163172a077ef54",
+    "semantic_hash": "f0d0764fcd633c92f5163172a077ef54"
+  },
+  "public/problems/imc-2002-d2-p6-statement.webp": {
+    "mtime": 1784894839.1961465,
+    "ast_hash": "6936ba6b88ecd24e0a0fc0f63a4c1f69",
+    "semantic_hash": "6936ba6b88ecd24e0a0fc0f63a4c1f69"
+  },
+  "public/problems/imc-2003-d1-p1-solution.webp": {
+    "mtime": 1784894838.0366213,
+    "ast_hash": "db55c9928b2327b4330a2eeb9a7cf872",
+    "semantic_hash": "db55c9928b2327b4330a2eeb9a7cf872"
+  },
+  "public/problems/imc-2003-d1-p1-statement.webp": {
+    "mtime": 1784894838.3320425,
+    "ast_hash": "8e992c18c2773a1a0e318914262a3168",
+    "semantic_hash": "8e992c18c2773a1a0e318914262a3168"
+  },
+  "public/problems/imc-2003-d1-p2-solution.webp": {
+    "mtime": 1784894839.409749,
+    "ast_hash": "3cf65f7727b2af8b99cb38eb6f97bbb7",
+    "semantic_hash": "3cf65f7727b2af8b99cb38eb6f97bbb7"
+  },
+  "public/problems/imc-2003-d1-p2-statement.webp": {
+    "mtime": 1784894837.6804674,
+    "ast_hash": "4e888c89c7b8f15d02a20e38d1f32a3d",
+    "semantic_hash": "4e888c89c7b8f15d02a20e38d1f32a3d"
+  },
+  "public/problems/imc-2003-d1-p3-solution.webp": {
+    "mtime": 1784894839.2023692,
+    "ast_hash": "d42143817a4382dbed293674b69d9631",
+    "semantic_hash": "d42143817a4382dbed293674b69d9631"
+  },
+  "public/problems/imc-2003-d1-p3-statement.webp": {
+    "mtime": 1784894839.9003117,
+    "ast_hash": "215d6112627dd575a643e8fe3455ff72",
+    "semantic_hash": "215d6112627dd575a643e8fe3455ff72"
+  },
+  "public/problems/imc-2003-d1-p4-solution.webp": {
+    "mtime": 1784894838.6128733,
+    "ast_hash": "fe392b69f17d56879f9eb40f5e3ec3e0",
+    "semantic_hash": "fe392b69f17d56879f9eb40f5e3ec3e0"
+  },
+  "public/problems/imc-2003-d1-p4-statement.webp": {
+    "mtime": 1784894837.8237903,
+    "ast_hash": "353abcbaa47f8876c1f463a0e5038f7c",
+    "semantic_hash": "353abcbaa47f8876c1f463a0e5038f7c"
+  },
+  "public/problems/imc-2003-d1-p5-solution.webp": {
+    "mtime": 1784894839.8092768,
+    "ast_hash": "3771f3332854da6796678945b7c0cda0",
+    "semantic_hash": "3771f3332854da6796678945b7c0cda0"
+  },
+  "public/problems/imc-2003-d1-p5-statement.webp": {
+    "mtime": 1784894840.266774,
+    "ast_hash": "c428f86cc39ce9217e3e0c572fe7b8a5",
+    "semantic_hash": "c428f86cc39ce9217e3e0c572fe7b8a5"
+  },
+  "public/problems/imc-2003-d1-p6-solution.webp": {
+    "mtime": 1784894839.207345,
+    "ast_hash": "937551f66016fd8daaa0fa7f934edef6",
+    "semantic_hash": "937551f66016fd8daaa0fa7f934edef6"
+  },
+  "public/problems/imc-2003-d1-p6-statement.webp": {
+    "mtime": 1784894838.3380415,
+    "ast_hash": "874ce986d2c8cecd0d984fdc1f9f05b5",
+    "semantic_hash": "874ce986d2c8cecd0d984fdc1f9f05b5"
+  },
+  "public/problems/imc-2003-d2-p1-solution.webp": {
+    "mtime": 1784894838.3446856,
+    "ast_hash": "aa6779504a78891a9e70443bac53b929",
+    "semantic_hash": "aa6779504a78891a9e70443bac53b929"
+  },
+  "public/problems/imc-2003-d2-p1-statement.webp": {
+    "mtime": 1784894838.3500667,
+    "ast_hash": "fae7a76f719349f9b181542f63a01bb0",
+    "semantic_hash": "fae7a76f719349f9b181542f63a01bb0"
+  },
+  "public/problems/imc-2003-d2-p2-solution.webp": {
+    "mtime": 1784894839.4157395,
+    "ast_hash": "d98d171650cc49a24749750f8fa5ba57",
+    "semantic_hash": "d98d171650cc49a24749750f8fa5ba57"
+  },
+  "public/problems/imc-2003-d2-p2-statement.webp": {
+    "mtime": 1784894838.9301322,
+    "ast_hash": "05fa8c81c1fe828c7905e85b6afb8d44",
+    "semantic_hash": "05fa8c81c1fe828c7905e85b6afb8d44"
+  },
+  "public/problems/imc-2003-d2-p3-solution.webp": {
+    "mtime": 1784894837.8300762,
+    "ast_hash": "8cdbae62dc7f7a3719b6562d122dd1e8",
+    "semantic_hash": "8cdbae62dc7f7a3719b6562d122dd1e8"
+  },
+  "public/problems/imc-2003-d2-p3-statement.webp": {
+    "mtime": 1784894838.3536038,
+    "ast_hash": "440353bba9a4d8d3ca4548224bcaebaf",
+    "semantic_hash": "440353bba9a4d8d3ca4548224bcaebaf"
+  },
+  "public/problems/imc-2003-d2-p4-solution.webp": {
+    "mtime": 1784894839.6458862,
+    "ast_hash": "dd1b5651bfe534db292f0ccf5ef7bcd0",
+    "semantic_hash": "dd1b5651bfe534db292f0ccf5ef7bcd0"
+  },
+  "public/problems/imc-2003-d2-p4-statement.webp": {
+    "mtime": 1784894837.539254,
+    "ast_hash": "77fa4659b64c643c2d622772881f85ef",
+    "semantic_hash": "77fa4659b64c643c2d622772881f85ef"
+  },
+  "public/problems/imc-2003-d2-p5-solution.webp": {
+    "mtime": 1784894838.6188006,
+    "ast_hash": "b6d10678e7937ff77f526a5232950c39",
+    "semantic_hash": "b6d10678e7937ff77f526a5232950c39"
+  },
+  "public/problems/imc-2003-d2-p5-statement.webp": {
+    "mtime": 1784894840.039919,
+    "ast_hash": "80cbdccf45695f36a6328c138acf70c6",
+    "semantic_hash": "80cbdccf45695f36a6328c138acf70c6"
+  },
+  "public/problems/imc-2003-d2-p6-solution.webp": {
+    "mtime": 1784894838.3620946,
+    "ast_hash": "d8efae6b12acf8f75cbba41c3187a79c",
+    "semantic_hash": "d8efae6b12acf8f75cbba41c3187a79c"
+  },
+  "public/problems/imc-2003-d2-p6-statement.webp": {
+    "mtime": 1784894839.2134652,
+    "ast_hash": "1ce5ed71f850f034a42153cba7010368",
+    "semantic_hash": "1ce5ed71f850f034a42153cba7010368"
+  },
+  "public/problems/imc-2004-d1-p1-solution.webp": {
+    "mtime": 1784894839.8164997,
+    "ast_hash": "fa49c5b5127ed67ed66227d02f06bca1",
+    "semantic_hash": "fa49c5b5127ed67ed66227d02f06bca1"
+  },
+  "public/problems/imc-2004-d1-p1-statement.webp": {
+    "mtime": 1784894839.979535,
+    "ast_hash": "ac714ef6c73c3a12282e26b099c2dcad",
+    "semantic_hash": "ac714ef6c73c3a12282e26b099c2dcad"
+  },
+  "public/problems/imc-2004-d1-p2-solution.webp": {
+    "mtime": 1784894838.0416613,
+    "ast_hash": "6176eff8a54ed108a96159c411740ecd",
+    "semantic_hash": "6176eff8a54ed108a96159c411740ecd"
+  },
+  "public/problems/imc-2004-d1-p2-statement.webp": {
+    "mtime": 1784894837.568359,
+    "ast_hash": "9094e6b2d74e53b3c24562275aac8946",
+    "semantic_hash": "9094e6b2d74e53b3c24562275aac8946"
+  },
+  "public/problems/imc-2004-d1-p3-solution.webp": {
+    "mtime": 1784894838.6267798,
+    "ast_hash": "144416ec7ecb2906408ea0e808187a71",
+    "semantic_hash": "144416ec7ecb2906408ea0e808187a71"
+  },
+  "public/problems/imc-2004-d1-p3-statement.webp": {
+    "mtime": 1784894838.0468864,
+    "ast_hash": "aa5aea82541c65d20b32f59241c296e8",
+    "semantic_hash": "aa5aea82541c65d20b32f59241c296e8"
+  },
+  "public/problems/imc-2004-d1-p4-solution.webp": {
+    "mtime": 1784894838.6309285,
+    "ast_hash": "663df2dbab32cd1b5aa01ecc1716d515",
+    "semantic_hash": "663df2dbab32cd1b5aa01ecc1716d515"
+  },
+  "public/problems/imc-2004-d1-p4-statement.webp": {
+    "mtime": 1784894838.3672247,
+    "ast_hash": "09142f5fa9fb73aa5ddb44a55c9cccfc",
+    "semantic_hash": "09142f5fa9fb73aa5ddb44a55c9cccfc"
+  },
+  "public/problems/imc-2004-d1-p5-solution.webp": {
+    "mtime": 1784894838.3749497,
+    "ast_hash": "513da329e4678d3b3f4afe67d97980cc",
+    "semantic_hash": "513da329e4678d3b3f4afe67d97980cc"
+  },
+  "public/problems/imc-2004-d1-p5-statement.webp": {
+    "mtime": 1784894839.21946,
+    "ast_hash": "9bbe0efbdd05e42d732d43f0d5270039",
+    "semantic_hash": "9bbe0efbdd05e42d732d43f0d5270039"
+  },
+  "public/problems/imc-2004-d1-p6-solution.webp": {
+    "mtime": 1784894837.8350692,
+    "ast_hash": "d87776acb571f2777b18dac059cf1858",
+    "semantic_hash": "d87776acb571f2777b18dac059cf1858"
+  },
+  "public/problems/imc-2004-d1-p6-statement.webp": {
+    "mtime": 1784894838.053664,
+    "ast_hash": "7e192b9cc2569a3ea9c597909c9f9de6",
+    "semantic_hash": "7e192b9cc2569a3ea9c597909c9f9de6"
+  },
+  "public/problems/imc-2004-d2-p1-solution.webp": {
+    "mtime": 1784894839.4217598,
+    "ast_hash": "a7048c9db4cdaacf932e7dd48274864c",
+    "semantic_hash": "a7048c9db4cdaacf932e7dd48274864c"
+  },
+  "public/problems/imc-2004-d2-p1-statement.webp": {
+    "mtime": 1784894839.2288342,
+    "ast_hash": "cbf3d06b65b5b183abb9308415672eee",
+    "semantic_hash": "cbf3d06b65b5b183abb9308415672eee"
+  },
+  "public/problems/imc-2004-d2-p2-solution.webp": {
+    "mtime": 1784894837.546741,
+    "ast_hash": "061024aad184851d14299d87925e1479",
+    "semantic_hash": "061024aad184851d14299d87925e1479"
+  },
+  "public/problems/imc-2004-d2-p2-statement.webp": {
+    "mtime": 1784894838.637163,
+    "ast_hash": "8c55449cfbba6890e51f32c5137bb130",
+    "semantic_hash": "8c55449cfbba6890e51f32c5137bb130"
+  },
+  "public/problems/imc-2004-d2-p3-solution.webp": {
+    "mtime": 1784894839.9075637,
+    "ast_hash": "7eb64f3e8704fbeb5166ba371448da4a",
+    "semantic_hash": "7eb64f3e8704fbeb5166ba371448da4a"
+  },
+  "public/problems/imc-2004-d2-p3-statement.webp": {
+    "mtime": 1784894837.84126,
+    "ast_hash": "2cb78337044970c014c56e1f47c19f3c",
+    "semantic_hash": "2cb78337044970c014c56e1f47c19f3c"
+  },
+  "public/problems/imc-2004-d2-p4-solution.webp": {
+    "mtime": 1784894839.6532972,
+    "ast_hash": "e5f32231b6ca4d61bacfd2dde93d5006",
+    "semantic_hash": "e5f32231b6ca4d61bacfd2dde93d5006"
+  },
+  "public/problems/imc-2004-d2-p4-statement.webp": {
+    "mtime": 1784894839.234349,
+    "ast_hash": "16ec5cd497068ddc09f5db145d64ca22",
+    "semantic_hash": "16ec5cd497068ddc09f5db145d64ca22"
+  },
+  "public/problems/imc-2004-d2-p5-solution.webp": {
+    "mtime": 1784894838.0587375,
+    "ast_hash": "9b8a61cae492613fa1775ba2ae65ebab",
+    "semantic_hash": "9b8a61cae492613fa1775ba2ae65ebab"
+  },
+  "public/problems/imc-2004-d2-p5-statement.webp": {
+    "mtime": 1784894839.2413337,
+    "ast_hash": "d1b8156b02eac494d289124bb644ea90",
+    "semantic_hash": "d1b8156b02eac494d289124bb644ea90"
+  },
+  "public/problems/imc-2004-d2-p6-solution.webp": {
+    "mtime": 1784894837.5753639,
+    "ast_hash": "b4eff849d9cdc04590659a4bf623f753",
+    "semantic_hash": "b4eff849d9cdc04590659a4bf623f753"
+  },
+  "public/problems/imc-2004-d2-p6-statement.webp": {
+    "mtime": 1784894840.1179614,
+    "ast_hash": "d35a0a481c0459f458d595238c9f02a8",
+    "semantic_hash": "d35a0a481c0459f458d595238c9f02a8"
+  },
+  "public/problems/imc-2005-d1-p1-solution.webp": {
+    "mtime": 1784894840.1256354,
+    "ast_hash": "11c57423d20fbbe49c6ea273922c4ff0",
+    "semantic_hash": "11c57423d20fbbe49c6ea273922c4ff0"
+  },
+  "public/problems/imc-2005-d1-p1-statement.webp": {
+    "mtime": 1784894840.2547736,
+    "ast_hash": "a0a086e04c0421dd8c0d1e2f38bdd6c6",
+    "semantic_hash": "a0a086e04c0421dd8c0d1e2f38bdd6c6"
+  },
+  "public/problems/imc-2005-d1-p2-solution.webp": {
+    "mtime": 1784894840.046592,
+    "ast_hash": "e6f036b4c8b020922ce4515b36239443",
+    "semantic_hash": "e6f036b4c8b020922ce4515b36239443"
+  },
+  "public/problems/imc-2005-d1-p2-statement.webp": {
+    "mtime": 1784894840.1975298,
+    "ast_hash": "f6d26e5f6a776d999ab06f384b5bb7e4",
+    "semantic_hash": "f6d26e5f6a776d999ab06f384b5bb7e4"
+  },
+  "public/problems/imc-2005-d1-p3-solution.webp": {
+    "mtime": 1784894840.054785,
+    "ast_hash": "85242066354388164e4ebd2d687d8b22",
+    "semantic_hash": "85242066354388164e4ebd2d687d8b22"
+  },
+  "public/problems/imc-2005-d1-p3-statement.webp": {
+    "mtime": 1784894840.13265,
+    "ast_hash": "db1e2323301a172f09782a6cdd3a22f5",
+    "semantic_hash": "db1e2323301a172f09782a6cdd3a22f5"
+  },
+  "public/problems/imc-2005-d1-p4-solution.webp": {
+    "mtime": 1784894839.9851623,
+    "ast_hash": "b72055ad41924ff7283b20d060529dc0",
+    "semantic_hash": "b72055ad41924ff7283b20d060529dc0"
+  },
+  "public/problems/imc-2005-d1-p4-statement.webp": {
+    "mtime": 1784894840.2183187,
+    "ast_hash": "3d245425e984b862ecd654520210722b",
+    "semantic_hash": "3d245425e984b862ecd654520210722b"
+  },
+  "public/problems/imc-2005-d1-p5-solution.webp": {
+    "mtime": 1784894840.0624442,
+    "ast_hash": "4b877b127bab24037cea61c9040a029f",
+    "semantic_hash": "4b877b127bab24037cea61c9040a029f"
+  },
+  "public/problems/imc-2005-d1-p5-statement.webp": {
+    "mtime": 1784894840.1389415,
+    "ast_hash": "b6bd4a7beccb673aa359e71d22380ef4",
+    "semantic_hash": "b6bd4a7beccb673aa359e71d22380ef4"
+  },
+  "public/problems/imc-2005-d1-p6-solution.webp": {
+    "mtime": 1784894839.2467976,
+    "ast_hash": "80a7200375a5a6ec802f15e92122cdc2",
+    "semantic_hash": "80a7200375a5a6ec802f15e92122cdc2"
+  },
+  "public/problems/imc-2005-d1-p6-statement.webp": {
+    "mtime": 1784894840.069206,
+    "ast_hash": "aa174af1fa3cf97a1275bf54a58222be",
+    "semantic_hash": "aa174af1fa3cf97a1275bf54a58222be"
+  },
+  "public/problems/imc-2005-d2-p1-solution.webp": {
+    "mtime": 1784894837.6852152,
+    "ast_hash": "796c31b398c2d34e05eae7fa760ccf12",
+    "semantic_hash": "796c31b398c2d34e05eae7fa760ccf12"
+  },
+  "public/problems/imc-2005-d2-p1-statement.webp": {
+    "mtime": 1784894840.1431391,
+    "ast_hash": "8af10173762ca583b9ee5054661592ba",
+    "semantic_hash": "8af10173762ca583b9ee5054661592ba"
+  },
+  "public/problems/imc-2005-d2-p2-solution.webp": {
+    "mtime": 1784894837.5800803,
+    "ast_hash": "51febb47a445ec532b09f56096468b86",
+    "semantic_hash": "51febb47a445ec532b09f56096468b86"
+  },
+  "public/problems/imc-2005-d2-p2-statement.webp": {
+    "mtime": 1784894839.254468,
+    "ast_hash": "6a8a97a7c10389833a63ecafc5823f9e",
+    "semantic_hash": "6a8a97a7c10389833a63ecafc5823f9e"
+  },
+  "public/problems/imc-2005-d2-p3-solution.webp": {
+    "mtime": 1784894837.1126297,
+    "ast_hash": "e98d131860634a00b2d4903d30a3aec0",
+    "semantic_hash": "e98d131860634a00b2d4903d30a3aec0"
+  },
+  "public/problems/imc-2005-d2-p3-statement.webp": {
+    "mtime": 1784894838.9379938,
+    "ast_hash": "3abcf7d276e01c8478c0bd31ff4f1ca8",
+    "semantic_hash": "3abcf7d276e01c8478c0bd31ff4f1ca8"
+  },
+  "public/problems/imc-2005-d2-p4-solution.webp": {
+    "mtime": 1784894838.6456075,
+    "ast_hash": "a0b3d595dd32309006538c8f6be14245",
+    "semantic_hash": "a0b3d595dd32309006538c8f6be14245"
+  },
+  "public/problems/imc-2005-d2-p4-statement.webp": {
+    "mtime": 1784894840.2978742,
+    "ast_hash": "837f9d035d3c001252434b43189c9c5a",
+    "semantic_hash": "837f9d035d3c001252434b43189c9c5a"
+  },
+  "public/problems/imc-2005-d2-p5-solution.webp": {
+    "mtime": 1784894837.189188,
+    "ast_hash": "ddba6762078b00cebc67e3629522cfaf",
+    "semantic_hash": "ddba6762078b00cebc67e3629522cfaf"
+  },
+  "public/problems/imc-2005-d2-p5-statement.webp": {
+    "mtime": 1784894836.219466,
+    "ast_hash": "2bbe3b6f2af0dd1859610edbff5f4e95",
+    "semantic_hash": "2bbe3b6f2af0dd1859610edbff5f4e95"
+  },
+  "public/problems/imc-2005-d2-p6-solution.webp": {
+    "mtime": 1784894839.2612064,
+    "ast_hash": "6f4ac23210ed57944376ef0b68676230",
+    "semantic_hash": "6f4ac23210ed57944376ef0b68676230"
+  },
+  "public/problems/imc-2005-d2-p6-statement.webp": {
+    "mtime": 1784894839.6613967,
+    "ast_hash": "50d45810d1d0889cf58fd9d10245eddd",
+    "semantic_hash": "50d45810d1d0889cf58fd9d10245eddd"
+  },
+  "public/problems/imc-2006-d1-p1-solution.webp": {
+    "mtime": 1784894838.380373,
+    "ast_hash": "19b2feced2824ba155bab12391c664b3",
+    "semantic_hash": "19b2feced2824ba155bab12391c664b3"
+  },
+  "public/problems/imc-2006-d1-p1-statement.webp": {
+    "mtime": 1784894836.462783,
+    "ast_hash": "af3bc18b4c215250a2310404cd636c2f",
+    "semantic_hash": "af3bc18b4c215250a2310404cd636c2f"
+  },
+  "public/problems/imc-2006-d1-p2-solution.webp": {
+    "mtime": 1784894840.1507792,
+    "ast_hash": "1f32a0e448e6a4b4a0c6833e7f5381d5",
+    "semantic_hash": "1f32a0e448e6a4b4a0c6833e7f5381d5"
+  },
+  "public/problems/imc-2006-d1-p2-statement.webp": {
+    "mtime": 1784894838.9441783,
+    "ast_hash": "3b0360582f9dc0988fbd28b4133afc76",
+    "semantic_hash": "3b0360582f9dc0988fbd28b4133afc76"
+  },
+  "public/problems/imc-2006-d1-p3-solution.webp": {
+    "mtime": 1784894836.820398,
+    "ast_hash": "f0bda2b71d32acf1f9150b418ef14690",
+    "semantic_hash": "f0bda2b71d32acf1f9150b418ef14690"
+  },
+  "public/problems/imc-2006-d1-p3-statement.webp": {
+    "mtime": 1784894839.6696696,
+    "ast_hash": "87f95d76c0e87a3530fddec8418b8574",
+    "semantic_hash": "87f95d76c0e87a3530fddec8418b8574"
+  },
+  "public/problems/imc-2006-d1-p4-solution.webp": {
+    "mtime": 1784894837.1958394,
+    "ast_hash": "98eb57d305b6712791ab80432abc9910",
+    "semantic_hash": "98eb57d305b6712791ab80432abc9910"
+  },
+  "public/problems/imc-2006-d1-p4-statement.webp": {
+    "mtime": 1784894839.4263573,
+    "ast_hash": "c120bcb4e8966402513a3d769a780a80",
+    "semantic_hash": "c120bcb4e8966402513a3d769a780a80"
+  },
+  "public/problems/imc-2006-d1-p5-solution.webp": {
+    "mtime": 1784894839.991906,
+    "ast_hash": "84aa26caeef60123feb0c34057e6b43c",
+    "semantic_hash": "84aa26caeef60123feb0c34057e6b43c"
+  },
+  "public/problems/imc-2006-d1-p5-statement.webp": {
+    "mtime": 1784894840.1548998,
+    "ast_hash": "d7ae6067ee895a15d98103f6a4a04cb7",
+    "semantic_hash": "d7ae6067ee895a15d98103f6a4a04cb7"
+  },
+  "public/problems/imc-2006-d1-p6-solution.webp": {
+    "mtime": 1784894840.076433,
+    "ast_hash": "14475b566c6b57b58237fd194f9f1309",
+    "semantic_hash": "14475b566c6b57b58237fd194f9f1309"
+  },
+  "public/problems/imc-2006-d1-p6-statement.webp": {
+    "mtime": 1784894839.916687,
+    "ast_hash": "77b112c42d006d1195312d8082a753ce",
+    "semantic_hash": "77b112c42d006d1195312d8082a753ce"
+  },
+  "public/problems/imc-2006-d2-p1-solution.webp": {
+    "mtime": 1784894839.824772,
+    "ast_hash": "9ba7261569a5db03d2ddbebb74a90650",
+    "semantic_hash": "9ba7261569a5db03d2ddbebb74a90650"
+  },
+  "public/problems/imc-2006-d2-p1-statement.webp": {
+    "mtime": 1784894836.4700935,
+    "ast_hash": "8fdba7990322230f9800d06b463f6b7c",
+    "semantic_hash": "8fdba7990322230f9800d06b463f6b7c"
+  },
+  "public/problems/imc-2006-d2-p2-solution.webp": {
+    "mtime": 1784894840.2607737,
+    "ast_hash": "9b030fe5c5f709742378d0ba4d77dcb4",
+    "semantic_hash": "9b030fe5c5f709742378d0ba4d77dcb4"
+  },
+  "public/problems/imc-2006-d2-p2-statement.webp": {
+    "mtime": 1784894837.3226392,
+    "ast_hash": "782b6763f05e9e5068c322378d5ce9f8",
+    "semantic_hash": "782b6763f05e9e5068c322378d5ce9f8"
+  },
+  "public/problems/imc-2006-d2-p3-solution.webp": {
+    "mtime": 1784894840.0845337,
+    "ast_hash": "9fd6b99ed9e870d65a2ade20d2206cdb",
+    "semantic_hash": "9fd6b99ed9e870d65a2ade20d2206cdb"
+  },
+  "public/problems/imc-2006-d2-p3-statement.webp": {
+    "mtime": 1784894837.4242072,
+    "ast_hash": "d3fbe93cabdf0fc7867194729f23f0f4",
+    "semantic_hash": "d3fbe93cabdf0fc7867194729f23f0f4"
+  },
+  "public/problems/imc-2006-d2-p4-solution.webp": {
+    "mtime": 1784894840.2248302,
+    "ast_hash": "34f45c6e3d86d14c4dcd5eb8b38b82db",
+    "semantic_hash": "34f45c6e3d86d14c4dcd5eb8b38b82db"
+  },
+  "public/problems/imc-2006-d2-p4-statement.webp": {
+    "mtime": 1784894839.9210045,
+    "ast_hash": "371ae95fd175f3a3bd1eb2859b518227",
+    "semantic_hash": "371ae95fd175f3a3bd1eb2859b518227"
+  },
+  "public/problems/imc-2006-d2-p5-solution.webp": {
+    "mtime": 1784894838.6516776,
+    "ast_hash": "37f1a4e57d983b9838acfb1e080bf27f",
+    "semantic_hash": "37f1a4e57d983b9838acfb1e080bf27f"
+  },
+  "public/problems/imc-2006-d2-p5-statement.webp": {
+    "mtime": 1784894840.2747712,
+    "ast_hash": "e6ac4f076514880564c22f4230d17aa9",
+    "semantic_hash": "e6ac4f076514880564c22f4230d17aa9"
+  },
+  "public/problems/imc-2006-d2-p6-solution.webp": {
+    "mtime": 1784894840.16,
+    "ast_hash": "d4392719d05afae2851f71284451df97",
+    "semantic_hash": "d4392719d05afae2851f71284451df97"
+  },
+  "public/problems/imc-2006-d2-p6-statement.webp": {
+    "mtime": 1784894836.8254232,
+    "ast_hash": "41613f2a410d6d5cda80cf292e3b3251",
+    "semantic_hash": "41613f2a410d6d5cda80cf292e3b3251"
+  },
+  "public/problems/imc-2007-d1-p1-solution.webp": {
+    "mtime": 1784894838.0672781,
+    "ast_hash": "5eff8af60d574750d896607353f29d86",
+    "semantic_hash": "5eff8af60d574750d896607353f29d86"
+  },
+  "public/problems/imc-2007-d1-p1-statement.webp": {
+    "mtime": 1784894840.279662,
+    "ast_hash": "5b3faa19eeaa66cf6920e2638edae21d",
+    "semantic_hash": "5b3faa19eeaa66cf6920e2638edae21d"
+  },
+  "public/problems/imc-2007-d1-p2-solution.webp": {
+    "mtime": 1784894840.204639,
+    "ast_hash": "856d0127219c37038ec58eee1cfeab90",
+    "semantic_hash": "856d0127219c37038ec58eee1cfeab90"
+  },
+  "public/problems/imc-2007-d1-p2-statement.webp": {
+    "mtime": 1784894838.3860247,
+    "ast_hash": "848dcbd73b8a195f2275bddc281ab0d6",
+    "semantic_hash": "848dcbd73b8a195f2275bddc281ab0d6"
+  },
+  "public/problems/imc-2007-d1-p3-solution.webp": {
+    "mtime": 1784894840.237507,
+    "ast_hash": "44219c06ccad16f9b547f55a6621f29c",
+    "semantic_hash": "44219c06ccad16f9b547f55a6621f29c"
+  },
+  "public/problems/imc-2007-d1-p3-statement.webp": {
+    "mtime": 1784894836.8308704,
+    "ast_hash": "8bd415af9300a9c20c1109d0a8a5476e",
+    "semantic_hash": "8bd415af9300a9c20c1109d0a8a5476e"
+  },
+  "public/problems/imc-2007-d1-p4-solution.webp": {
+    "mtime": 1784894836.4768763,
+    "ast_hash": "6170ce9d535bc4096f8643c91e0e54e9",
+    "semantic_hash": "6170ce9d535bc4096f8643c91e0e54e9"
+  },
+  "public/problems/imc-2007-d1-p4-statement.webp": {
+    "mtime": 1784894839.6769483,
+    "ast_hash": "f30c33d89da275f377854cd2c21388bf",
+    "semantic_hash": "f30c33d89da275f377854cd2c21388bf"
+  },
+  "public/problems/imc-2007-d1-p5-solution.webp": {
+    "mtime": 1784894838.3917444,
+    "ast_hash": "ad74c3abff960d96a30f6a907f090833",
+    "semantic_hash": "ad74c3abff960d96a30f6a907f090833"
+  },
+  "public/problems/imc-2007-d1-p5-statement.webp": {
+    "mtime": 1784894836.2244854,
+    "ast_hash": "80513ee4b57b89d49dddf758f1a002b2",
+    "semantic_hash": "80513ee4b57b89d49dddf758f1a002b2"
+  },
+  "public/problems/imc-2007-d1-p6-solution.webp": {
+    "mtime": 1784894838.6581688,
+    "ast_hash": "d7968aacf7eb3aaab6869d480344171f",
+    "semantic_hash": "d7968aacf7eb3aaab6869d480344171f"
+  },
+  "public/problems/imc-2007-d1-p6-statement.webp": {
+    "mtime": 1784894838.9512887,
+    "ast_hash": "8bd95a6accefcd099c803f6488acc923",
+    "semantic_hash": "8bd95a6accefcd099c803f6488acc923"
+  },
+  "public/problems/imc-2007-d2-p1-solution.webp": {
+    "mtime": 1784894837.4305675,
+    "ast_hash": "ecc47b1b0cbdae3f3db41b4949f0d3bb",
+    "semantic_hash": "ecc47b1b0cbdae3f3db41b4949f0d3bb"
+  },
+  "public/problems/imc-2007-d2-p1-statement.webp": {
+    "mtime": 1784894836.3159287,
+    "ast_hash": "3c6eb8859e4d3512327cd3930f810d26",
+    "semantic_hash": "3c6eb8859e4d3512327cd3930f810d26"
+  },
+  "public/problems/imc-2007-d2-p2-solution.webp": {
+    "mtime": 1784894839.9282043,
+    "ast_hash": "4a84f371f4589bc264fa0fa310b7e5aa",
+    "semantic_hash": "4a84f371f4589bc264fa0fa310b7e5aa"
+  },
+  "public/problems/imc-2007-d2-p2-statement.webp": {
+    "mtime": 1784894838.0756624,
+    "ast_hash": "bc222aaeb7487bd8f561f757d2b75f92",
+    "semantic_hash": "bc222aaeb7487bd8f561f757d2b75f92"
+  },
+  "public/problems/imc-2007-d2-p3-solution.webp": {
+    "mtime": 1784894836.3230567,
+    "ast_hash": "86f744a6bb2f1e8279ac409e02a8ede4",
+    "semantic_hash": "86f744a6bb2f1e8279ac409e02a8ede4"
+  },
+  "public/problems/imc-2007-d2-p3-statement.webp": {
+    "mtime": 1784894840.0899634,
+    "ast_hash": "0c5e5cb0a3a5a1bd7a71b979adac4bcb",
+    "semantic_hash": "0c5e5cb0a3a5a1bd7a71b979adac4bcb"
+  },
+  "public/problems/imc-2007-d2-p4-solution.webp": {
+    "mtime": 1784894840.0974276,
+    "ast_hash": "651e7c7e75b7249dbd8da6056541540d",
+    "semantic_hash": "651e7c7e75b7249dbd8da6056541540d"
+  },
+  "public/problems/imc-2007-d2-p4-statement.webp": {
+    "mtime": 1784894837.4819667,
+    "ast_hash": "16dc9915ed7d53daf59f7647d324d3d8",
+    "semantic_hash": "16dc9915ed7d53daf59f7647d324d3d8"
+  },
+  "public/problems/imc-2007-d2-p5-solution.webp": {
+    "mtime": 1784894836.8128657,
+    "ast_hash": "28a9afe64e4f0849de58bcb02754e716",
+    "semantic_hash": "28a9afe64e4f0849de58bcb02754e716"
+  },
+  "public/problems/imc-2007-d2-p5-statement.webp": {
+    "mtime": 1784894839.4046843,
+    "ast_hash": "a02e0cd12079398fab9bcf1eca74b27b",
+    "semantic_hash": "a02e0cd12079398fab9bcf1eca74b27b"
+  },
+  "public/problems/imc-2007-d2-p6-solution.webp": {
+    "mtime": 1784894839.4361753,
+    "ast_hash": "b9620cf19f07259f259b6edf6732cab4",
+    "semantic_hash": "b9620cf19f07259f259b6edf6732cab4"
+  },
+  "public/problems/imc-2007-d2-p6-statement.webp": {
+    "mtime": 1784894837.6903543,
+    "ast_hash": "dbb6ca1edeb5a6ecbb8a3eaf5758e6c4",
+    "semantic_hash": "dbb6ca1edeb5a6ecbb8a3eaf5758e6c4"
+  },
+  "public/problems/imc-2008-d1-p1-solution.webp": {
+    "mtime": 1784894838.6637094,
+    "ast_hash": "908171be7e6a2251756aaf9cf9635171",
+    "semantic_hash": "908171be7e6a2251756aaf9cf9635171"
+  },
+  "public/problems/imc-2008-d1-p1-statement.webp": {
+    "mtime": 1784894839.2677617,
+    "ast_hash": "4eaf4b2fc3a79a3723a296831b0a17f4",
+    "semantic_hash": "4eaf4b2fc3a79a3723a296831b0a17f4"
+  },
+  "public/problems/imc-2008-d1-p2-solution.webp": {
+    "mtime": 1784894836.4842412,
+    "ast_hash": "e2e9ec126b9a2c54e01d9921b897c7c5",
+    "semantic_hash": "e2e9ec126b9a2c54e01d9921b897c7c5"
+  },
+  "public/problems/imc-2008-d1-p2-statement.webp": {
+    "mtime": 1784894840.2309055,
+    "ast_hash": "b7bf62009e6fbe397410e8fcb296c94b",
+    "semantic_hash": "b7bf62009e6fbe397410e8fcb296c94b"
+  },
+  "public/problems/imc-2008-d1-p3-solution.webp": {
+    "mtime": 1784894836.9565115,
+    "ast_hash": "37ca2850457815b76e306fcb54255ec8",
+    "semantic_hash": "37ca2850457815b76e306fcb54255ec8"
+  },
+  "public/problems/imc-2008-d1-p3-statement.webp": {
+    "mtime": 1784894836.7376902,
+    "ast_hash": "22d0d364cca9ed1e373fa0dc249a470b",
+    "semantic_hash": "22d0d364cca9ed1e373fa0dc249a470b"
+  },
+  "public/problems/imc-2008-d1-p4-solution.webp": {
+    "mtime": 1784894838.6701016,
+    "ast_hash": "02ec997c0b8b90b7f5319fd3b677ad16",
+    "semantic_hash": "02ec997c0b8b90b7f5319fd3b677ad16"
+  },
+  "public/problems/imc-2008-d1-p4-statement.webp": {
+    "mtime": 1784894839.832838,
+    "ast_hash": "e5e33d7cd39c17d417f1c1db0c8e0a82",
+    "semantic_hash": "e5e33d7cd39c17d417f1c1db0c8e0a82"
+  },
+  "public/problems/imc-2008-d1-p5-solution.webp": {
+    "mtime": 1784894838.9583511,
+    "ast_hash": "0df6e3878c0da0730e52e3e1fc9829da",
+    "semantic_hash": "0df6e3878c0da0730e52e3e1fc9829da"
+  },
+  "public/problems/imc-2008-d1-p5-statement.webp": {
+    "mtime": 1784894837.4074948,
+    "ast_hash": "f83f7e354c7b452ac5c0580c60717e6b",
+    "semantic_hash": "f83f7e354c7b452ac5c0580c60717e6b"
+  },
+  "public/problems/imc-2008-d1-p6-solution.webp": {
+    "mtime": 1784894836.0972753,
+    "ast_hash": "d3cc8af17905870c3a4b059a8f69296f",
+    "semantic_hash": "d3cc8af17905870c3a4b059a8f69296f"
+  },
+  "public/problems/imc-2008-d1-p6-statement.webp": {
+    "mtime": 1784894838.3961253,
+    "ast_hash": "97eda385197f98a0893ae44f2ab98970",
+    "semantic_hash": "97eda385197f98a0893ae44f2ab98970"
+  },
+  "public/problems/imc-2008-d2-p1-solution.webp": {
+    "mtime": 1784894838.6752768,
+    "ast_hash": "c6ae4df55256acffc012372ad91e991d",
+    "semantic_hash": "c6ae4df55256acffc012372ad91e991d"
+  },
+  "public/problems/imc-2008-d2-p1-statement.webp": {
+    "mtime": 1784894836.1021771,
+    "ast_hash": "e87db0d3671e0af8ce5700ce9851eca7",
+    "semantic_hash": "e87db0d3671e0af8ce5700ce9851eca7"
+  },
+  "public/problems/imc-2008-d2-p2-solution.webp": {
+    "mtime": 1784894838.68242,
+    "ast_hash": "4b621d90e5fd98cb270bcb891100912d",
+    "semantic_hash": "4b621d90e5fd98cb270bcb891100912d"
+  },
+  "public/problems/imc-2008-d2-p2-statement.webp": {
+    "mtime": 1784894839.4441042,
+    "ast_hash": "38ba03391255c0445503dff57d531a02",
+    "semantic_hash": "38ba03391255c0445503dff57d531a02"
+  },
+  "public/problems/imc-2008-d2-p3-solution.webp": {
+    "mtime": 1784894837.697269,
+    "ast_hash": "aa7f7ba0d2a2eb49169d5cb60d0b1739",
+    "semantic_hash": "aa7f7ba0d2a2eb49169d5cb60d0b1739"
+  },
+  "public/problems/imc-2008-d2-p3-statement.webp": {
+    "mtime": 1784894838.6889424,
+    "ast_hash": "a9f1272f1d925b070d005cb6d48e7dd9",
+    "semantic_hash": "a9f1272f1d925b070d005cb6d48e7dd9"
+  },
+  "public/problems/imc-2008-d2-p4-solution.webp": {
+    "mtime": 1784894838.6955123,
+    "ast_hash": "9fe8d753d052644386f780ef1a43271d",
+    "semantic_hash": "9fe8d753d052644386f780ef1a43271d"
+  },
+  "public/problems/imc-2008-d2-p4-statement.webp": {
+    "mtime": 1784894838.085073,
+    "ast_hash": "f6326df472eea9d11f0a3c816f592e17",
+    "semantic_hash": "f6326df472eea9d11f0a3c816f592e17"
+  },
+  "public/problems/imc-2008-d2-p5-solution.webp": {
+    "mtime": 1784894838.7016964,
+    "ast_hash": "8ea50f475ce4d26da2118daeb46aac70",
+    "semantic_hash": "8ea50f475ce4d26da2118daeb46aac70"
+  },
+  "public/problems/imc-2008-d2-p5-statement.webp": {
+    "mtime": 1784894838.405564,
+    "ast_hash": "27762477cce36c7c27c3b0c12448bcd3",
+    "semantic_hash": "27762477cce36c7c27c3b0c12448bcd3"
+  },
+  "public/problems/imc-2008-d2-p6-solution.webp": {
+    "mtime": 1784894839.4511125,
+    "ast_hash": "8b4b992346dce9497c5ca11ab2702e0f",
+    "semantic_hash": "8b4b992346dce9497c5ca11ab2702e0f"
+  },
+  "public/problems/imc-2008-d2-p6-statement.webp": {
+    "mtime": 1784894838.9653122,
+    "ast_hash": "903e83eda75618ce021d28770062c37b",
+    "semantic_hash": "903e83eda75618ce021d28770062c37b"
+  },
+  "public/problems/imc-2009-d1-p1-solution.webp": {
+    "mtime": 1784894838.9756153,
+    "ast_hash": "a341907092cfecbca0ebe27744c89e7c",
+    "semantic_hash": "a341907092cfecbca0ebe27744c89e7c"
+  },
+  "public/problems/imc-2009-d1-p1-statement.webp": {
+    "mtime": 1784894839.459001,
+    "ast_hash": "c55936d1908f3dd8d20ef6e4210e4f7b",
+    "semantic_hash": "c55936d1908f3dd8d20ef6e4210e4f7b"
+  },
+  "public/problems/imc-2009-d1-p2-solution.webp": {
+    "mtime": 1784894838.7111042,
+    "ast_hash": "f3fd2a0c340d01ff4aa9c2f32c30a503",
+    "semantic_hash": "f3fd2a0c340d01ff4aa9c2f32c30a503"
+  },
+  "public/problems/imc-2009-d1-p2-statement.webp": {
+    "mtime": 1784894837.8482475,
+    "ast_hash": "ef8fa5bc968542ad89fd7514e9455a43",
+    "semantic_hash": "ef8fa5bc968542ad89fd7514e9455a43"
+  },
+  "public/problems/imc-2009-d1-p3-solution.webp": {
+    "mtime": 1784894839.839373,
+    "ast_hash": "9fb9ccd66bed115200f7688afcc9dadd",
+    "semantic_hash": "9fb9ccd66bed115200f7688afcc9dadd"
+  },
+  "public/problems/imc-2009-d1-p3-statement.webp": {
+    "mtime": 1784894836.3280754,
+    "ast_hash": "65cc1c1740d9f61c664a8120e28a6b99",
+    "semantic_hash": "65cc1c1740d9f61c664a8120e28a6b99"
+  },
+  "public/problems/imc-2009-d1-p4-solution.webp": {
+    "mtime": 1784894836.6013968,
+    "ast_hash": "fcd1917b7814a49571930785700166f9",
+    "semantic_hash": "fcd1917b7814a49571930785700166f9"
+  },
+  "public/problems/imc-2009-d1-p4-statement.webp": {
+    "mtime": 1784894838.0930727,
+    "ast_hash": "46a202f26beac62532f06e34dbd470bb",
+    "semantic_hash": "46a202f26beac62532f06e34dbd470bb"
+  },
+  "public/problems/imc-2009-d1-p5-solution.webp": {
+    "mtime": 1784894838.981074,
+    "ast_hash": "cf1eb4c4f83b805216f8e8494d90b0f9",
+    "semantic_hash": "cf1eb4c4f83b805216f8e8494d90b0f9"
+  },
+  "public/problems/imc-2009-d1-p5-statement.webp": {
+    "mtime": 1784894836.3338616,
+    "ast_hash": "59312f1961636d48ec34d75c17041d97",
+    "semantic_hash": "59312f1961636d48ec34d75c17041d97"
+  },
+  "public/problems/imc-2009-d2-p1-solution.webp": {
+    "mtime": 1784894838.7156348,
+    "ast_hash": "ebfcc02cd61ed99d5efc906bc9418300",
+    "semantic_hash": "ebfcc02cd61ed99d5efc906bc9418300"
+  },
+  "public/problems/imc-2009-d2-p1-statement.webp": {
+    "mtime": 1784894839.2773206,
+    "ast_hash": "cea278fc0e4fb964eb83c3196d674eb0",
+    "semantic_hash": "cea278fc0e4fb964eb83c3196d674eb0"
+  },
+  "public/problems/imc-2009-d2-p2-solution.webp": {
+    "mtime": 1784894838.7231915,
+    "ast_hash": "6ef31051331664aa8a789a8cef8b6fbd",
+    "semantic_hash": "6ef31051331664aa8a789a8cef8b6fbd"
+  },
+  "public/problems/imc-2009-d2-p2-statement.webp": {
+    "mtime": 1784894838.0987296,
+    "ast_hash": "1a6fe120b06d6fb2967ecf132ba1cbe6",
+    "semantic_hash": "1a6fe120b06d6fb2967ecf132ba1cbe6"
+  },
+  "public/problems/imc-2009-d2-p3-solution.webp": {
+    "mtime": 1784894837.852673,
+    "ast_hash": "f31e5d02edda359ec2024de32b970f9a",
+    "semantic_hash": "f31e5d02edda359ec2024de32b970f9a"
+  },
+  "public/problems/imc-2009-d2-p3-statement.webp": {
+    "mtime": 1784894839.684425,
+    "ast_hash": "7f93e34b2408ad0e0a4b8f74d6f9be69",
+    "semantic_hash": "7f93e34b2408ad0e0a4b8f74d6f9be69"
+  },
+  "public/problems/imc-2009-d2-p4-solution.webp": {
+    "mtime": 1784894838.986641,
+    "ast_hash": "6bcf444e5aa94365bee41d001030ad81",
+    "semantic_hash": "6bcf444e5aa94365bee41d001030ad81"
+  },
+  "public/problems/imc-2009-d2-p4-statement.webp": {
+    "mtime": 1784894839.2843196,
+    "ast_hash": "558aa6ba75fd388cc2deb614089190df",
+    "semantic_hash": "558aa6ba75fd388cc2deb614089190df"
+  },
+  "public/problems/imc-2009-d2-p5-solution.webp": {
+    "mtime": 1784894837.4899766,
+    "ast_hash": "21cb502537a88adca5e17c2f1bc67d0c",
+    "semantic_hash": "21cb502537a88adca5e17c2f1bc67d0c"
+  },
+  "public/problems/imc-2009-d2-p5-statement.webp": {
+    "mtime": 1784894838.729771,
+    "ast_hash": "6e69c192ab460683db87ef8a5f980fda",
+    "semantic_hash": "6e69c192ab460683db87ef8a5f980fda"
+  },
+  "public/problems/imc-2010-d1-p1-solution.webp": {
+    "mtime": 1784894836.23192,
+    "ast_hash": "6c8da7ba3ebff3d7ec18c548d5f892b4",
+    "semantic_hash": "6c8da7ba3ebff3d7ec18c548d5f892b4"
+  },
+  "public/problems/imc-2010-d1-p1-statement.webp": {
+    "mtime": 1784894839.6894462,
+    "ast_hash": "e40f1aaad3afabc36b02aa9915958369",
+    "semantic_hash": "e40f1aaad3afabc36b02aa9915958369"
+  },
+  "public/problems/imc-2010-d1-p2-solution.webp": {
+    "mtime": 1784894836.2390282,
+    "ast_hash": "03b8877daa6a9a912603a46e810547e9",
+    "semantic_hash": "03b8877daa6a9a912603a46e810547e9"
+  },
+  "public/problems/imc-2010-d1-p2-statement.webp": {
+    "mtime": 1784894838.1040423,
+    "ast_hash": "321ad4796d7b18b76898b50bac38a97f",
+    "semantic_hash": "321ad4796d7b18b76898b50bac38a97f"
+  },
+  "public/problems/imc-2010-d1-p3-solution.webp": {
+    "mtime": 1784894840.1654725,
+    "ast_hash": "af2af411f3527b02c332a7777427c566",
+    "semantic_hash": "af2af411f3527b02c332a7777427c566"
+  },
+  "public/problems/imc-2010-d1-p3-statement.webp": {
+    "mtime": 1784894839.466727,
+    "ast_hash": "2bc0de31d3b93a748ec3e88a79ea3a46",
+    "semantic_hash": "2bc0de31d3b93a748ec3e88a79ea3a46"
+  },
+  "public/problems/imc-2010-d1-p4-solution.webp": {
+    "mtime": 1784894838.110101,
+    "ast_hash": "fe7d5a0325afa641af7166eb728ecdcb",
+    "semantic_hash": "fe7d5a0325afa641af7166eb728ecdcb"
+  },
+  "public/problems/imc-2010-d1-p4-statement.webp": {
+    "mtime": 1784894838.4105775,
+    "ast_hash": "1df7e66a26733ef17d7c9c266e813f57",
+    "semantic_hash": "1df7e66a26733ef17d7c9c266e813f57"
+  },
+  "public/problems/imc-2010-d1-p5-solution.webp": {
+    "mtime": 1784894836.6063418,
+    "ast_hash": "4de2fd368b4db4066a26eb1fc81b73fc",
+    "semantic_hash": "4de2fd368b4db4066a26eb1fc81b73fc"
+  },
+  "public/problems/imc-2010-d1-p5-statement.webp": {
+    "mtime": 1784894836.3392558,
+    "ast_hash": "2aa9fed813e9e1be53a073587fed7ca7",
+    "semantic_hash": "2aa9fed813e9e1be53a073587fed7ca7"
+  },
+  "public/problems/imc-2010-d2-p1-solution.webp": {
+    "mtime": 1784894839.6949873,
+    "ast_hash": "155430a45dc71a4bbc6cda7ba0002aa4",
+    "semantic_hash": "155430a45dc71a4bbc6cda7ba0002aa4"
+  },
+  "public/problems/imc-2010-d2-p1-statement.webp": {
+    "mtime": 1784894836.4902248,
+    "ast_hash": "45be24e9d81769bc1cda8c87f4cf70b9",
+    "semantic_hash": "45be24e9d81769bc1cda8c87f4cf70b9"
+  },
+  "public/problems/imc-2010-d2-p2-solution.webp": {
+    "mtime": 1784894838.9933426,
+    "ast_hash": "6e7a4414a23870888c07287e57ed7abe",
+    "semantic_hash": "6e7a4414a23870888c07287e57ed7abe"
+  },
+  "public/problems/imc-2010-d2-p2-statement.webp": {
+    "mtime": 1784894836.3454795,
+    "ast_hash": "01d9d8a19455d7cfdfd67bf0d0a5fca2",
+    "semantic_hash": "01d9d8a19455d7cfdfd67bf0d0a5fca2"
+  },
+  "public/problems/imc-2010-d2-p3-solution.webp": {
+    "mtime": 1784894836.7436998,
+    "ast_hash": "a8191b178d1311ce7ff73806fb36e5df",
+    "semantic_hash": "a8191b178d1311ce7ff73806fb36e5df"
+  },
+  "public/problems/imc-2010-d2-p3-statement.webp": {
+    "mtime": 1784894837.5860908,
+    "ast_hash": "ceeb8af6853c913124c8b41e25249574",
+    "semantic_hash": "ceeb8af6853c913124c8b41e25249574"
+  },
+  "public/problems/imc-2010-d2-p4-solution.webp": {
+    "mtime": 1784894836.8360028,
+    "ast_hash": "f8e29cdfaf3f79b00e2575f5f409181a",
+    "semantic_hash": "f8e29cdfaf3f79b00e2575f5f409181a"
+  },
+  "public/problems/imc-2010-d2-p4-statement.webp": {
+    "mtime": 1784894836.6118424,
+    "ast_hash": "5e77d1abddb324125d4dd0a5bb351c72",
+    "semantic_hash": "5e77d1abddb324125d4dd0a5bb351c72"
+  },
+  "public/problems/imc-2010-d2-p5-solution.webp": {
+    "mtime": 1784894838.7392695,
+    "ast_hash": "7d4e4307d4a6b54d002bd1d176f1fc8f",
+    "semantic_hash": "7d4e4307d4a6b54d002bd1d176f1fc8f"
+  },
+  "public/problems/imc-2010-d2-p5-statement.webp": {
+    "mtime": 1784894838.1164904,
+    "ast_hash": "8a50a43329fccde055d50cc7831c3310",
+    "semantic_hash": "8a50a43329fccde055d50cc7831c3310"
+  },
+  "public/problems/imc-2011-d1-p1-solution.webp": {
+    "mtime": 1784894838.7436464,
+    "ast_hash": "877cb9c0ab179636c996eb2ecfa03d54",
+    "semantic_hash": "877cb9c0ab179636c996eb2ecfa03d54"
+  },
+  "public/problems/imc-2011-d1-p1-statement.webp": {
+    "mtime": 1784894839.7043433,
+    "ast_hash": "1b24230c8da72a3361eda9f3995b2b1b",
+    "semantic_hash": "1b24230c8da72a3361eda9f3995b2b1b"
+  },
+  "public/problems/imc-2011-d1-p2-solution.webp": {
+    "mtime": 1784894838.1221914,
+    "ast_hash": "c49bd279a0d997b3abc99790a46c963e",
+    "semantic_hash": "c49bd279a0d997b3abc99790a46c963e"
+  },
+  "public/problems/imc-2011-d1-p2-statement.webp": {
+    "mtime": 1784894839.709366,
+    "ast_hash": "ee1b019ae8da973a2dac52173699202b",
+    "semantic_hash": "ee1b019ae8da973a2dac52173699202b"
+  },
+  "public/problems/imc-2011-d1-p3-solution.webp": {
+    "mtime": 1784894839.2935724,
+    "ast_hash": "4a9f56c38e11d212339cf90ce21f3b10",
+    "semantic_hash": "4a9f56c38e11d212339cf90ce21f3b10"
+  },
+  "public/problems/imc-2011-d1-p3-statement.webp": {
+    "mtime": 1784894838.415932,
+    "ast_hash": "e52e8a8421c2238d6cfbcdaf9ba2fc22",
+    "semantic_hash": "e52e8a8421c2238d6cfbcdaf9ba2fc22"
+  },
+  "public/problems/imc-2011-d1-p4-solution.webp": {
+    "mtime": 1784894839.4718096,
+    "ast_hash": "ff58438e0c1aefa914d2c39b8a8c0d0a",
+    "semantic_hash": "ff58438e0c1aefa914d2c39b8a8c0d0a"
+  },
+  "public/problems/imc-2011-d1-p4-statement.webp": {
+    "mtime": 1784894839.8456016,
+    "ast_hash": "44e685655ede2335803fa3d90312ab44",
+    "semantic_hash": "44e685655ede2335803fa3d90312ab44"
+  },
+  "public/problems/imc-2011-d1-p5-solution.webp": {
+    "mtime": 1784894836.2431667,
+    "ast_hash": "f3004f8e60dfcc877baffc7d0993ea16",
+    "semantic_hash": "f3004f8e60dfcc877baffc7d0993ea16"
+  },
+  "public/problems/imc-2011-d1-p5-statement.webp": {
+    "mtime": 1784894838.7519355,
+    "ast_hash": "110195bc05b5dc9b4f4c77924bd930af",
+    "semantic_hash": "110195bc05b5dc9b4f4c77924bd930af"
+  },
+  "public/problems/imc-2011-d2-p1-solution.webp": {
+    "mtime": 1784894839.852002,
+    "ast_hash": "849a450e677605b893ca84a6fb30d230",
+    "semantic_hash": "849a450e677605b893ca84a6fb30d230"
+  },
+  "public/problems/imc-2011-d2-p1-statement.webp": {
+    "mtime": 1784894836.4970906,
+    "ast_hash": "ec1e1c0aff3e16851d768df89af9990b",
+    "semantic_hash": "ec1e1c0aff3e16851d768df89af9990b"
+  },
+  "public/problems/imc-2011-d2-p2-solution.webp": {
+    "mtime": 1784894839.8605177,
+    "ast_hash": "b750d1e9e1a828592a816384f0fe5dfa",
+    "semantic_hash": "b750d1e9e1a828592a816384f0fe5dfa"
+  },
+  "public/problems/imc-2011-d2-p2-statement.webp": {
+    "mtime": 1784894839.9326532,
+    "ast_hash": "f5af021e6dbeabcc5ee9a9eb74888235",
+    "semantic_hash": "f5af021e6dbeabcc5ee9a9eb74888235"
+  },
+  "public/problems/imc-2011-d2-p3-solution.webp": {
+    "mtime": 1784894840.1710012,
+    "ast_hash": "405eb77d59eec249495647040e88cd46",
+    "semantic_hash": "405eb77d59eec249495647040e88cd46"
+  },
+  "public/problems/imc-2011-d2-p3-statement.webp": {
+    "mtime": 1784894839.7145038,
+    "ast_hash": "0a0d160f706ab40c335c0b4f096bf9e9",
+    "semantic_hash": "0a0d160f706ab40c335c0b4f096bf9e9"
+  },
+  "public/problems/imc-2011-d2-p4-solution.webp": {
+    "mtime": 1784894837.8604608,
+    "ast_hash": "dc0d1b613619e1a300f4e789088b579d",
+    "semantic_hash": "dc0d1b613619e1a300f4e789088b579d"
+  },
+  "public/problems/imc-2011-d2-p4-statement.webp": {
+    "mtime": 1784894839.00076,
+    "ast_hash": "994114a243893cf2337193796bed1cf8",
+    "semantic_hash": "994114a243893cf2337193796bed1cf8"
+  },
+  "public/problems/imc-2011-d2-p5-solution.webp": {
+    "mtime": 1784894838.757503,
+    "ast_hash": "63f5db9ec554e0274cdaed96c1ea7b8f",
+    "semantic_hash": "63f5db9ec554e0274cdaed96c1ea7b8f"
+  },
+  "public/problems/imc-2011-d2-p5-statement.webp": {
+    "mtime": 1784894839.4770222,
+    "ast_hash": "0d50007fac2f9d28a7f060f987320e26",
+    "semantic_hash": "0d50007fac2f9d28a7f060f987320e26"
+  },
+  "public/problems/imc-2012-d1-p1-solution.webp": {
+    "mtime": 1784894839.7196057,
+    "ast_hash": "7c834c1c6738e8bcd5ddd52b87cd4a20",
+    "semantic_hash": "7c834c1c6738e8bcd5ddd52b87cd4a20"
+  },
+  "public/problems/imc-2012-d1-p1-statement.webp": {
+    "mtime": 1784894839.3004694,
+    "ast_hash": "86f7f032efffdaabd0d064d2a9ae3ced",
+    "semantic_hash": "86f7f032efffdaabd0d064d2a9ae3ced"
+  },
+  "public/problems/imc-2012-d1-p2-solution.webp": {
+    "mtime": 1784894839.484476,
+    "ast_hash": "8259f5771225abdebfd66f57dbf61080",
+    "semantic_hash": "8259f5771225abdebfd66f57dbf61080"
+  },
+  "public/problems/imc-2012-d1-p2-statement.webp": {
+    "mtime": 1784894839.3061926,
+    "ast_hash": "38f50ee0740bf1fa3e519636ceb9cc73",
+    "semantic_hash": "38f50ee0740bf1fa3e519636ceb9cc73"
+  },
+  "public/problems/imc-2012-d1-p3-solution.webp": {
+    "mtime": 1784894838.4213052,
+    "ast_hash": "318109eb0857a26eea539dff93e87bf7",
+    "semantic_hash": "318109eb0857a26eea539dff93e87bf7"
+  },
+  "public/problems/imc-2012-d1-p3-statement.webp": {
+    "mtime": 1784894837.8671148,
+    "ast_hash": "9f151786786d738bdb7f56fdefdc3888",
+    "semantic_hash": "9f151786786d738bdb7f56fdefdc3888"
+  },
+  "public/problems/imc-2012-d1-p4-solution.webp": {
+    "mtime": 1784894837.7027555,
+    "ast_hash": "f0a0b7450607d7508e9175f339508a04",
+    "semantic_hash": "f0a0b7450607d7508e9175f339508a04"
+  },
+  "public/problems/imc-2012-d1-p4-statement.webp": {
+    "mtime": 1784894839.0071473,
+    "ast_hash": "4499af87beda94dfc994b78ff76eed9b",
+    "semantic_hash": "4499af87beda94dfc994b78ff76eed9b"
+  },
+  "public/problems/imc-2012-d1-p5-solution.webp": {
+    "mtime": 1784894837.874225,
+    "ast_hash": "4c12360afa7ad6ab73fe0789c9428d45",
+    "semantic_hash": "4c12360afa7ad6ab73fe0789c9428d45"
+  },
+  "public/problems/imc-2012-d1-p5-statement.webp": {
+    "mtime": 1784894838.12869,
+    "ast_hash": "8167ea2df83ca6e32408bc2ff69ff7f3",
+    "semantic_hash": "8167ea2df83ca6e32408bc2ff69ff7f3"
+  },
+  "public/problems/imc-2012-d2-p1-solution.webp": {
+    "mtime": 1784894838.426349,
+    "ast_hash": "e9c6b0dfb4d526807f0cc9b258eee2ad",
+    "semantic_hash": "e9c6b0dfb4d526807f0cc9b258eee2ad"
+  },
+  "public/problems/imc-2012-d2-p1-statement.webp": {
+    "mtime": 1784894839.0157442,
+    "ast_hash": "4b2193bbcfd8ff12935a8910a5885dfb",
+    "semantic_hash": "4b2193bbcfd8ff12935a8910a5885dfb"
+  },
+  "public/problems/imc-2012-d2-p2-solution.webp": {
+    "mtime": 1784894839.7251632,
+    "ast_hash": "1029224853b087c4750cf6d100e50148",
+    "semantic_hash": "1029224853b087c4750cf6d100e50148"
+  },
+  "public/problems/imc-2012-d2-p2-statement.webp": {
+    "mtime": 1784894838.132692,
+    "ast_hash": "b47ad6b11954a14823952ed215ceb106",
+    "semantic_hash": "b47ad6b11954a14823952ed215ceb106"
+  },
+  "public/problems/imc-2012-d2-p3-solution.webp": {
+    "mtime": 1784894837.4364638,
+    "ast_hash": "75f490dddb0e9091de85a6fda68e94b9",
+    "semantic_hash": "75f490dddb0e9091de85a6fda68e94b9"
+  },
+  "public/problems/imc-2012-d2-p3-statement.webp": {
+    "mtime": 1784894837.4174502,
+    "ast_hash": "99104ea99afb2747cc875b7e180d5f1e",
+    "semantic_hash": "99104ea99afb2747cc875b7e180d5f1e"
+  },
+  "public/problems/imc-2012-d2-p4-solution.webp": {
+    "mtime": 1784894838.4314067,
+    "ast_hash": "ca5468b788ff618c2b2004b9d324677d",
+    "semantic_hash": "ca5468b788ff618c2b2004b9d324677d"
+  },
+  "public/problems/imc-2012-d2-p4-statement.webp": {
+    "mtime": 1784894837.5915442,
+    "ast_hash": "58d623c4b9b245f8e0b411bd896fa9c1",
+    "semantic_hash": "58d623c4b9b245f8e0b411bd896fa9c1"
+  },
+  "public/problems/imc-2012-d2-p5-solution.webp": {
+    "mtime": 1784894837.443969,
+    "ast_hash": "59f045524f399739368652f7f30d3661",
+    "semantic_hash": "59f045524f399739368652f7f30d3661"
+  },
+  "public/problems/imc-2012-d2-p5-statement.webp": {
+    "mtime": 1784894837.5994208,
+    "ast_hash": "7b578384a491a1ce68be352ef33f9f9b",
+    "semantic_hash": "7b578384a491a1ce68be352ef33f9f9b"
+  },
+  "public/problems/imc-2013-d1-p1-solution.webp": {
+    "mtime": 1784894838.7645504,
+    "ast_hash": "00aee2ac74696d27b2c155067b243853",
+    "semantic_hash": "00aee2ac74696d27b2c155067b243853"
+  },
+  "public/problems/imc-2013-d1-p1-statement.webp": {
+    "mtime": 1784894838.7695522,
+    "ast_hash": "25fd673e8a048467069d6bdeecdff80c",
+    "semantic_hash": "25fd673e8a048467069d6bdeecdff80c"
+  },
+  "public/problems/imc-2013-d1-p2-solution.webp": {
+    "mtime": 1784894839.3127127,
+    "ast_hash": "3a13eaf2e4e825a9a8c1eef8a44c800c",
+    "semantic_hash": "3a13eaf2e4e825a9a8c1eef8a44c800c"
+  },
+  "public/problems/imc-2013-d1-p2-statement.webp": {
+    "mtime": 1784894839.9999928,
+    "ast_hash": "fe210228463fea6b512c947277344bab",
+    "semantic_hash": "fe210228463fea6b512c947277344bab"
+  },
+  "public/problems/imc-2013-d1-p3-solution.webp": {
+    "mtime": 1784894840.0066347,
+    "ast_hash": "d5969a127c90ffee3a5308df9fecf0ff",
+    "semantic_hash": "d5969a127c90ffee3a5308df9fecf0ff"
+  },
+  "public/problems/imc-2013-d1-p3-statement.webp": {
+    "mtime": 1784894839.72954,
+    "ast_hash": "c2d7b8bb3e7d360d4c10b7adb196572e",
+    "semantic_hash": "c2d7b8bb3e7d360d4c10b7adb196572e"
+  },
+  "public/problems/imc-2013-d1-p4-solution.webp": {
+    "mtime": 1784894836.3503153,
+    "ast_hash": "57a73ed1617d253267ebd3788f8acc92",
+    "semantic_hash": "57a73ed1617d253267ebd3788f8acc92"
+  },
+  "public/problems/imc-2013-d1-p4-statement.webp": {
+    "mtime": 1784894836.3574376,
+    "ast_hash": "c5ba2024e1e308a71889ee6d7de6a96c",
+    "semantic_hash": "c5ba2024e1e308a71889ee6d7de6a96c"
+  },
+  "public/problems/imc-2013-d1-p5-solution.webp": {
+    "mtime": 1784894838.138759,
+    "ast_hash": "c864674c607ebe767db74a6995b8e575",
+    "semantic_hash": "c864674c607ebe767db74a6995b8e575"
+  },
+  "public/problems/imc-2013-d1-p5-statement.webp": {
+    "mtime": 1784894839.4914117,
+    "ast_hash": "feb427754a54916d6ccc9bdb9fb71333",
+    "semantic_hash": "feb427754a54916d6ccc9bdb9fb71333"
+  },
+  "public/problems/imc-2013-d2-p1-solution.webp": {
+    "mtime": 1784894836.91497,
+    "ast_hash": "3951a934707c18aa16d4a9de3a493be6",
+    "semantic_hash": "3951a934707c18aa16d4a9de3a493be6"
+  },
+  "public/problems/imc-2013-d2-p1-statement.webp": {
+    "mtime": 1784894839.0222738,
+    "ast_hash": "52766aa68443583007e3abf21d370a71",
+    "semantic_hash": "52766aa68443583007e3abf21d370a71"
+  },
+  "public/problems/imc-2013-d2-p2-solution.webp": {
+    "mtime": 1784894838.4366267,
+    "ast_hash": "7eb1542fcf92a97f9bdc0c2d10e4d3b7",
+    "semantic_hash": "7eb1542fcf92a97f9bdc0c2d10e4d3b7"
+  },
+  "public/problems/imc-2013-d2-p2-statement.webp": {
+    "mtime": 1784894837.3777401,
+    "ast_hash": "c0f4c394f375eef36a1c7639e33586fa",
+    "semantic_hash": "c0f4c394f375eef36a1c7639e33586fa"
+  },
+  "public/problems/imc-2013-d2-p3-solution.webp": {
+    "mtime": 1784894837.605744,
+    "ast_hash": "5fd70838506fcb4a61f3e7af2855433c",
+    "semantic_hash": "5fd70838506fcb4a61f3e7af2855433c"
+  },
+  "public/problems/imc-2013-d2-p3-statement.webp": {
+    "mtime": 1784894838.1439857,
+    "ast_hash": "69ce6b5710e31bbf9dc0ec6f9e164916",
+    "semantic_hash": "69ce6b5710e31bbf9dc0ec6f9e164916"
+  },
+  "public/problems/imc-2013-d2-p4-solution.webp": {
+    "mtime": 1784894837.365738,
+    "ast_hash": "e1fa0fdb9f677f41f9e5840a22e19702",
+    "semantic_hash": "e1fa0fdb9f677f41f9e5840a22e19702"
+  },
+  "public/problems/imc-2013-d2-p4-statement.webp": {
+    "mtime": 1784894838.150462,
+    "ast_hash": "fa8e5e3339047153322bf6742eb762a8",
+    "semantic_hash": "fa8e5e3339047153322bf6742eb762a8"
+  },
+  "public/problems/imc-2013-d2-p5-solution.webp": {
+    "mtime": 1784894837.8818455,
+    "ast_hash": "9f9af3c2fd66dbcde7e53c6fc6184d85",
+    "semantic_hash": "9f9af3c2fd66dbcde7e53c6fc6184d85"
+  },
+  "public/problems/imc-2013-d2-p5-statement.webp": {
+    "mtime": 1784894837.412608,
+    "ast_hash": "5ba9c9315aa27e2691b4c2e48e55d5bc",
+    "semantic_hash": "5ba9c9315aa27e2691b4c2e48e55d5bc"
+  },
+  "public/problems/imc-2014-d1-p1-solution.webp": {
+    "mtime": 1784894839.028422,
+    "ast_hash": "ce91267a5e64efc36e68ac940fa19029",
+    "semantic_hash": "ce91267a5e64efc36e68ac940fa19029"
+  },
+  "public/problems/imc-2014-d1-p1-statement.webp": {
+    "mtime": 1784894838.158016,
+    "ast_hash": "cca0a886cd6a56c51bf1288b6c96ce08",
+    "semantic_hash": "cca0a886cd6a56c51bf1288b6c96ce08"
+  },
+  "public/problems/imc-2014-d1-p2-solution.webp": {
+    "mtime": 1784894838.7757413,
+    "ast_hash": "0bcb6eba02091d79cc508e9ddd0c367e",
+    "semantic_hash": "0bcb6eba02091d79cc508e9ddd0c367e"
+  },
+  "public/problems/imc-2014-d1-p2-statement.webp": {
+    "mtime": 1784894837.8929453,
+    "ast_hash": "a0442d9b776b141d9943e597613a32ad",
+    "semantic_hash": "a0442d9b776b141d9943e597613a32ad"
+  },
+  "public/problems/imc-2014-d1-p3-solution.webp": {
+    "mtime": 1784894840.1029499,
+    "ast_hash": "4d8e5b09899a4cbdc75b3e28541bfeeb",
+    "semantic_hash": "4d8e5b09899a4cbdc75b3e28541bfeeb"
+  },
+  "public/problems/imc-2014-d1-p3-statement.webp": {
+    "mtime": 1784894836.3614657,
+    "ast_hash": "13d16c7278637527e2f81e3472520e12",
+    "semantic_hash": "13d16c7278637527e2f81e3472520e12"
+  },
+  "public/problems/imc-2014-d1-p4-solution.webp": {
+    "mtime": 1784894837.3892798,
+    "ast_hash": "aba631f72ac16dfd5c976060fecc4a11",
+    "semantic_hash": "aba631f72ac16dfd5c976060fecc4a11"
+  },
+  "public/problems/imc-2014-d1-p4-statement.webp": {
+    "mtime": 1784894838.1650784,
+    "ast_hash": "f1a05cfe08cbb99aafc830a5c6ae8443",
+    "semantic_hash": "f1a05cfe08cbb99aafc830a5c6ae8443"
+  },
+  "public/problems/imc-2014-d1-p5-solution.webp": {
+    "mtime": 1784894838.17111,
+    "ast_hash": "17d5725c322e043a24ccc6727d62ae2f",
+    "semantic_hash": "17d5725c322e043a24ccc6727d62ae2f"
+  },
+  "public/problems/imc-2014-d1-p5-statement.webp": {
+    "mtime": 1784894839.5018601,
+    "ast_hash": "9d60dd8b8dd24574f34fd46490a35c49",
+    "semantic_hash": "9d60dd8b8dd24574f34fd46490a35c49"
+  },
+  "public/problems/imc-2014-d2-p1-solution.webp": {
+    "mtime": 1784894840.243538,
+    "ast_hash": "74bff5b53e10619d6b3aa7330b88f7dd",
+    "semantic_hash": "74bff5b53e10619d6b3aa7330b88f7dd"
+  },
+  "public/problems/imc-2014-d2-p1-statement.webp": {
+    "mtime": 1784894838.4431343,
+    "ast_hash": "b1d5cf75f43787cad3d314ab78b07e6c",
+    "semantic_hash": "b1d5cf75f43787cad3d314ab78b07e6c"
+  },
+  "public/problems/imc-2014-d2-p2-solution.webp": {
+    "mtime": 1784894837.3959706,
+    "ast_hash": "0ae74a3d14d16e7fd912263a798ad298",
+    "semantic_hash": "0ae74a3d14d16e7fd912263a798ad298"
+  },
+  "public/problems/imc-2014-d2-p2-statement.webp": {
+    "mtime": 1784894838.7837803,
+    "ast_hash": "abfaaf1472ba35e348d348f09334deb8",
+    "semantic_hash": "abfaaf1472ba35e348d348f09334deb8"
+  },
+  "public/problems/imc-2014-d2-p3-solution.webp": {
+    "mtime": 1784894835.8692472,
+    "ast_hash": "922c7687ee14c0b9d32e90cf3b6e9368",
+    "semantic_hash": "922c7687ee14c0b9d32e90cf3b6e9368"
+  },
+  "public/problems/imc-2014-d2-p3-statement.webp": {
+    "mtime": 1784894836.503643,
+    "ast_hash": "f9b4aecb98c41f15d1000a3e373124f7",
+    "semantic_hash": "f9b4aecb98c41f15d1000a3e373124f7"
+  },
+  "public/problems/imc-2014-d2-p4-solution.webp": {
+    "mtime": 1784894838.1784005,
+    "ast_hash": "b6ee5157bc8a9a9311e4921151f502fb",
+    "semantic_hash": "b6ee5157bc8a9a9311e4921151f502fb"
+  },
+  "public/problems/imc-2014-d2-p4-statement.webp": {
+    "mtime": 1784894839.509887,
+    "ast_hash": "95d23973a28bb74a17665139a86749bb",
+    "semantic_hash": "95d23973a28bb74a17665139a86749bb"
+  },
+  "public/problems/imc-2014-d2-p5-solution.webp": {
+    "mtime": 1784894839.7359724,
+    "ast_hash": "27fafeb7b5f1abb8442bd86aa3840974",
+    "semantic_hash": "27fafeb7b5f1abb8442bd86aa3840974"
+  },
+  "public/problems/imc-2014-d2-p5-statement.webp": {
+    "mtime": 1784894838.4491427,
+    "ast_hash": "7f7ecba47a20f1a4b856be1ed9ef013d",
+    "semantic_hash": "7f7ecba47a20f1a4b856be1ed9ef013d"
+  },
+  "public/problems/imc-2015-d1-p1-solution.webp": {
+    "mtime": 1784894839.0348241,
+    "ast_hash": "27ce5e763ba63e305aae0c75e4c38b26",
+    "semantic_hash": "27ce5e763ba63e305aae0c75e4c38b26"
+  },
+  "public/problems/imc-2015-d1-p1-statement.webp": {
+    "mtime": 1784894837.8994114,
+    "ast_hash": "8ef33208fb1daa13e7fd05b6dedbf87f",
+    "semantic_hash": "8ef33208fb1daa13e7fd05b6dedbf87f"
+  },
+  "public/problems/imc-2015-d1-p2-solution.webp": {
+    "mtime": 1784894837.9045212,
+    "ast_hash": "a456c18a83d91747a9cadbaf86568026",
+    "semantic_hash": "a456c18a83d91747a9cadbaf86568026"
+  },
+  "public/problems/imc-2015-d1-p2-statement.webp": {
+    "mtime": 1784894835.797985,
+    "ast_hash": "01c806c66c3a3f29d7b2d0096b13e6dd",
+    "semantic_hash": "01c806c66c3a3f29d7b2d0096b13e6dd"
+  },
+  "public/problems/imc-2015-d1-p3-solution.webp": {
+    "mtime": 1784894837.61279,
+    "ast_hash": "5993b936fdcc3b478d4fa971f11772b9",
+    "semantic_hash": "5993b936fdcc3b478d4fa971f11772b9"
+  },
+  "public/problems/imc-2015-d1-p3-statement.webp": {
+    "mtime": 1784894835.7067754,
+    "ast_hash": "25f6cd5a9d14f6248e96f31ff825477c",
+    "semantic_hash": "25f6cd5a9d14f6248e96f31ff825477c"
+  },
+  "public/problems/imc-2015-d1-p4-solution.webp": {
+    "mtime": 1784894835.7124946,
+    "ast_hash": "5f66113b40a742b09a59b9622e3786f1",
+    "semantic_hash": "5f66113b40a742b09a59b9622e3786f1"
+  },
+  "public/problems/imc-2015-d1-p4-statement.webp": {
+    "mtime": 1784894835.8050315,
+    "ast_hash": "cdff2db07b7ea77c12393acc5aa2f24c",
+    "semantic_hash": "cdff2db07b7ea77c12393acc5aa2f24c"
+  },
+  "public/problems/imc-2015-d1-p5-solution.webp": {
+    "mtime": 1784894840.016147,
+    "ast_hash": "da7c9f087a85a6ba4b8917669b512203",
+    "semantic_hash": "da7c9f087a85a6ba4b8917669b512203"
+  },
+  "public/problems/imc-2015-d1-p5-statement.webp": {
+    "mtime": 1784894838.790182,
+    "ast_hash": "f97a2e5124c171890239f1f525a2d2d7",
+    "semantic_hash": "f97a2e5124c171890239f1f525a2d2d7"
+  },
+  "public/problems/imc-2015-d2-p10-solution.webp": {
+    "mtime": 1784894839.514614,
+    "ast_hash": "01b497146b75d20c1d19c6ee59eacde6",
+    "semantic_hash": "01b497146b75d20c1d19c6ee59eacde6"
+  },
+  "public/problems/imc-2015-d2-p10-statement.webp": {
+    "mtime": 1784894839.318548,
+    "ast_hash": "646af848a991b204b8fcdcba5997dcc4",
+    "semantic_hash": "646af848a991b204b8fcdcba5997dcc4"
+  },
+  "public/problems/imc-2015-d2-p6-solution.webp": {
+    "mtime": 1784894839.8660424,
+    "ast_hash": "0c8b9111939048fd77686d9abc0c77f5",
+    "semantic_hash": "0c8b9111939048fd77686d9abc0c77f5"
+  },
+  "public/problems/imc-2015-d2-p6-statement.webp": {
+    "mtime": 1784894839.5215497,
+    "ast_hash": "1147338b69ada1d6a4810eb6f77d5f4d",
+    "semantic_hash": "1147338b69ada1d6a4810eb6f77d5f4d"
+  },
+  "public/problems/imc-2015-d2-p7-solution.webp": {
+    "mtime": 1784894838.455176,
+    "ast_hash": "fb09a2bbd4949e9db7994388225e1262",
+    "semantic_hash": "fb09a2bbd4949e9db7994388225e1262"
+  },
+  "public/problems/imc-2015-d2-p7-statement.webp": {
+    "mtime": 1784894839.0403864,
+    "ast_hash": "9a1eedab8fea98697f20f7a5c6ac366b",
+    "semantic_hash": "9a1eedab8fea98697f20f7a5c6ac366b"
+  },
+  "public/problems/imc-2015-d2-p8-solution.webp": {
+    "mtime": 1784894839.3256357,
+    "ast_hash": "43956e348c5f32946928f17f6d37237b",
+    "semantic_hash": "43956e348c5f32946928f17f6d37237b"
+  },
+  "public/problems/imc-2015-d2-p8-statement.webp": {
+    "mtime": 1784894838.1842027,
+    "ast_hash": "099e43bf8157e9b19ff3b11fe4b784e4",
+    "semantic_hash": "099e43bf8157e9b19ff3b11fe4b784e4"
+  },
+  "public/problems/imc-2015-d2-p9-solution.webp": {
+    "mtime": 1784894837.5533493,
+    "ast_hash": "4c1b47b334427d22285f8fb7fab89658",
+    "semantic_hash": "4c1b47b334427d22285f8fb7fab89658"
+  },
+  "public/problems/imc-2015-d2-p9-statement.webp": {
+    "mtime": 1784894839.0469618,
+    "ast_hash": "ac01e6c857b574ccd01740605d90a098",
+    "semantic_hash": "ac01e6c857b574ccd01740605d90a098"
+  },
+  "public/problems/imc-2016-d1-p1-solution.webp": {
+    "mtime": 1784894838.7979858,
+    "ast_hash": "6ad5224c0376fdd51dd8b5e92f55f988",
+    "semantic_hash": "6ad5224c0376fdd51dd8b5e92f55f988"
+  },
+  "public/problems/imc-2016-d1-p1-statement.webp": {
+    "mtime": 1784894839.052948,
+    "ast_hash": "d53c81522f9d5ca99dc999ec45a63b20",
+    "semantic_hash": "d53c81522f9d5ca99dc999ec45a63b20"
+  },
+  "public/problems/imc-2016-d1-p2-solution.webp": {
+    "mtime": 1784894838.461834,
+    "ast_hash": "afb4b65dad2027553aac7022aca066c0",
+    "semantic_hash": "afb4b65dad2027553aac7022aca066c0"
+  },
+  "public/problems/imc-2016-d1-p2-statement.webp": {
+    "mtime": 1784894839.0605159,
+    "ast_hash": "e1cbd4fd76c65379ab5ec4d7fca1665f",
+    "semantic_hash": "e1cbd4fd76c65379ab5ec4d7fca1665f"
+  },
+  "public/problems/imc-2016-d1-p3-solution.webp": {
+    "mtime": 1784894839.332305,
+    "ast_hash": "d01d937c161da03c660276195f54adf6",
+    "semantic_hash": "d01d937c161da03c660276195f54adf6"
+  },
+  "public/problems/imc-2016-d1-p3-statement.webp": {
+    "mtime": 1784894836.508801,
+    "ast_hash": "bc0737b7491057ba7b9cd38a39d9b6b4",
+    "semantic_hash": "bc0737b7491057ba7b9cd38a39d9b6b4"
+  },
+  "public/problems/imc-2016-d1-p4-solution.webp": {
+    "mtime": 1784894838.191279,
+    "ast_hash": "6d33445895d6e34dd01f6eb6adfa3056",
+    "semantic_hash": "6d33445895d6e34dd01f6eb6adfa3056"
+  },
+  "public/problems/imc-2016-d1-p4-statement.webp": {
+    "mtime": 1784894838.196285,
+    "ast_hash": "81b8b97f675c49c347eb771251a11ec3",
+    "semantic_hash": "81b8b97f675c49c347eb771251a11ec3"
+  },
+  "public/problems/imc-2016-d1-p5-solution.webp": {
+    "mtime": 1784894839.8723464,
+    "ast_hash": "44f718df9d05ee842bd7a27de059a806",
+    "semantic_hash": "44f718df9d05ee842bd7a27de059a806"
+  },
+  "public/problems/imc-2016-d1-p5-statement.webp": {
+    "mtime": 1784894837.7108376,
+    "ast_hash": "410c63f235589f1e62e083370250671d",
+    "semantic_hash": "410c63f235589f1e62e083370250671d"
+  },
+  "public/problems/imc-2016-d2-p1-solution.webp": {
+    "mtime": 1784894839.06622,
+    "ast_hash": "31957b8f3ada5c582f6a2f43fc86d23c",
+    "semantic_hash": "31957b8f3ada5c582f6a2f43fc86d23c"
+  },
+  "public/problems/imc-2016-d2-p1-statement.webp": {
+    "mtime": 1784894839.072497,
+    "ast_hash": "bb7baa83a592ecbd3b0971275fab537f",
+    "semantic_hash": "bb7baa83a592ecbd3b0971275fab537f"
+  },
+  "public/problems/imc-2016-d2-p2-solution.webp": {
+    "mtime": 1784894839.7448807,
+    "ast_hash": "79e104a2f33c200baf85c91c8fbc2457",
+    "semantic_hash": "79e104a2f33c200baf85c91c8fbc2457"
+  },
+  "public/problems/imc-2016-d2-p2-statement.webp": {
+    "mtime": 1784894836.5140164,
+    "ast_hash": "33a16e51dd8579919e3ae739166e15ad",
+    "semantic_hash": "33a16e51dd8579919e3ae739166e15ad"
+  },
+  "public/problems/imc-2016-d2-p3-solution.webp": {
+    "mtime": 1784894838.4680939,
+    "ast_hash": "aef23cd29d0bfffbd5fb91d6ee89f238",
+    "semantic_hash": "aef23cd29d0bfffbd5fb91d6ee89f238"
+  },
+  "public/problems/imc-2016-d2-p3-statement.webp": {
+    "mtime": 1784894839.9408517,
+    "ast_hash": "fde80395e5cb1365262125d0b649feff",
+    "semantic_hash": "fde80395e5cb1365262125d0b649feff"
+  },
+  "public/problems/imc-2016-d2-p4-solution.webp": {
+    "mtime": 1784894837.4950066,
+    "ast_hash": "3cbc34f71c50405a719f213190d82e32",
+    "semantic_hash": "3cbc34f71c50405a719f213190d82e32"
+  },
+  "public/problems/imc-2016-d2-p4-statement.webp": {
+    "mtime": 1784894839.7529097,
+    "ast_hash": "9be7a886e026a5843bb78a624f6a518d",
+    "semantic_hash": "9be7a886e026a5843bb78a624f6a518d"
+  },
+  "public/problems/imc-2016-d2-p5-solution.webp": {
+    "mtime": 1784894838.8044455,
+    "ast_hash": "cf05ff646751b5c8b79cb8658829b1a6",
+    "semantic_hash": "cf05ff646751b5c8b79cb8658829b1a6"
+  },
+  "public/problems/imc-2016-d2-p5-statement.webp": {
+    "mtime": 1784894839.5287662,
+    "ast_hash": "9a92659528f08983b57e42b7e628c9e1",
+    "semantic_hash": "9a92659528f08983b57e42b7e628c9e1"
+  },
+  "public/problems/imc-2017-d1-p1-solution.webp": {
+    "mtime": 1784894839.9474857,
+    "ast_hash": "ae1ee7ad271ac9826ef2f099d52c1625",
+    "semantic_hash": "ae1ee7ad271ac9826ef2f099d52c1625"
+  },
+  "public/problems/imc-2017-d1-p1-statement.webp": {
+    "mtime": 1784894836.9203339,
+    "ast_hash": "44e2afabe72cc1028cb714acbc17405a",
+    "semantic_hash": "44e2afabe72cc1028cb714acbc17405a"
+  },
+  "public/problems/imc-2017-d1-p2-solution.webp": {
+    "mtime": 1784894837.3276536,
+    "ast_hash": "365ec1b62f56906709bf5d73628c49cc",
+    "semantic_hash": "365ec1b62f56906709bf5d73628c49cc"
+  },
+  "public/problems/imc-2017-d1-p2-statement.webp": {
+    "mtime": 1784894837.1201582,
+    "ast_hash": "3677101c9a359c1635e3e5efe85fb19b",
+    "semantic_hash": "3677101c9a359c1635e3e5efe85fb19b"
+  },
+  "public/problems/imc-2017-d1-p3-solution.webp": {
+    "mtime": 1784894837.2024446,
+    "ast_hash": "54e4eda9632c189c6fcc426aa3773e65",
+    "semantic_hash": "54e4eda9632c189c6fcc426aa3773e65"
+  },
+  "public/problems/imc-2017-d1-p3-statement.webp": {
+    "mtime": 1784894837.1271586,
+    "ast_hash": "92bf50440dbe46e7850320b0267a803a",
+    "semantic_hash": "92bf50440dbe46e7850320b0267a803a"
+  },
+  "public/problems/imc-2017-d1-p4-solution.webp": {
+    "mtime": 1784894837.3349142,
+    "ast_hash": "d781fb5fcec9b0261cd4f87d902650e1",
+    "semantic_hash": "d781fb5fcec9b0261cd4f87d902650e1"
+  },
+  "public/problems/imc-2017-d1-p4-statement.webp": {
+    "mtime": 1784894836.749427,
+    "ast_hash": "8b0c7a801f467848b95d68ecfe650ba0",
+    "semantic_hash": "8b0c7a801f467848b95d68ecfe650ba0"
+  },
+  "public/problems/imc-2017-d1-p5-solution.webp": {
+    "mtime": 1784894836.7540016,
+    "ast_hash": "b1cc281516715028ddf482f1afbeda8f",
+    "semantic_hash": "b1cc281516715028ddf482f1afbeda8f"
+  },
+  "public/problems/imc-2017-d1-p5-statement.webp": {
+    "mtime": 1784894836.7612133,
+    "ast_hash": "97059bd3b0dd04cc4af32f02e0ed7e4e",
+    "semantic_hash": "97059bd3b0dd04cc4af32f02e0ed7e4e"
+  },
+  "public/problems/imc-2017-d2-p10-solution.webp": {
+    "mtime": 1784894836.5196953,
+    "ast_hash": "de314b83d3c3ef02bb5e6d5328fe00ea",
+    "semantic_hash": "de314b83d3c3ef02bb5e6d5328fe00ea"
+  },
+  "public/problems/imc-2017-d2-p10-statement.webp": {
+    "mtime": 1784894836.5257223,
+    "ast_hash": "429f383e447fa7ae3ebe9edc217938fe",
+    "semantic_hash": "429f383e447fa7ae3ebe9edc217938fe"
+  },
+  "public/problems/imc-2017-d2-p6-solution.webp": {
+    "mtime": 1784894837.4581606,
+    "ast_hash": "ad4b7ffbcfed5ce6b99b119304cc0a41",
+    "semantic_hash": "ad4b7ffbcfed5ce6b99b119304cc0a41"
+  },
+  "public/problems/imc-2017-d2-p6-statement.webp": {
+    "mtime": 1784894836.6159825,
+    "ast_hash": "5b40d7e07d153a7e2efdeee53ae1d06b",
+    "semantic_hash": "5b40d7e07d153a7e2efdeee53ae1d06b"
+  },
+  "public/problems/imc-2017-d2-p7-solution.webp": {
+    "mtime": 1784894837.211952,
+    "ast_hash": "71842e28f50af7cf89f384ec14efe684",
+    "semantic_hash": "71842e28f50af7cf89f384ec14efe684"
+  },
+  "public/problems/imc-2017-d2-p7-statement.webp": {
+    "mtime": 1784894838.2015803,
+    "ast_hash": "e89171bbb388de3e759f82a9d8fd836a",
+    "semantic_hash": "e89171bbb388de3e759f82a9d8fd836a"
+  },
+  "public/problems/imc-2017-d2-p8-solution.webp": {
+    "mtime": 1784894837.3409145,
+    "ast_hash": "dc5dad6978645acbfa518fba49da5213",
+    "semantic_hash": "dc5dad6978645acbfa518fba49da5213"
+  },
+  "public/problems/imc-2017-d2-p8-statement.webp": {
+    "mtime": 1784894837.230052,
+    "ast_hash": "952410d751521cf1a0c0d7dbfa07cf17",
+    "semantic_hash": "952410d751521cf1a0c0d7dbfa07cf17"
+  },
+  "public/problems/imc-2017-d2-p9-solution.webp": {
+    "mtime": 1784894836.9629564,
+    "ast_hash": "26e3053f9e6525922c914872351f24a5",
+    "semantic_hash": "26e3053f9e6525922c914872351f24a5"
+  },
+  "public/problems/imc-2017-d2-p9-statement.webp": {
+    "mtime": 1784894836.0206428,
+    "ast_hash": "2c937d1d9493c0f39fa040476044e594",
+    "semantic_hash": "2c937d1d9493c0f39fa040476044e594"
+  },
+  "public/problems/imc-2018-d1-p1-solution.webp": {
+    "mtime": 1784894836.7672782,
+    "ast_hash": "a05d98da8382d760592c988000bae8d6",
+    "semantic_hash": "a05d98da8382d760592c988000bae8d6"
+  },
+  "public/problems/imc-2018-d1-p1-statement.webp": {
+    "mtime": 1784894837.2390673,
+    "ast_hash": "ee901c51aaf5e79cf6241129fe27be81",
+    "semantic_hash": "ee901c51aaf5e79cf6241129fe27be81"
+  },
+  "public/problems/imc-2018-d1-p2-solution.webp": {
+    "mtime": 1784894837.5149724,
+    "ast_hash": "29348e064eb641a22ad3bea66d265133",
+    "semantic_hash": "29348e064eb641a22ad3bea66d265133"
+  },
+  "public/problems/imc-2018-d1-p2-statement.webp": {
+    "mtime": 1784894836.1690466,
+    "ast_hash": "075227803c0c0fa2570368b7c19b9a8f",
+    "semantic_hash": "075227803c0c0fa2570368b7c19b9a8f"
+  },
+  "public/problems/imc-2018-d1-p3-solution.webp": {
+    "mtime": 1784894835.8774142,
+    "ast_hash": "8339b8ff47509ec840c6891e74c552de",
+    "semantic_hash": "8339b8ff47509ec840c6891e74c552de"
+  },
+  "public/problems/imc-2018-d1-p3-statement.webp": {
+    "mtime": 1784894836.1741784,
+    "ast_hash": "103a647cf5f7e6f78c93b6d98f52325f",
+    "semantic_hash": "103a647cf5f7e6f78c93b6d98f52325f"
+  },
+  "public/problems/imc-2018-d1-p4-solution.webp": {
+    "mtime": 1784894835.9632947,
+    "ast_hash": "f76cd169254a5882900b236140d13923",
+    "semantic_hash": "f76cd169254a5882900b236140d13923"
+  },
+  "public/problems/imc-2018-d1-p4-statement.webp": {
+    "mtime": 1784894836.970234,
+    "ast_hash": "d52fbfdd26aff5fb21f535234ddba2c6",
+    "semantic_hash": "d52fbfdd26aff5fb21f535234ddba2c6"
+  },
+  "public/problems/imc-2018-d1-p5-solution.webp": {
+    "mtime": 1784894835.9716792,
+    "ast_hash": "072157c5075da8f1dfda70acb46621ba",
+    "semantic_hash": "072157c5075da8f1dfda70acb46621ba"
+  },
+  "public/problems/imc-2018-d1-p5-statement.webp": {
+    "mtime": 1784894837.249611,
+    "ast_hash": "c1edb9a03f33ea0e0d119811db63b30a",
+    "semantic_hash": "c1edb9a03f33ea0e0d119811db63b30a"
+  },
+  "public/problems/imc-2018-d2-p10-solution.webp": {
+    "mtime": 1784894835.8837166,
+    "ast_hash": "9bc345c500afba52f4d22e4b09e6bd07",
+    "semantic_hash": "9bc345c500afba52f4d22e4b09e6bd07"
+  },
+  "public/problems/imc-2018-d2-p10-statement.webp": {
+    "mtime": 1784894836.0261743,
+    "ast_hash": "f1f7c22e8943b44b7df52208e21b7022",
+    "semantic_hash": "f1f7c22e8943b44b7df52208e21b7022"
+  },
+  "public/problems/imc-2018-d2-p6-solution.webp": {
+    "mtime": 1784894836.0336242,
+    "ast_hash": "e4ed41e77cf236123f63fb0b1f196af9",
+    "semantic_hash": "e4ed41e77cf236123f63fb0b1f196af9"
+  },
+  "public/problems/imc-2018-d2-p6-statement.webp": {
+    "mtime": 1784894835.8907104,
+    "ast_hash": "95e5eaa155ef53241cbba32cda56fba7",
+    "semantic_hash": "95e5eaa155ef53241cbba32cda56fba7"
+  },
+  "public/problems/imc-2018-d2-p7-solution.webp": {
+    "mtime": 1784894836.9772012,
+    "ast_hash": "2076fc22e5beecb500633c0eb01db8b8",
+    "semantic_hash": "2076fc22e5beecb500633c0eb01db8b8"
+  },
+  "public/problems/imc-2018-d2-p7-statement.webp": {
+    "mtime": 1784894835.9774976,
+    "ast_hash": "144ea018839c9fca5b39a4e5cba223f1",
+    "semantic_hash": "144ea018839c9fca5b39a4e5cba223f1"
+  },
+  "public/problems/imc-2018-d2-p8-solution.webp": {
+    "mtime": 1784894835.9855995,
+    "ast_hash": "80e26ab6c19322fb2493fc487a8ced8d",
+    "semantic_hash": "80e26ab6c19322fb2493fc487a8ced8d"
+  },
+  "public/problems/imc-2018-d2-p8-statement.webp": {
+    "mtime": 1784894836.7732635,
+    "ast_hash": "55f19e4c5bcb4975f3b17e90cad0e878",
+    "semantic_hash": "55f19e4c5bcb4975f3b17e90cad0e878"
+  },
+  "public/problems/imc-2018-d2-p9-solution.webp": {
+    "mtime": 1784894836.2508047,
+    "ast_hash": "866130e2230348d1b52350b59ecdae50",
+    "semantic_hash": "866130e2230348d1b52350b59ecdae50"
+  },
+  "public/problems/imc-2018-d2-p9-statement.webp": {
+    "mtime": 1784894836.623339,
+    "ast_hash": "c6f6d6429c59da8ee6dfa19708081ada",
+    "semantic_hash": "c6f6d6429c59da8ee6dfa19708081ada"
+  },
+  "public/problems/imc-2019-d1-p1-solution.webp": {
+    "mtime": 1784894836.9833283,
+    "ast_hash": "1d79a011caba9ad1d7300b002ef6e1e6",
+    "semantic_hash": "1d79a011caba9ad1d7300b002ef6e1e6"
+  },
+  "public/problems/imc-2019-d1-p1-statement.webp": {
+    "mtime": 1784894837.262665,
+    "ast_hash": "1abd4c532199fe19f0b62184b7319578",
+    "semantic_hash": "1abd4c532199fe19f0b62184b7319578"
+  },
+  "public/problems/imc-2019-d1-p2-solution.webp": {
+    "mtime": 1784894837.4510636,
+    "ast_hash": "4f480d029fce68a769469bbeefdb6aff",
+    "semantic_hash": "4f480d029fce68a769469bbeefdb6aff"
+  },
+  "public/problems/imc-2019-d1-p2-statement.webp": {
+    "mtime": 1784894836.9279132,
+    "ast_hash": "2efe210a4b3c7e4df38c311da3e27800",
+    "semantic_hash": "2efe210a4b3c7e4df38c311da3e27800"
+  },
+  "public/problems/imc-2019-d1-p3-solution.webp": {
+    "mtime": 1784894836.6297953,
+    "ast_hash": "c44314c06a0bcb76f4b9eb756d13a89a",
+    "semantic_hash": "c44314c06a0bcb76f4b9eb756d13a89a"
+  },
+  "public/problems/imc-2019-d1-p3-statement.webp": {
+    "mtime": 1784894836.3659654,
+    "ast_hash": "7e426cba570f392aa35471b9bf59a774",
+    "semantic_hash": "7e426cba570f392aa35471b9bf59a774"
+  },
+  "public/problems/imc-2019-d1-p4-solution.webp": {
+    "mtime": 1784894836.372498,
+    "ast_hash": "97f394da54626405f8a0c41d1c31379a",
+    "semantic_hash": "97f394da54626405f8a0c41d1c31379a"
+  },
+  "public/problems/imc-2019-d1-p4-statement.webp": {
+    "mtime": 1784894836.2572117,
+    "ast_hash": "f4c4c74ea89093b42a64bf1bd88c1c6a",
+    "semantic_hash": "f4c4c74ea89093b42a64bf1bd88c1c6a"
+  },
+  "public/problems/imc-2019-d1-p5-solution.webp": {
+    "mtime": 1784894836.990733,
+    "ast_hash": "3f1e3bf4c6874b01c60848d8fbed3154",
+    "semantic_hash": "3f1e3bf4c6874b01c60848d8fbed3154"
+  },
+  "public/problems/imc-2019-d1-p5-statement.webp": {
+    "mtime": 1784894835.7180421,
+    "ast_hash": "d778dcaef37ea837ec0f775c6fb852a2",
+    "semantic_hash": "d778dcaef37ea837ec0f775c6fb852a2"
+  },
+  "public/problems/imc-2019-d2-p10-solution.webp": {
+    "mtime": 1784894835.6525722,
+    "ast_hash": "529864b9b978d776cedb23d8137e4082",
+    "semantic_hash": "529864b9b978d776cedb23d8137e4082"
+  },
+  "public/problems/imc-2019-d2-p10-statement.webp": {
+    "mtime": 1784894836.9979353,
+    "ast_hash": "6d114876da5a6f5be486adb2ad664a1c",
+    "semantic_hash": "6d114876da5a6f5be486adb2ad664a1c"
+  },
+  "public/problems/imc-2019-d2-p6-solution.webp": {
+    "mtime": 1784894837.267667,
+    "ast_hash": "03d73b17cc2aa88969ac73f641a0cfd6",
+    "semantic_hash": "03d73b17cc2aa88969ac73f641a0cfd6"
+  },
+  "public/problems/imc-2019-d2-p6-statement.webp": {
+    "mtime": 1784894837.2750409,
+    "ast_hash": "98d57ee2561b7d8dab066517cb410f7c",
+    "semantic_hash": "98d57ee2561b7d8dab066517cb410f7c"
+  },
+  "public/problems/imc-2019-d2-p7-solution.webp": {
+    "mtime": 1784894837.0039349,
+    "ast_hash": "0fbe3364eef44a71c2ad5a4f006a5192",
+    "semantic_hash": "0fbe3364eef44a71c2ad5a4f006a5192"
+  },
+  "public/problems/imc-2019-d2-p7-statement.webp": {
+    "mtime": 1784894836.378254,
+    "ast_hash": "fdfb05a8cff591052519ef27a5b862fb",
+    "semantic_hash": "fdfb05a8cff591052519ef27a5b862fb"
+  },
+  "public/problems/imc-2019-d2-p8-solution.webp": {
+    "mtime": 1784894837.1352067,
+    "ast_hash": "46e0895c3c1f135c0aba463a67466ff9",
+    "semantic_hash": "46e0895c3c1f135c0aba463a67466ff9"
+  },
+  "public/problems/imc-2019-d2-p8-statement.webp": {
+    "mtime": 1784894836.77883,
+    "ast_hash": "9a490e59bf3c86c9c2230dd8913dc5c0",
+    "semantic_hash": "9a490e59bf3c86c9c2230dd8913dc5c0"
+  },
+  "public/problems/imc-2019-d2-p9-solution.webp": {
+    "mtime": 1784894836.1818843,
+    "ast_hash": "038f4440c09f7ae7041da72e22979134",
+    "semantic_hash": "038f4440c09f7ae7041da72e22979134"
+  },
+  "public/problems/imc-2019-d2-p9-statement.webp": {
+    "mtime": 1784894836.3832326,
+    "ast_hash": "f8b737d0109e1adff24be6466b523002",
+    "semantic_hash": "f8b737d0109e1adff24be6466b523002"
+  },
+  "public/problems/imc-2020-d1-p1-solution.webp": {
+    "mtime": 1784894836.1072178,
+    "ast_hash": "16d3826164695ad1c05d86e678371ace",
+    "semantic_hash": "16d3826164695ad1c05d86e678371ace"
+  },
+  "public/problems/imc-2020-d1-p1-statement.webp": {
+    "mtime": 1784894836.783202,
+    "ast_hash": "be0240353ac1df6ed32ff1a3a49a6061",
+    "semantic_hash": "be0240353ac1df6ed32ff1a3a49a6061"
+  },
+  "public/problems/imc-2020-d1-p2-solution.webp": {
+    "mtime": 1784894836.264409,
+    "ast_hash": "952a0728a9b59092a259f3d7eee83e07",
+    "semantic_hash": "952a0728a9b59092a259f3d7eee83e07"
+  },
+  "public/problems/imc-2020-d1-p2-statement.webp": {
+    "mtime": 1784894836.7908869,
+    "ast_hash": "45d521a2d6cc1c232ace196c16a800c4",
+    "semantic_hash": "45d521a2d6cc1c232ace196c16a800c4"
+  },
+  "public/problems/imc-2020-d1-p3-solution.webp": {
+    "mtime": 1784894836.188088,
+    "ast_hash": "9062c997f28856c259a212576cdd6605",
+    "semantic_hash": "9062c997f28856c259a212576cdd6605"
+  },
+  "public/problems/imc-2020-d1-p3-statement.webp": {
+    "mtime": 1784894836.0409093,
+    "ast_hash": "619c55ca9669de333754118b562acc20",
+    "semantic_hash": "619c55ca9669de333754118b562acc20"
+  },
+  "public/problems/imc-2020-d1-p4-solution.webp": {
+    "mtime": 1784894836.5297198,
+    "ast_hash": "26795791e552c4bc5f961fb24c1d5bcb",
+    "semantic_hash": "26795791e552c4bc5f961fb24c1d5bcb"
+  },
+  "public/problems/imc-2020-d1-p4-statement.webp": {
+    "mtime": 1784894836.5337324,
+    "ast_hash": "c9f4b4975538fcc57072b6c8107cd9a0",
+    "semantic_hash": "c9f4b4975538fcc57072b6c8107cd9a0"
+  },
+  "public/problems/imc-2020-d2-p5-solution.webp": {
+    "mtime": 1784894835.7230213,
+    "ast_hash": "cfcebc4bdb3389a309f455ae703f9c44",
+    "semantic_hash": "cfcebc4bdb3389a309f455ae703f9c44"
+  },
+  "public/problems/imc-2020-d2-p5-statement.webp": {
+    "mtime": 1784894835.8098938,
+    "ast_hash": "2f5e4c8bd2528fd0e82c47932bf6765e",
+    "semantic_hash": "2f5e4c8bd2528fd0e82c47932bf6765e"
+  },
+  "public/problems/imc-2020-d2-p6-solution.webp": {
+    "mtime": 1784894836.848375,
+    "ast_hash": "11f7197cec5be43d781726dc40b0fccb",
+    "semantic_hash": "11f7197cec5be43d781726dc40b0fccb"
+  },
+  "public/problems/imc-2020-d2-p6-statement.webp": {
+    "mtime": 1784894837.3035314,
+    "ast_hash": "2a3013840788ce7f45292805dd93feef",
+    "semantic_hash": "2a3013840788ce7f45292805dd93feef"
+  },
+  "public/problems/imc-2020-d2-p7-solution.webp": {
+    "mtime": 1784894835.8162303,
+    "ast_hash": "204e3ad9f533fead4ad6ae48b519b259",
+    "semantic_hash": "204e3ad9f533fead4ad6ae48b519b259"
+  },
+  "public/problems/imc-2020-d2-p7-statement.webp": {
+    "mtime": 1784894835.7285945,
+    "ast_hash": "e605b1ff78b0c1668ee9ee938614a1dd",
+    "semantic_hash": "e605b1ff78b0c1668ee9ee938614a1dd"
+  },
+  "public/problems/imc-2020-d2-p8-solution.webp": {
+    "mtime": 1784894835.9007123,
+    "ast_hash": "8fc2c74bd4cb141cc4ea2ea33995c92a",
+    "semantic_hash": "8fc2c74bd4cb141cc4ea2ea33995c92a"
+  },
+  "public/problems/imc-2020-d2-p8-statement.webp": {
+    "mtime": 1784894836.2694254,
+    "ast_hash": "b2cdbd4f5edd4395321963c8d70647ea",
+    "semantic_hash": "b2cdbd4f5edd4395321963c8d70647ea"
+  },
+  "public/problems/imc-2021-d1-p1-solution.webp": {
+    "mtime": 1784894837.145717,
+    "ast_hash": "c948731608b352e0219b7ece206184c6",
+    "semantic_hash": "c948731608b352e0219b7ece206184c6"
+  },
+  "public/problems/imc-2021-d1-p1-statement.webp": {
+    "mtime": 1784894836.6366868,
+    "ast_hash": "cd7df32f109fd0c4608a3508ded4f2e7",
+    "semantic_hash": "cd7df32f109fd0c4608a3508ded4f2e7"
+  },
+  "public/problems/imc-2021-d1-p2-solution.webp": {
+    "mtime": 1784894836.5414681,
+    "ast_hash": "193e1bbd5c62416a8eee28aa912a865f",
+    "semantic_hash": "193e1bbd5c62416a8eee28aa912a865f"
+  },
+  "public/problems/imc-2021-d1-p2-statement.webp": {
+    "mtime": 1784894836.9336543,
+    "ast_hash": "3fc22702f400dfbd51e41e7e69e068a2",
+    "semantic_hash": "3fc22702f400dfbd51e41e7e69e068a2"
+  },
+  "public/problems/imc-2021-d1-p3-solution.webp": {
+    "mtime": 1784894837.3717413,
+    "ast_hash": "01b98e8ac68e8c9bbc00f63d161e3cbc",
+    "semantic_hash": "01b98e8ac68e8c9bbc00f63d161e3cbc"
+  },
+  "public/problems/imc-2021-d1-p3-statement.webp": {
+    "mtime": 1784894837.3481464,
+    "ast_hash": "f3bb0b640e12d555966124cc5cf6fc1f",
+    "semantic_hash": "f3bb0b640e12d555966124cc5cf6fc1f"
+  },
+  "public/problems/imc-2021-d1-p4-solution.webp": {
+    "mtime": 1784894837.1552591,
+    "ast_hash": "47b316c48a06d708c13ea1c61ef75272",
+    "semantic_hash": "47b316c48a06d708c13ea1c61ef75272"
+  },
+  "public/problems/imc-2021-d1-p4-statement.webp": {
+    "mtime": 1784894836.5467517,
+    "ast_hash": "5e78ade0783a39692ef89a0ad0a64d20",
+    "semantic_hash": "5e78ade0783a39692ef89a0ad0a64d20"
+  },
+  "public/problems/imc-2021-d2-p5-solution.webp": {
+    "mtime": 1784894837.911754,
+    "ast_hash": "77dbfa0b971a8179ea67fedfcca13c26",
+    "semantic_hash": "77dbfa0b971a8179ea67fedfcca13c26"
+  },
+  "public/problems/imc-2021-d2-p5-statement.webp": {
+    "mtime": 1784894836.551306,
+    "ast_hash": "647731af241d07b43a3ee70b336be5c2",
+    "semantic_hash": "647731af241d07b43a3ee70b336be5c2"
+  },
+  "public/problems/imc-2021-d2-p6-solution.webp": {
+    "mtime": 1784894836.856265,
+    "ast_hash": "34f6c5d4b205a886fe941673c1b6ea8e",
+    "semantic_hash": "34f6c5d4b205a886fe941673c1b6ea8e"
+  },
+  "public/problems/imc-2021-d2-p6-statement.webp": {
+    "mtime": 1784894836.7969215,
+    "ast_hash": "643b368a9ad2e648581b75f27cdfe4c4",
+    "semantic_hash": "643b368a9ad2e648581b75f27cdfe4c4"
+  },
+  "public/problems/imc-2021-d2-p7-solution.webp": {
+    "mtime": 1784894836.8696299,
+    "ast_hash": "34ba0225b6fbd75a638c2b607925f5e4",
+    "semantic_hash": "34ba0225b6fbd75a638c2b607925f5e4"
+  },
+  "public/problems/imc-2021-d2-p7-statement.webp": {
+    "mtime": 1784894836.8785405,
+    "ast_hash": "3a5c6e41d75a0ac1caf3ff7af08ea668",
+    "semantic_hash": "3a5c6e41d75a0ac1caf3ff7af08ea668"
+  },
+  "public/problems/imc-2021-d2-p8-solution.webp": {
+    "mtime": 1784894837.011015,
+    "ast_hash": "50eb0f17a7e6ce8f7a56c7ef1cc80c54",
+    "semantic_hash": "50eb0f17a7e6ce8f7a56c7ef1cc80c54"
+  },
+  "public/problems/imc-2021-d2-p8-statement.webp": {
+    "mtime": 1784894837.2826824,
+    "ast_hash": "511b2eb000a247f57d2fd3408f208223",
+    "semantic_hash": "511b2eb000a247f57d2fd3408f208223"
+  },
+  "public/problems/imc-2022-d1-p1-solution.webp": {
+    "mtime": 1784894835.8207576,
+    "ast_hash": "0c3f47b82c1c6ea40884aac0ec512f1c",
+    "semantic_hash": "0c3f47b82c1c6ea40884aac0ec512f1c"
+  },
+  "public/problems/imc-2022-d1-p1-statement.webp": {
+    "mtime": 1784894836.6428053,
+    "ast_hash": "5478a02c4fce89f4c671a49edaf5deeb",
+    "semantic_hash": "5478a02c4fce89f4c671a49edaf5deeb"
+  },
+  "public/problems/imc-2022-d1-p2-solution.webp": {
+    "mtime": 1784894837.0190856,
+    "ast_hash": "574eee41db1d644821de81a41f509e8f",
+    "semantic_hash": "574eee41db1d644821de81a41f509e8f"
+  },
+  "public/problems/imc-2022-d1-p2-statement.webp": {
+    "mtime": 1784894836.9370575,
+    "ast_hash": "91e0ed81bc7c5d591be710fdbe479d84",
+    "semantic_hash": "91e0ed81bc7c5d591be710fdbe479d84"
+  },
+  "public/problems/imc-2022-d1-p3-solution.webp": {
+    "mtime": 1784894836.2749522,
+    "ast_hash": "aad0b62d5ffb91ff046183240167c741",
+    "semantic_hash": "aad0b62d5ffb91ff046183240167c741"
+  },
+  "public/problems/imc-2022-d1-p3-statement.webp": {
+    "mtime": 1784894836.648819,
+    "ast_hash": "6e1a5106f36371658a9d414e251a4e97",
+    "semantic_hash": "6e1a5106f36371658a9d414e251a4e97"
+  },
+  "public/problems/imc-2022-d1-p4-solution.webp": {
+    "mtime": 1784894836.8031828,
+    "ast_hash": "94571fa0962d6522572fae779bf619f8",
+    "semantic_hash": "94571fa0962d6522572fae779bf619f8"
+  },
+  "public/problems/imc-2022-d1-p4-statement.webp": {
+    "mtime": 1784894836.2785006,
+    "ast_hash": "63a547ec133590a7b4f626fc00d6094b",
+    "semantic_hash": "63a547ec133590a7b4f626fc00d6094b"
+  },
+  "public/problems/imc-2022-d2-p5-solution.webp": {
+    "mtime": 1784894836.6563377,
+    "ast_hash": "d29944bfe888ceb2554383647fb0d970",
+    "semantic_hash": "d29944bfe888ceb2554383647fb0d970"
+  },
+  "public/problems/imc-2022-d2-p5-statement.webp": {
+    "mtime": 1784894837.31255,
+    "ast_hash": "f0d24520a8a43f0393fd4f5d00b3ce32",
+    "semantic_hash": "f0d24520a8a43f0393fd4f5d00b3ce32"
+  },
+  "public/problems/imc-2022-d2-p6-solution.webp": {
+    "mtime": 1784894836.2841291,
+    "ast_hash": "7394d114ba29a1657abb62518921d6c3",
+    "semantic_hash": "7394d114ba29a1657abb62518921d6c3"
+  },
+  "public/problems/imc-2022-d2-p6-statement.webp": {
+    "mtime": 1784894836.5577729,
+    "ast_hash": "c2e4814a28258e0a26beecadd4087840",
+    "semantic_hash": "c2e4814a28258e0a26beecadd4087840"
+  },
+  "public/problems/imc-2022-d2-p7-solution.webp": {
+    "mtime": 1784894836.3904123,
+    "ast_hash": "cb69dc724b53e8bbcc4172f5d65cdefe",
+    "semantic_hash": "cb69dc724b53e8bbcc4172f5d65cdefe"
+  },
+  "public/problems/imc-2022-d2-p7-statement.webp": {
+    "mtime": 1784894837.164299,
+    "ast_hash": "c3b62ebfc737b4f313b207a418cafb56",
+    "semantic_hash": "c3b62ebfc737b4f313b207a418cafb56"
+  },
+  "public/problems/imc-2022-d2-p8-solution.webp": {
+    "mtime": 1784894836.5638154,
+    "ast_hash": "6c5efe445447d59b9e1448c526b2e5d9",
+    "semantic_hash": "6c5efe445447d59b9e1448c526b2e5d9"
+  },
+  "public/problems/imc-2022-d2-p8-statement.webp": {
+    "mtime": 1784894836.1130755,
+    "ast_hash": "06b15544c57aa46a4bcf7a2a9da94d68",
+    "semantic_hash": "06b15544c57aa46a4bcf7a2a9da94d68"
+  },
+  "public/problems/imc-2023-d1-p1-solution.webp": {
+    "mtime": 1784894837.173296,
+    "ast_hash": "730ba87dbecbde74ee1f9a0a815ee117",
+    "semantic_hash": "730ba87dbecbde74ee1f9a0a815ee117"
+  },
+  "public/problems/imc-2023-d1-p1-statement.webp": {
+    "mtime": 1784894836.8855755,
+    "ast_hash": "00338f53330e4201d1e14874f9a33188",
+    "semantic_hash": "00338f53330e4201d1e14874f9a33188"
+  },
+  "public/problems/imc-2023-d1-p2-solution.webp": {
+    "mtime": 1784894836.6626337,
+    "ast_hash": "0847319d4e2b27b30963bb1a1e086393",
+    "semantic_hash": "0847319d4e2b27b30963bb1a1e086393"
+  },
+  "public/problems/imc-2023-d1-p2-statement.webp": {
+    "mtime": 1784894836.5685463,
+    "ast_hash": "d3220052d3f15186a1ad45ab6c98bc0a",
+    "semantic_hash": "d3220052d3f15186a1ad45ab6c98bc0a"
+  },
+  "public/problems/imc-2023-d1-p3-solution.webp": {
+    "mtime": 1784894837.2179513,
+    "ast_hash": "72f2b1ce624a7310bb4e29616d1b895d",
+    "semantic_hash": "72f2b1ce624a7310bb4e29616d1b895d"
+  },
+  "public/problems/imc-2023-d1-p3-statement.webp": {
+    "mtime": 1784894836.6727195,
+    "ast_hash": "ec582adfeaa870e5dfe98439696b1902",
+    "semantic_hash": "ec582adfeaa870e5dfe98439696b1902"
+  },
+  "public/problems/imc-2023-d1-p4-solution.webp": {
+    "mtime": 1784894836.3946564,
+    "ast_hash": "96f274ae88fb3a00d6bca03394bd6d98",
+    "semantic_hash": "96f274ae88fb3a00d6bca03394bd6d98"
+  },
+  "public/problems/imc-2023-d1-p4-statement.webp": {
+    "mtime": 1784894837.2918625,
+    "ast_hash": "248db4f8d70591b98bcea783127d0cee",
+    "semantic_hash": "248db4f8d70591b98bcea783127d0cee"
+  },
+  "public/problems/imc-2023-d1-p5-solution.webp": {
+    "mtime": 1784894840.305861,
+    "ast_hash": "5dceaab696d8e212ca5be1d61660b8b3",
+    "semantic_hash": "5dceaab696d8e212ca5be1d61660b8b3"
+  },
+  "public/problems/imc-2023-d1-p5-statement.webp": {
+    "mtime": 1784894836.4008675,
+    "ast_hash": "770594cad3b8d3da9ac932e71c7de28e",
+    "semantic_hash": "770594cad3b8d3da9ac932e71c7de28e"
+  },
+  "public/problems/imc-2023-d2-p10-solution.webp": {
+    "mtime": 1784894837.296271,
+    "ast_hash": "2bf163071e012c03665bc74e65211735",
+    "semantic_hash": "2bf163071e012c03665bc74e65211735"
+  },
+  "public/problems/imc-2023-d2-p10-statement.webp": {
+    "mtime": 1784894836.117634,
+    "ast_hash": "f0b2f58bcdad6a2eb24d0e1a7ecad266",
+    "semantic_hash": "f0b2f58bcdad6a2eb24d0e1a7ecad266"
+  },
+  "public/problems/imc-2023-d2-p6-solution.webp": {
+    "mtime": 1784894837.2240543,
+    "ast_hash": "f716fbba53ad01f1ac1c2d9122668086",
+    "semantic_hash": "f716fbba53ad01f1ac1c2d9122668086"
+  },
+  "public/problems/imc-2023-d2-p6-statement.webp": {
+    "mtime": 1784894836.8930078,
+    "ast_hash": "2b7383fc047557002cc4a950574c58e8",
+    "semantic_hash": "2b7383fc047557002cc4a950574c58e8"
+  },
+  "public/problems/imc-2023-d2-p7-solution.webp": {
+    "mtime": 1784894835.907998,
+    "ast_hash": "3cdc93641698cd31da1c685b655782c3",
+    "semantic_hash": "3cdc93641698cd31da1c685b655782c3"
+  },
+  "public/problems/imc-2023-d2-p7-statement.webp": {
+    "mtime": 1784894836.9009225,
+    "ast_hash": "cafba692fe48b84472045af73753d6eb",
+    "semantic_hash": "cafba692fe48b84472045af73753d6eb"
+  },
+  "public/problems/imc-2023-d2-p8-solution.webp": {
+    "mtime": 1784894836.4049342,
+    "ast_hash": "b361a54d487ff20f11b3147dbd577a07",
+    "semantic_hash": "b361a54d487ff20f11b3147dbd577a07"
+  },
+  "public/problems/imc-2023-d2-p8-statement.webp": {
+    "mtime": 1784894837.1824398,
+    "ast_hash": "277f1955d9b1acf104e90c69b62dadd7",
+    "semantic_hash": "277f1955d9b1acf104e90c69b62dadd7"
+  },
+  "public/problems/imc-2023-d2-p9-solution.webp": {
+    "mtime": 1784894837.047641,
+    "ast_hash": "248a009d5b0b825221f3e009f9e6fad7",
+    "semantic_hash": "248a009d5b0b825221f3e009f9e6fad7"
+  },
+  "public/problems/imc-2023-d2-p9-statement.webp": {
+    "mtime": 1784894839.953321,
+    "ast_hash": "67088b1da186278f94360841a81bcd2b",
+    "semantic_hash": "67088b1da186278f94360841a81bcd2b"
+  },
+  "public/problems/imc-2024-d1-p1-solution.webp": {
+    "mtime": 1784894838.4751067,
+    "ast_hash": "4f64718149cfb4c8ae24c60b66a1a613",
+    "semantic_hash": "4f64718149cfb4c8ae24c60b66a1a613"
+  },
+  "public/problems/imc-2024-d1-p1-statement.webp": {
+    "mtime": 1784894836.9079728,
+    "ast_hash": "ded23cfc17d9bd79f157cf8953a82168",
+    "semantic_hash": "ded23cfc17d9bd79f157cf8953a82168"
+  },
+  "public/problems/imc-2024-d1-p2-solution.webp": {
+    "mtime": 1784894836.6811216,
+    "ast_hash": "9457a085d9a0d09e9096000f0f0162ef",
+    "semantic_hash": "9457a085d9a0d09e9096000f0f0162ef"
+  },
+  "public/problems/imc-2024-d1-p2-statement.webp": {
+    "mtime": 1784894837.0640087,
+    "ast_hash": "7cdac900dbbf9312d1742570d3487c6d",
+    "semantic_hash": "7cdac900dbbf9312d1742570d3487c6d"
+  },
+  "public/problems/imc-2024-d1-p3-solution.webp": {
+    "mtime": 1784894835.9143267,
+    "ast_hash": "0e8d92175f01d0a4175078c1474c07d1",
+    "semantic_hash": "0e8d92175f01d0a4175078c1474c07d1"
+  },
+  "public/problems/imc-2024-d1-p3-statement.webp": {
+    "mtime": 1784894836.6895795,
+    "ast_hash": "6632189bf686a9ff2769e5e6dfa788de",
+    "semantic_hash": "6632189bf686a9ff2769e5e6dfa788de"
+  },
+  "public/problems/imc-2024-d1-p4-solution.webp": {
+    "mtime": 1784894836.1252697,
+    "ast_hash": "79f5c562576cbc01b2b992f13e9befcb",
+    "semantic_hash": "79f5c562576cbc01b2b992f13e9befcb"
+  },
+  "public/problems/imc-2024-d1-p4-statement.webp": {
+    "mtime": 1784894836.1296823,
+    "ast_hash": "f97c14a299f9218a27c41b576934b3fb",
+    "semantic_hash": "f97c14a299f9218a27c41b576934b3fb"
+  },
+  "public/problems/imc-2024-d1-p5-solution.webp": {
+    "mtime": 1784894836.1942594,
+    "ast_hash": "52963f2f0e4087805b4a405afc4d87e5",
+    "semantic_hash": "52963f2f0e4087805b4a405afc4d87e5"
+  },
+  "public/problems/imc-2024-d1-p5-statement.webp": {
+    "mtime": 1784894836.5727663,
+    "ast_hash": "9e5df42c421bf9872921073873953751",
+    "semantic_hash": "9e5df42c421bf9872921073873953751"
+  },
+  "public/problems/imc-2024-d2-p10-solution.webp": {
+    "mtime": 1784894836.200279,
+    "ast_hash": "61a2a496b61e1d14e66cbef8f71b924e",
+    "semantic_hash": "61a2a496b61e1d14e66cbef8f71b924e"
+  },
+  "public/problems/imc-2024-d2-p10-statement.webp": {
+    "mtime": 1784894837.0730317,
+    "ast_hash": "f6ae058bbc08e31a16e45d80e3a44fde",
+    "semantic_hash": "f6ae058bbc08e31a16e45d80e3a44fde"
+  },
+  "public/problems/imc-2024-d2-p6-solution.webp": {
+    "mtime": 1784894837.0811234,
+    "ast_hash": "b553a2261766fd4d7050958a5c2a17d4",
+    "semantic_hash": "b553a2261766fd4d7050958a5c2a17d4"
+  },
+  "public/problems/imc-2024-d2-p6-statement.webp": {
+    "mtime": 1784894836.6987877,
+    "ast_hash": "bb5277378471a7bf4097699e70ac8e44",
+    "semantic_hash": "bb5277378471a7bf4097699e70ac8e44"
+  },
+  "public/problems/imc-2024-d2-p7-solution.webp": {
+    "mtime": 1784894836.4091864,
+    "ast_hash": "3cad571bf65562c7ade4a73f9e0190e2",
+    "semantic_hash": "3cad571bf65562c7ade4a73f9e0190e2"
+  },
+  "public/problems/imc-2024-d2-p7-statement.webp": {
+    "mtime": 1784894836.8072815,
+    "ast_hash": "95f75b75f542b38b388afb9c0d7b0d86",
+    "semantic_hash": "95f75b75f542b38b388afb9c0d7b0d86"
+  },
+  "public/problems/imc-2024-d2-p8-solution.webp": {
+    "mtime": 1784894836.2904787,
+    "ast_hash": "46ef8137dbde67c247b0f3cab9e566be",
+    "semantic_hash": "46ef8137dbde67c247b0f3cab9e566be"
+  },
+  "public/problems/imc-2024-d2-p8-statement.webp": {
+    "mtime": 1784894836.943718,
+    "ast_hash": "e13cbfc2efca011fec0c95d3e13d0f29",
+    "semantic_hash": "e13cbfc2efca011fec0c95d3e13d0f29"
+  },
+  "public/problems/imc-2024-d2-p9-solution.webp": {
+    "mtime": 1784894836.1392908,
+    "ast_hash": "08a43786b00e5341b33780f79fd1e0b9",
+    "semantic_hash": "08a43786b00e5341b33780f79fd1e0b9"
+  },
+  "public/problems/imc-2024-d2-p9-statement.webp": {
+    "mtime": 1784894835.3816042,
+    "ast_hash": "fdc42c25c6d3d39782a75691c2a946fa",
+    "semantic_hash": "fdc42c25c6d3d39782a75691c2a946fa"
+  },
+  "public/problems/imc-2025-d1-p1-solution.webp": {
+    "mtime": 1784894835.3889647,
+    "ast_hash": "c23bc49c8c77e5a6f50332661405686a",
+    "semantic_hash": "c23bc49c8c77e5a6f50332661405686a"
+  },
+  "public/problems/imc-2025-d1-p1-statement.webp": {
+    "mtime": 1784894835.394401,
+    "ast_hash": "bd575977d5fd66b05d3fe3d1289173bf",
+    "semantic_hash": "bd575977d5fd66b05d3fe3d1289173bf"
+  },
+  "public/problems/imc-2025-d1-p2-solution.webp": {
+    "mtime": 1784894835.400622,
+    "ast_hash": "27880d522bb6080d68ca119e8c196ec8",
+    "semantic_hash": "27880d522bb6080d68ca119e8c196ec8"
+  },
+  "public/problems/imc-2025-d1-p2-statement.webp": {
+    "mtime": 1784894835.5186398,
+    "ast_hash": "e6c41df077bcb7f7b0c34cbd6ad62491",
+    "semantic_hash": "e6c41df077bcb7f7b0c34cbd6ad62491"
+  },
+  "public/problems/imc-2025-d1-p3-solution.webp": {
+    "mtime": 1784894835.659831,
+    "ast_hash": "846eb621c32a1c5f999b29f46b88d724",
+    "semantic_hash": "846eb621c32a1c5f999b29f46b88d724"
+  },
+  "public/problems/imc-2025-d1-p3-statement.webp": {
+    "mtime": 1784894835.5256588,
+    "ast_hash": "3d84dbe937aabf2100ea3c509a20cd35",
+    "semantic_hash": "3d84dbe937aabf2100ea3c509a20cd35"
+  },
+  "public/problems/imc-2025-d1-p4-solution.webp": {
+    "mtime": 1784894835.405805,
+    "ast_hash": "871a4089281623fb40e49af37375ba8b",
+    "semantic_hash": "871a4089281623fb40e49af37375ba8b"
+  },
+  "public/problems/imc-2025-d1-p4-statement.webp": {
+    "mtime": 1784894835.412797,
+    "ast_hash": "f535914e2e26259b4fea7338cc22a91e",
+    "semantic_hash": "f535914e2e26259b4fea7338cc22a91e"
+  },
+  "public/problems/imc-2025-d1-p5-solution.webp": {
+    "mtime": 1784894835.4173708,
+    "ast_hash": "2dc43551d652defbc26bd292d2f12028",
+    "semantic_hash": "2dc43551d652defbc26bd292d2f12028"
+  },
+  "public/problems/imc-2025-d1-p5-statement.webp": {
+    "mtime": 1784894835.6652963,
+    "ast_hash": "fc583fe90e11f10698b0db2ce1673e56",
+    "semantic_hash": "fc583fe90e11f10698b0db2ce1673e56"
+  },
+  "public/problems/imc-2025-d2-p10-solution.webp": {
+    "mtime": 1784894835.4256525,
+    "ast_hash": "c7a7aa9b254cc71cdb8b46fde7bcadbf",
+    "semantic_hash": "c7a7aa9b254cc71cdb8b46fde7bcadbf"
+  },
+  "public/problems/imc-2025-d2-p10-statement.webp": {
+    "mtime": 1784894835.3329012,
+    "ast_hash": "7ea879e033a4298687edac7d3a60ab6d",
+    "semantic_hash": "7ea879e033a4298687edac7d3a60ab6d"
+  },
+  "public/problems/imc-2025-d2-p6-solution.webp": {
+    "mtime": 1784894835.3416138,
+    "ast_hash": "dfa763481bad0bc27faef073b2199155",
+    "semantic_hash": "dfa763481bad0bc27faef073b2199155"
+  },
+  "public/problems/imc-2025-d2-p6-statement.webp": {
+    "mtime": 1784894835.430735,
+    "ast_hash": "2b8971a19c2d88c506d6276e0d04ba8c",
+    "semantic_hash": "2b8971a19c2d88c506d6276e0d04ba8c"
+  },
+  "public/problems/imc-2025-d2-p7-solution.webp": {
+    "mtime": 1784894835.351428,
+    "ast_hash": "c7085cbb5a963d5f8ccbd222aaed3fb4",
+    "semantic_hash": "c7085cbb5a963d5f8ccbd222aaed3fb4"
+  },
+  "public/problems/imc-2025-d2-p7-statement.webp": {
+    "mtime": 1784894835.3558736,
+    "ast_hash": "d453e62e5627ac1c8f4ef05a18aa90b8",
+    "semantic_hash": "d453e62e5627ac1c8f4ef05a18aa90b8"
+  },
+  "public/problems/imc-2025-d2-p8-solution.webp": {
+    "mtime": 1784894835.437562,
+    "ast_hash": "7188bfbe280efca6686edd547b91e2ca",
+    "semantic_hash": "7188bfbe280efca6686edd547b91e2ca"
+  },
+  "public/problems/imc-2025-d2-p8-statement.webp": {
+    "mtime": 1784894835.444884,
+    "ast_hash": "bd081c37f4cfa7b3ded3bf99c6cfcea4",
+    "semantic_hash": "bd081c37f4cfa7b3ded3bf99c6cfcea4"
+  },
+  "public/problems/imc-2025-d2-p9-solution.webp": {
+    "mtime": 1784894835.4512217,
+    "ast_hash": "dcdb07ed62904e3dc93a36028624e673",
+    "semantic_hash": "dcdb07ed62904e3dc93a36028624e673"
+  },
+  "public/problems/imc-2025-d2-p9-statement.webp": {
+    "mtime": 1784894836.841323,
+    "ast_hash": "b990b0beaca1de2091fad7586e873fa0",
+    "semantic_hash": "b990b0beaca1de2091fad7586e873fa0"
   }
 }

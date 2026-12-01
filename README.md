@@ -34,9 +34,53 @@ Practise for maths olympiads with timed mock papers built from the [MathNet data
 
 Problem text is fetched on demand from the HuggingFace datasets-server API; only a compact problem index (`public/contests/index.json`) ships with the site.
 
+### Open Durak — `/durak`
+
+The Russian card game **Durak**, played with every hand face up — nobody is guessing what anyone holds, so the game becomes purely about tempo and the order you spend your cards in.
+
+**Playing:** open a table on `/durak` and you get a five-character party code (and a `/durak/room/<code>` link) to send round. Two to six players, on phones, tablets or laptops. The host sets the house rules before dealing:
+
+| Option | Choices | Default |
+| --- | --- | --- |
+| Deck | 20, 24, 36 or 52 cards | 36 |
+| Throw-ins | attacker only / attacker + the defender's other neighbour / everyone | neighbours |
+| Cards per attack | 4, 5, 6, 8 or uncapped | 6 |
+| Time per move | off, 15s, 30s, 60s, 2min | off |
+| Show the draw pile | the whole stock face up, in the order it will be drawn | **off** |
+| Passing on (*perevod*) | bounce an untouched attack to the next player | off |
+
+Running out of time never stalls a table: the attacker's lowest card is led for them, or the defender takes.
+
+**How the multiplayer works.** A room is nothing but an **append-only log of actions** in Redis. The server never knows the rules — it only appends and hands back the tail. Every client replays the log through the same pure reducer (`app/durak/engine/reducer.ts`) to reach byte-identical state, with the shuffle driven by a seed fixed when the room was created.
+
+That is what makes the whole thing safe without server-side validation, and it is only affordable because the cards are open in the first place: there is no hidden information to protect. Concurrency falls out for free — `RPUSH` decides the order, and every replica drops an illegal move identically, so two players acting at the same instant can never desynchronise.
+
+Clients **poll adaptively**: every ~0.9s just after a card lands, backing off to 6s while the table is quiet and 15s in a hidden tab, and waking instantly on focus or after one of your own moves. Moves are applied optimistically and reconciled on the next poll. Presence, the action tail and the room's TTL are all refreshed by a **single Redis command** per poll (a Lua script), which is what keeps a metered Redis affordable.
+
 ## Development
 
+### Durak multiplayer storage
 
+Durak rooms live in **Upstash Redis**, added through the Vercel marketplace (*Storage → Upstash → Redis*). Vercel injects the credentials automatically; the code accepts either naming scheme:
+
+```
+KV_REST_API_URL / KV_REST_API_TOKEN            # Vercel marketplace integration
+UPSTASH_REDIS_REST_URL / UPSTASH_REDIS_REST_TOKEN   # standalone Upstash integration
+```
+
+Pull them locally with `vercel env pull .env.local` if you want to test against the real store.
+
+**With no credentials set, rooms fall back to an in-process `Map`.** That is fine for `npm run dev` and any single long-running Node host, but on Vercel's serverless runtime consecutive requests need not reach the same instance, so tables would vanish at random — a production deployment in that state shows a warning banner inside every room.
+
+Rooms expire 24 hours after their last action.
+
+### Testing the Durak rules engine
+
+```
+npx tsx scripts/durak-fuzz.ts 4000
+```
+
+Plays random legal games across every combination of deck size, throw-in rule, attack cap and *perevod* setting, asserting that no position ever locks up with no legal move available and that no card is ever lost or duplicated.
 
 ### Rebuilding the contest problem index
 
@@ -53,6 +97,9 @@ app/_landing/     landing page scene, project cards (projects.ts is the catalog)
 app/db/           Olympiad Profile Database (Supabase client, search, admin upload)
 app/amoebae/      Amoebae game + pure-TS puzzle engine (generator, solver, grader, rng)
 app/contests/     Contest Simulator (setup / run / review / history + lib/ + components/)
+app/durak/        Open Durak (engine/ rules reducer, net/ polling client, components/, room/)
+app/api/durak/    room endpoints: create, poll, append action
+lib/durak/        Redis-backed room log + action validation
 scripts/          maintenance scripts, run with npx tsx
 public/contests/  generated MathNet problem index (committed)
 ```

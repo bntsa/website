@@ -35,6 +35,13 @@ export const PROJECTS: Project[] = [
     tag: "Live",
   },
   {
+    title: "Open Durak",
+    blurb:
+      "The Russian card game, played with every hand face up. Open a private party, send the code, and play from a phone or a laptop.",
+    href: "/durak",
+    tag: "Play",
+  },
+  {
     title: "Something's brewing…",
     blurb: "The next project is still down here somewhere, taking shape in the dark.",
     href: null,
