@@ -165,8 +165,8 @@
     "semantic_hash": "02fc19ad21338c2ab820a70136310db4"
   },
   "README.md": {
-    "mtime": 1796140435.954036,
-    "ast_hash": "b68240f9b913a777a0cbad40a20ccc08",
+    "mtime": 1796143425.4698358,
+    "ast_hash": "c49b34b1e6c87306e80151d2a2137d23",
     "semantic_hash": ""
   },
   "public/file.svg": {
@@ -4585,8 +4585,8 @@
     "semantic_hash": ""
   },
   "app/gd/Analyzer.tsx": {
-    "mtime": 1796139554.3120704,
-    "ast_hash": "4eef0206b5b6875239d05ef1d357dfd9",
+    "mtime": 1796143340.3450468,
+    "ast_hash": "7088bd6a768b84a7693750357d696624",
     "semantic_hash": ""
   },
   "app/gd/LevelView.tsx": {
@@ -4605,13 +4605,13 @@
     "semantic_hash": ""
   },
   "app/gd/engine/physics.ts": {
-    "mtime": 1796139554.306211,
-    "ast_hash": "178e098406f73c33e2cf78498bf73973",
+    "mtime": 1796142030.2807107,
+    "ast_hash": "aa54a15e98967fff811543b80e10f779",
     "semantic_hash": ""
   },
   "app/gd/engine/search.ts": {
-    "mtime": 1796140051.4773257,
-    "ast_hash": "05688c6a9b3faabfe812a02032886f3e",
+    "mtime": 1796142318.682666,
+    "ast_hash": "40aa14fe8c3b079500ee44971f657481",
     "semantic_hash": ""
   },
   "app/gd/engine/stats.ts": {
@@ -4620,8 +4620,8 @@
     "semantic_hash": ""
   },
   "app/gd/engine/worker.ts": {
-    "mtime": 1796139381.7001956,
-    "ast_hash": "e16ecdaae1fdb28cac61449ee3352f1e",
+    "mtime": 1796143104.5608833,
+    "ast_hash": "8d8e70bd3954d18494677057a3ce4196",
     "semantic_hash": ""
   },
   "app/gd/page.tsx": {

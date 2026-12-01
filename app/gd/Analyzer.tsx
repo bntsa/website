@@ -27,9 +27,15 @@ interface GraphInfo {
   failure: { tick: number; x: number; obj: number; reason: string } | null;
   truncated: string | null;
   possible: boolean;
+  /** Units hazards had to shrink by before a route existed (0 = exact). */
+  tolerance: number;
+  thorough: boolean;
 }
 
 interface Progress {
+  tolerance?: number;
+  thorough?: boolean;
+  attempt?: number;
   tick: number;
   x: number;
   endX: number;
@@ -38,6 +44,15 @@ interface Progress {
 }
 
 type Phase = "idle" | "fetching" | "analysing" | "done" | "error";
+
+/** Whole numbers up to a billion in full; beyond that as a power of ten. */
+function fmtOdds(n: number): string {
+  if (n < 1e9) return Math.round(n).toLocaleString();
+  const e = Math.floor(Math.log10(n));
+  const m = n / 10 ** e;
+  const sup = String(e).replace(/\d/g, (d) => "⁰¹²³⁴⁵⁶⁷⁸⁹"[Number(d)]);
+  return `${m.toFixed(1)} × 10${sup}`;
+}
 
 async function decodePasted(text: string): Promise<string> {
   const t = text.trim();
@@ -337,6 +352,11 @@ export default function Analyzer({ className }: { className?: string }) {
             <div style={{ width: `${pct}%` }} />
           </div>
           <p className={styles.sub}>
+            {progress?.attempt
+              ? progress.tolerance
+                ? `No route yet — retrying with hazards ${progress.tolerance} unit${progress.tolerance === 1 ? "" : "s"} smaller. `
+                : "No route yet — retrying with a wider search. "
+              : ""}
             {progress
               ? `Exploring tick ${progress.tick.toLocaleString()} (${pct.toFixed(0)}% of the level) · ${progress.states.toLocaleString()} states so far · ${progress.frontier.toLocaleString()} alive this tick`
               : "Starting…"}
@@ -356,7 +376,7 @@ export default function Analyzer({ className }: { className?: string }) {
               (triggers that move blocks, 2.2-only objects, dual mode), or the search set aside the states it needed.
             </p>
           ) : null}
-          {graph.pruned > 0 && lastRun && (
+          {graph.pruned > 0 && lastRun && !graph.thorough && (
             <button
               className={styles.btn}
               onClick={() => {
@@ -435,6 +455,13 @@ export default function Analyzer({ className }: { className?: string }) {
 
       {phase === "done" && path && (
         <>
+          {graph && graph.tolerance > 0 && (
+            <p className={styles.warnings} style={{ listStyle: "none", padding: "10px 14px" }}>
+              No route exists with the exact hitboxes in this simulator, so hazards were shrunk by {graph.tolerance}{" "}
+              unit{graph.tolerance === 1 ? "" : "s"} (a block is 30). The game itself is a little different from this
+              re-implementation; windows next to hazards may come out up to ~{graph.tolerance} ticks too generous.
+            </p>
+          )}
           <section className={styles.cards}>
             <div className={styles.card}>
               <span>Inputs that matter</span>
@@ -513,10 +540,10 @@ export default function Analyzer({ className }: { className?: string }) {
                 <b>{sigma} ms</b>
               </label>
               <p className={styles.big}>
-                {chance >= 0.001 ? `${(chance * 100).toFixed(chance > 0.1 ? 1 : 2)}%` : chance > 0 ? `1 in ${Math.round(1 / chance).toLocaleString()}` : "≈ 0%"}
+                {chance >= 0.001 ? `${(chance * 100).toFixed(chance > 0.1 ? 1 : 2)}%` : chance > 0 ? `1 in ${fmtOdds(1 / chance)}` : "≈ 0%"}
               </p>
               <p className={styles.sub}>
-                {chance > 0 && chance < 1 ? `About ${Math.max(1, Math.round(1 / chance)).toLocaleString()} attempts per completion. ` : ""}
+                {chance > 0 && chance < 1 ? `About ${fmtOdds(Math.max(1, 1 / chance))} attempts per completion. ` : ""}
                 Ignores reading the level, memory and nerves — only timing.
               </p>
               <h3>Hardest inputs</h3>

@@ -1,6 +1,22 @@
 /// <reference lib="webworker" />
 import { parseLevel, Level } from "./level";
-import { analyse, DEFAULT_OPTIONS, explore, Path, THOROUGH_OPTIONS, variant } from "./search";
+import { tolerance } from "./physics";
+import { analyse, DEFAULT_OPTIONS, explore, Graph, Path, THOROUGH_OPTIONS, variant } from "./search";
+
+/**
+ * Attempts, cheapest first, until one finds a route. A wider search helps
+ * when two routes compete for the per-tick budget; hazard tolerance helps
+ * when the re-implemented physics makes a passable gap impassable by a hair.
+ * Each attempt is a full re-run, so only levels that fail pay for it.
+ */
+const ATTEMPTS: { thorough: boolean; tol: number }[] = [
+  { thorough: false, tol: 0 },
+  { thorough: true, tol: 0 },
+  { thorough: false, tol: 1 },
+  { thorough: false, tol: 2 },
+  { thorough: false, tol: 3 },
+];
+const THOROUGH_ATTEMPTS = [0, 1, 2, 3].map((tol) => ({ thorough: true, tol }));
 
 /**
  * Runs the search off the main thread. Messages in:
@@ -26,8 +42,22 @@ ctx.onmessage = (ev: MessageEvent) => {
         return;
       }
       const t0 = performance.now();
-      const opts = msg.thorough ? THOROUGH_OPTIONS : DEFAULT_OPTIONS;
-      const g = explore(level, opts, (p) => ctx.postMessage({ type: "progress", ...p }));
+      let g: Graph | null = null;
+      let firstFailure: Graph["failure"] = null;
+      let usedThorough = false;
+      const attempts = msg.thorough ? THOROUGH_ATTEMPTS : ATTEMPTS;
+      for (let a = 0; a < attempts.length; a++) {
+        const { thorough, tol } = attempts[a];
+        tolerance.hazard = tol;
+        usedThorough = thorough;
+        g = null; // let the previous attempt's graph be collected first
+        g = explore(level, thorough ? THOROUGH_OPTIONS : DEFAULT_OPTIONS, (p) =>
+          ctx.postMessage({ type: "progress", ...p, tolerance: tol, thorough, attempt: a }),
+        );
+        if (a === 0) firstFailure = g.failure;
+        if (g.alive[0] === 1) break;
+      }
+      if (!g) return;
       const exploreMs = performance.now() - t0;
       const graphInfo = {
         states: g.total,
@@ -35,9 +65,11 @@ ctx.onmessage = (ev: MessageEvent) => {
         pruned: g.pruned,
         prunedFrames: g.prunedFrames,
         exploreMs,
-        failure: g.failure,
+        failure: firstFailure ?? g.failure,
         truncated: g.truncated,
         possible: g.alive[0] === 1,
+        tolerance: tolerance.hazard,
+        thorough: usedThorough,
       };
       if (g.alive[0] !== 1) {
         ctx.postMessage({ type: "done", graph: graphInfo, path: null });

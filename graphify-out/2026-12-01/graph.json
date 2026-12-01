@@ -1040,7 +1040,7 @@
       "source_location": "L7",
       "_origin": "ast",
       "id": "app_amoebae_engine_rng_hashseed",
-      "community": 0,
+      "community": 2,
       "norm_label": "hashseed()"
     },
     {
@@ -1050,7 +1050,7 @@
       "source_location": "L18",
       "_origin": "ast",
       "id": "app_amoebae_engine_rng_mulberry32",
-      "community": 0,
+      "community": 2,
       "norm_label": "mulberry32()"
     },
     {
@@ -1274,6 +1274,76 @@
       "norm_label": "post()"
     },
     {
+      "label": "route.ts",
+      "file_type": "code",
+      "source_file": "app/api/gd/level/[id]/route.ts",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "app_api_gd_level_id_route",
+      "community": 102,
+      "norm_label": "route.ts"
+    },
+    {
+      "label": "DIFFICULTY",
+      "file_type": "code",
+      "source_file": "app/api/gd/level/[id]/route.ts",
+      "source_location": "L14",
+      "_origin": "ast",
+      "id": "app_api_gd_level_id_route_difficulty",
+      "community": 102,
+      "norm_label": "difficulty"
+    },
+    {
+      "label": "DEMON",
+      "file_type": "code",
+      "source_file": "app/api/gd/level/[id]/route.ts",
+      "source_location": "L22",
+      "_origin": "ast",
+      "id": "app_api_gd_level_id_route_demon",
+      "community": 102,
+      "norm_label": "demon"
+    },
+    {
+      "label": "LENGTH",
+      "file_type": "code",
+      "source_file": "app/api/gd/level/[id]/route.ts",
+      "source_location": "L29",
+      "_origin": "ast",
+      "id": "app_api_gd_level_id_route_length",
+      "community": 102,
+      "norm_label": "length"
+    },
+    {
+      "label": "decodeLevelString()",
+      "file_type": "code",
+      "source_file": "app/api/gd/level/[id]/route.ts",
+      "source_location": "L31",
+      "_origin": "ast",
+      "id": "app_api_gd_level_id_route_decodelevelstring",
+      "community": 102,
+      "norm_label": "decodelevelstring()"
+    },
+    {
+      "label": "parseResponse()",
+      "file_type": "code",
+      "source_file": "app/api/gd/level/[id]/route.ts",
+      "source_location": "L44",
+      "_origin": "ast",
+      "id": "app_api_gd_level_id_route_parseresponse",
+      "community": 102,
+      "norm_label": "parseresponse()"
+    },
+    {
+      "label": "GET()",
+      "file_type": "code",
+      "source_file": "app/api/gd/level/[id]/route.ts",
+      "source_location": "L52",
+      "_origin": "ast",
+      "id": "app_api_gd_level_id_route_get",
+      "community": 102,
+      "norm_label": "get()"
+    },
+    {
       "label": "SetupScreen.tsx",
       "file_type": "code",
       "source_file": "app/contests/SetupScreen.tsx",
@@ -1320,7 +1390,7 @@
       "source_location": "L38",
       "_origin": "ast",
       "id": "app_contests_setupscreen_countby",
-      "community": 16,
+      "community": 6,
       "norm_label": "countby()"
     },
     {
@@ -1360,7 +1430,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_contests_components_countdowntimer",
-      "community": 17,
+      "community": 98,
       "norm_label": "countdowntimer.tsx"
     },
     {
@@ -1370,7 +1440,7 @@
       "source_location": "L9",
       "_origin": "ast",
       "id": "app_contests_components_countdowntimer_countdowntimer",
-      "community": 17,
+      "community": 98,
       "norm_label": "countdowntimer()"
     },
     {
@@ -1410,7 +1480,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_contests_components_mathmarkdown",
-      "community": 9,
+      "community": 98,
       "norm_label": "mathmarkdown.tsx"
     },
     {
@@ -1420,7 +1490,7 @@
       "source_location": "L13",
       "_origin": "ast",
       "id": "app_contests_components_mathmarkdown_markdownerrorboundary",
-      "community": 9,
+      "community": 98,
       "norm_label": "markdownerrorboundary"
     },
     {
@@ -1430,7 +1500,7 @@
       "source_location": "L19",
       "_origin": "ast",
       "id": "app_contests_components_mathmarkdown_markdownerrorboundary_getderivedstatefromerror",
-      "community": 9,
+      "community": 98,
       "norm_label": ".getderivedstatefromerror()"
     },
     {
@@ -1440,7 +1510,7 @@
       "source_location": "L23",
       "_origin": "ast",
       "id": "app_contests_components_mathmarkdown_markdownerrorboundary_render",
-      "community": 9,
+      "community": 98,
       "norm_label": ".render()"
     },
     {
@@ -1450,7 +1520,7 @@
       "source_location": "L33",
       "_origin": "ast",
       "id": "app_contests_components_mathmarkdown_attachedimage",
-      "community": 9,
+      "community": 98,
       "norm_label": "attachedimage()"
     },
     {
@@ -1460,7 +1530,7 @@
       "source_location": "L75",
       "_origin": "ast",
       "id": "app_contests_components_mathmarkdown_mathmarkdown",
-      "community": 9,
+      "community": 98,
       "norm_label": "mathmarkdown()"
     },
     {
@@ -1490,7 +1560,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_contests_components_problemtabs",
-      "community": 17,
+      "community": 104,
       "norm_label": "problemtabs.tsx"
     },
     {
@@ -1500,7 +1570,7 @@
       "source_location": "L5",
       "_origin": "ast",
       "id": "app_contests_components_problemtabs_problemtabs",
-      "community": 17,
+      "community": 104,
       "norm_label": "problemtabs()"
     },
     {
@@ -1630,7 +1700,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_contests_lib_contest",
-      "community": 6,
+      "community": 9,
       "norm_label": "contest.ts"
     },
     {
@@ -1640,7 +1710,7 @@
       "source_location": "L3",
       "_origin": "ast",
       "id": "app_contests_lib_contest_buildattempt",
-      "community": 6,
+      "community": 9,
       "norm_label": "buildattempt()"
     },
     {
@@ -1650,7 +1720,7 @@
       "source_location": "L48",
       "_origin": "ast",
       "id": "app_contests_lib_contest_finishattempt",
-      "community": 17,
+      "community": 8,
       "norm_label": "finishattempt()"
     },
     {
@@ -1660,7 +1730,7 @@
       "source_location": "L56",
       "_origin": "ast",
       "id": "app_contests_lib_contest_remainingms",
-      "community": 6,
+      "community": 9,
       "norm_label": "remainingms()"
     },
     {
@@ -1670,7 +1740,7 @@
       "source_location": "L62",
       "_origin": "ast",
       "id": "app_contests_lib_contest_attemptscore",
-      "community": 6,
+      "community": 9,
       "norm_label": "attemptscore()"
     },
     {
@@ -1680,7 +1750,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_contests_lib_format",
-      "community": 9,
+      "community": 98,
       "norm_label": "format.ts"
     },
     {
@@ -1690,7 +1760,7 @@
       "source_location": "L4",
       "_origin": "ast",
       "id": "app_contests_lib_format_formatclock",
-      "community": 17,
+      "community": 98,
       "norm_label": "formatclock()"
     },
     {
@@ -1730,7 +1800,7 @@
       "source_location": "L40",
       "_origin": "ast",
       "id": "app_contests_lib_format_sharedpaper",
-      "community": 9,
+      "community": 98,
       "norm_label": "sharedpaper"
     },
     {
@@ -1740,7 +1810,7 @@
       "source_location": "L45",
       "_origin": "ast",
       "id": "app_contests_lib_format_parseshareparams",
-      "community": 9,
+      "community": 98,
       "norm_label": "parseshareparams()"
     },
     {
@@ -1750,7 +1820,7 @@
       "source_location": "L63",
       "_origin": "ast",
       "id": "app_contests_lib_format_normalizetexdelimiters",
-      "community": 9,
+      "community": 98,
       "norm_label": "normalizetexdelimiters()"
     },
     {
@@ -1760,7 +1830,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_contests_lib_hf",
-      "community": 36,
+      "community": 9,
       "norm_label": "hf.ts"
     },
     {
@@ -1770,7 +1840,7 @@
       "source_location": "L10",
       "_origin": "ast",
       "id": "app_contests_lib_hf_staleindexerror",
-      "community": 36,
+      "community": 9,
       "norm_label": "staleindexerror"
     },
     {
@@ -1780,7 +1850,7 @@
       "source_location": "L11",
       "_origin": "ast",
       "id": "app_contests_lib_hf_staleindexerror_constructor",
-      "community": 36,
+      "community": 9,
       "norm_label": ".constructor()"
     },
     {
@@ -1790,7 +1860,7 @@
       "source_location": "L19",
       "_origin": "ast",
       "id": "app_contests_lib_hf_rawrowresponse",
-      "community": 36,
+      "community": 9,
       "norm_label": "rawrowresponse"
     },
     {
@@ -1800,7 +1870,7 @@
       "source_location": "L33",
       "_origin": "ast",
       "id": "app_contests_lib_hf_imagecache",
-      "community": 36,
+      "community": 9,
       "norm_label": "imagecache"
     },
     {
@@ -1810,7 +1880,7 @@
       "source_location": "L35",
       "_origin": "ast",
       "id": "app_contests_lib_hf_getsessionimages",
-      "community": 17,
+      "community": 8,
       "norm_label": "getsessionimages()"
     },
     {
@@ -1820,7 +1890,7 @@
       "source_location": "L39",
       "_origin": "ast",
       "id": "app_contests_lib_hf_sleep",
-      "community": 36,
+      "community": 9,
       "norm_label": "sleep()"
     },
     {
@@ -1830,7 +1900,7 @@
       "source_location": "L41",
       "_origin": "ast",
       "id": "app_contests_lib_hf_fetchrow",
-      "community": 36,
+      "community": 9,
       "norm_label": "fetchrow()"
     },
     {
@@ -1840,7 +1910,7 @@
       "source_location": "L66",
       "_origin": "ast",
       "id": "app_contests_lib_hf_fetchproblemcontent",
-      "community": 36,
+      "community": 9,
       "norm_label": "fetchproblemcontent()"
     },
     {
@@ -1850,7 +1920,7 @@
       "source_location": "L90",
       "_origin": "ast",
       "id": "app_contests_lib_hf_fetchcontestproblems",
-      "community": 36,
+      "community": 9,
       "norm_label": "fetchcontestproblems()"
     },
     {
@@ -1860,7 +1930,7 @@
       "source_location": "L107",
       "_origin": "ast",
       "id": "app_contests_lib_hf_fetchimages",
-      "community": 17,
+      "community": 8,
       "norm_label": "fetchimages()"
     },
     {
@@ -1910,7 +1980,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_contests_lib_rng",
-      "community": 33,
+      "community": 6,
       "norm_label": "rng.ts"
     },
     {
@@ -1920,7 +1990,7 @@
       "source_location": "L5",
       "_origin": "ast",
       "id": "app_contests_lib_rng_rand",
-      "community": 33,
+      "community": 6,
       "norm_label": "rand"
     },
     {
@@ -1930,7 +2000,7 @@
       "source_location": "L8",
       "_origin": "ast",
       "id": "app_contests_lib_rng_hashseed",
-      "community": 33,
+      "community": 6,
       "norm_label": "hashseed()"
     },
     {
@@ -1940,7 +2010,7 @@
       "source_location": "L19",
       "_origin": "ast",
       "id": "app_contests_lib_rng_mulberry32",
-      "community": 33,
+      "community": 6,
       "norm_label": "mulberry32()"
     },
     {
@@ -1950,7 +2020,7 @@
       "source_location": "L29",
       "_origin": "ast",
       "id": "app_contests_lib_rng_randint",
-      "community": 33,
+      "community": 6,
       "norm_label": "randint()"
     },
     {
@@ -1960,7 +2030,7 @@
       "source_location": "L33",
       "_origin": "ast",
       "id": "app_contests_lib_rng_shuffle",
-      "community": 33,
+      "community": 6,
       "norm_label": "shuffle()"
     },
     {
@@ -1970,7 +2040,7 @@
       "source_location": "L41",
       "_origin": "ast",
       "id": "app_contests_lib_rng_randomseedstring",
-      "community": 33,
+      "community": 6,
       "norm_label": "randomseedstring()"
     },
     {
@@ -1980,7 +2050,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_contests_lib_sampling",
-      "community": 33,
+      "community": 6,
       "norm_label": "sampling.ts"
     },
     {
@@ -1990,7 +2060,7 @@
       "source_location": "L4",
       "_origin": "ast",
       "id": "app_contests_lib_sampling_empty_filters",
-      "community": 33,
+      "community": 6,
       "norm_label": "empty_filters"
     },
     {
@@ -2000,7 +2070,7 @@
       "source_location": "L14",
       "_origin": "ast",
       "id": "app_contests_lib_sampling_topicmatches",
-      "community": 33,
+      "community": 6,
       "norm_label": "topicmatches()"
     },
     {
@@ -2010,7 +2080,7 @@
       "source_location": "L19",
       "_origin": "ast",
       "id": "app_contests_lib_sampling_matchesfilters",
-      "community": 33,
+      "community": 6,
       "norm_label": "matchesfilters()"
     },
     {
@@ -2020,7 +2090,7 @@
       "source_location": "L34",
       "_origin": "ast",
       "id": "app_contests_lib_sampling_filterpool",
-      "community": 33,
+      "community": 6,
       "norm_label": "filterpool()"
     },
     {
@@ -2030,7 +2100,7 @@
       "source_location": "L38",
       "_origin": "ast",
       "id": "app_contests_lib_sampling_sampledpaper",
-      "community": 33,
+      "community": 6,
       "norm_label": "sampledpaper"
     },
     {
@@ -2040,7 +2110,7 @@
       "source_location": "L44",
       "_origin": "ast",
       "id": "app_contests_lib_sampling_samplepaper",
-      "community": 33,
+      "community": 6,
       "norm_label": "samplepaper()"
     },
     {
@@ -2120,7 +2190,7 @@
       "source_location": "L41",
       "_origin": "ast",
       "id": "app_contests_lib_store_subscribestore",
-      "community": 17,
+      "community": 16,
       "norm_label": "subscribestore()"
     },
     {
@@ -2160,7 +2230,7 @@
       "source_location": "L57",
       "_origin": "ast",
       "id": "app_contests_lib_store_getattemptsnapshot",
-      "community": 17,
+      "community": 8,
       "norm_label": "getattemptsnapshot()"
     },
     {
@@ -2170,7 +2240,7 @@
       "source_location": "L62",
       "_origin": "ast",
       "id": "app_contests_lib_store_getserverattemptsnapshot",
-      "community": 17,
+      "community": 8,
       "norm_label": "getserverattemptsnapshot()"
     },
     {
@@ -2320,7 +2390,7 @@
       "source_location": "L18",
       "_origin": "ast",
       "id": "app_contests_lib_types_indexproblemrow",
-      "community": 9,
+      "community": 4,
       "norm_label": "indexproblemrow"
     },
     {
@@ -2330,7 +2400,7 @@
       "source_location": "L30",
       "_origin": "ast",
       "id": "app_contests_lib_types_mathnetindex",
-      "community": 9,
+      "community": 4,
       "norm_label": "mathnetindex"
     },
     {
@@ -2340,7 +2410,7 @@
       "source_location": "L43",
       "_origin": "ast",
       "id": "app_contests_lib_types_mathnetindexmeta",
-      "community": 9,
+      "community": 4,
       "norm_label": "mathnetindexmeta"
     },
     {
@@ -2370,7 +2440,7 @@
       "source_location": "L73",
       "_origin": "ast",
       "id": "app_contests_lib_types_problemcontent",
-      "community": 36,
+      "community": 9,
       "norm_label": "problemcontent"
     },
     {
@@ -2380,7 +2450,7 @@
       "source_location": "L87",
       "_origin": "ast",
       "id": "app_contests_lib_types_filterstate",
-      "community": 33,
+      "community": 6,
       "norm_label": "filterstate"
     },
     {
@@ -2510,7 +2580,7 @@
       "source_location": "L20",
       "_origin": "ast",
       "id": "app_contests_review_id_reviewscreen_reviewscreen",
-      "community": 17,
+      "community": 8,
       "norm_label": "reviewscreen()"
     },
     {
@@ -2520,7 +2590,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_contests_review_id_page",
-      "community": 46,
+      "community": 17,
       "norm_label": "page.tsx"
     },
     {
@@ -2530,7 +2600,7 @@
       "source_location": "L4",
       "_origin": "ast",
       "id": "app_contests_review_id_page_metadata",
-      "community": 46,
+      "community": 17,
       "norm_label": "metadata"
     },
     {
@@ -2540,7 +2610,7 @@
       "source_location": "L6",
       "_origin": "ast",
       "id": "app_contests_review_id_page_reviewpage",
-      "community": 46,
+      "community": 17,
       "norm_label": "reviewpage()"
     },
     {
@@ -2550,7 +2620,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_contests_run_contestrunner",
-      "community": 17,
+      "community": 8,
       "norm_label": "contestrunner.tsx"
     },
     {
@@ -2560,7 +2630,7 @@
       "source_location": "L31",
       "_origin": "ast",
       "id": "app_contests_run_contestrunner_usecontestclock",
-      "community": 17,
+      "community": 8,
       "norm_label": "usecontestclock()"
     },
     {
@@ -2570,7 +2640,7 @@
       "source_location": "L65",
       "_origin": "ast",
       "id": "app_contests_run_contestrunner_contestrunner",
-      "community": 17,
+      "community": 8,
       "norm_label": "contestrunner()"
     },
     {
@@ -3120,7 +3190,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_durak_components_options",
-      "community": 0,
+      "community": 97,
       "norm_label": "options.tsx"
     },
     {
@@ -3130,7 +3200,7 @@
       "source_location": "L8",
       "_origin": "ast",
       "id": "app_durak_components_options_props",
-      "community": 0,
+      "community": 97,
       "norm_label": "props"
     },
     {
@@ -3140,7 +3210,7 @@
       "source_location": "L17",
       "_origin": "ast",
       "id": "app_durak_components_options_deck_sizes",
-      "community": 0,
+      "community": 97,
       "norm_label": "deck_sizes"
     },
     {
@@ -3150,7 +3220,7 @@
       "source_location": "L24",
       "_origin": "ast",
       "id": "app_durak_components_options_throw_in",
-      "community": 0,
+      "community": 97,
       "norm_label": "throw_in"
     },
     {
@@ -3160,7 +3230,7 @@
       "source_location": "L30",
       "_origin": "ast",
       "id": "app_durak_components_options_caps",
-      "community": 0,
+      "community": 97,
       "norm_label": "caps"
     },
     {
@@ -3170,7 +3240,7 @@
       "source_location": "L38",
       "_origin": "ast",
       "id": "app_durak_components_options_timers",
-      "community": 0,
+      "community": 97,
       "norm_label": "timers"
     },
     {
@@ -3180,7 +3250,7 @@
       "source_location": "L46",
       "_origin": "ast",
       "id": "app_durak_components_options_segmented",
-      "community": 0,
+      "community": 97,
       "norm_label": "segmented()"
     },
     {
@@ -3190,7 +3260,7 @@
       "source_location": "L83",
       "_origin": "ast",
       "id": "app_durak_components_options_toggle",
-      "community": 0,
+      "community": 97,
       "norm_label": "toggle()"
     },
     {
@@ -3200,7 +3270,7 @@
       "source_location": "L115",
       "_origin": "ast",
       "id": "app_durak_components_options_options",
-      "community": 0,
+      "community": 47,
       "norm_label": "options()"
     },
     {
@@ -3310,7 +3380,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_durak_engine_actions",
-      "community": 0,
+      "community": 100,
       "norm_label": "actions.ts"
     },
     {
@@ -3320,7 +3390,7 @@
       "source_location": "L11",
       "_origin": "ast",
       "id": "app_durak_engine_actions_action",
-      "community": 0,
+      "community": 100,
       "norm_label": "action"
     },
     {
@@ -3330,7 +3400,7 @@
       "source_location": "L27",
       "_origin": "ast",
       "id": "app_durak_engine_actions_stampedaction",
-      "community": 0,
+      "community": 100,
       "norm_label": "stampedaction"
     },
     {
@@ -3370,7 +3440,7 @@
       "source_location": "L14",
       "_origin": "ast",
       "id": "app_durak_engine_cards_suits",
-      "community": 0,
+      "community": 97,
       "norm_label": "suits"
     },
     {
@@ -3380,7 +3450,7 @@
       "source_location": "L17",
       "_origin": "ast",
       "id": "app_durak_engine_cards_decksize",
-      "community": 0,
+      "community": 97,
       "norm_label": "decksize"
     },
     {
@@ -3400,7 +3470,7 @@
       "source_location": "L22",
       "_origin": "ast",
       "id": "app_durak_engine_cards_rankof",
-      "community": 0,
+      "community": 33,
       "norm_label": "rankof()"
     },
     {
@@ -3500,7 +3570,7 @@
       "source_location": "L84",
       "_origin": "ast",
       "id": "app_durak_engine_cards_beats",
-      "community": 0,
+      "community": 33,
       "norm_label": "beats()"
     },
     {
@@ -3520,7 +3590,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_durak_engine_reducer",
-      "community": 0,
+      "community": 33,
       "norm_label": "reducer.ts"
     },
     {
@@ -3530,7 +3600,7 @@
       "source_location": "L26",
       "_origin": "ast",
       "id": "app_durak_engine_reducer_emptystate",
-      "community": 0,
+      "community": 33,
       "norm_label": "emptystate()"
     },
     {
@@ -3540,7 +3610,7 @@
       "source_location": "L54",
       "_origin": "ast",
       "id": "app_durak_engine_reducer_maxplayersfor",
-      "community": 0,
+      "community": 47,
       "norm_label": "maxplayersfor()"
     },
     {
@@ -3550,7 +3620,7 @@
       "source_location": "L63",
       "_origin": "ast",
       "id": "app_durak_engine_reducer_activeplayers",
-      "community": 0,
+      "community": 33,
       "norm_label": "activeplayers()"
     },
     {
@@ -3560,7 +3630,7 @@
       "source_location": "L68",
       "_origin": "ast",
       "id": "app_durak_engine_reducer_nextactive",
-      "community": 0,
+      "community": 33,
       "norm_label": "nextactive()"
     },
     {
@@ -3570,7 +3640,7 @@
       "source_location": "L76",
       "_origin": "ast",
       "id": "app_durak_engine_reducer_tableranks",
-      "community": 0,
+      "community": 33,
       "norm_label": "tableranks()"
     },
     {
@@ -3580,7 +3650,7 @@
       "source_location": "L85",
       "_origin": "ast",
       "id": "app_durak_engine_reducer_uncovered",
-      "community": 0,
+      "community": 33,
       "norm_label": "uncovered()"
     },
     {
@@ -3590,7 +3660,7 @@
       "source_location": "L93",
       "_origin": "ast",
       "id": "app_durak_engine_reducer_eligiblethrowers",
-      "community": 0,
+      "community": 33,
       "norm_label": "eligiblethrowers()"
     },
     {
@@ -3600,7 +3670,7 @@
       "source_location": "L110",
       "_origin": "ast",
       "id": "app_durak_engine_reducer_canattack",
-      "community": 0,
+      "community": 33,
       "norm_label": "canattack()"
     },
     {
@@ -3610,7 +3680,7 @@
       "source_location": "L122",
       "_origin": "ast",
       "id": "app_durak_engine_reducer_candefend",
-      "community": 0,
+      "community": 33,
       "norm_label": "candefend()"
     },
     {
@@ -3620,7 +3690,7 @@
       "source_location": "L135",
       "_origin": "ast",
       "id": "app_durak_engine_reducer_cantransfer",
-      "community": 0,
+      "community": 33,
       "norm_label": "cantransfer()"
     },
     {
@@ -3630,7 +3700,7 @@
       "source_location": "L148",
       "_origin": "ast",
       "id": "app_durak_engine_reducer_cantake",
-      "community": 0,
+      "community": 33,
       "norm_label": "cantake()"
     },
     {
@@ -3640,7 +3710,7 @@
       "source_location": "L152",
       "_origin": "ast",
       "id": "app_durak_engine_reducer_canpass",
-      "community": 0,
+      "community": 33,
       "norm_label": "canpass()"
     },
     {
@@ -3650,7 +3720,7 @@
       "source_location": "L161",
       "_origin": "ast",
       "id": "app_durak_engine_reducer_legalattacks",
-      "community": 0,
+      "community": 47,
       "norm_label": "legalattacks()"
     },
     {
@@ -3660,7 +3730,7 @@
       "source_location": "L166",
       "_origin": "ast",
       "id": "app_durak_engine_reducer_coverableslots",
-      "community": 0,
+      "community": 33,
       "norm_label": "coverableslots()"
     },
     {
@@ -3670,7 +3740,7 @@
       "source_location": "L175",
       "_origin": "ast",
       "id": "app_durak_engine_reducer_ontheclock",
-      "community": 0,
+      "community": 47,
       "norm_label": "ontheclock()"
     },
     {
@@ -3680,7 +3750,7 @@
       "source_location": "L184",
       "_origin": "ast",
       "id": "app_durak_engine_reducer_deadlineof",
-      "community": 0,
+      "community": 47,
       "norm_label": "deadlineof()"
     },
     {
@@ -3690,7 +3760,7 @@
       "source_location": "L194",
       "_origin": "ast",
       "id": "app_durak_engine_reducer_boutlimit",
-      "community": 0,
+      "community": 33,
       "norm_label": "boutlimit()"
     },
     {
@@ -3700,7 +3770,7 @@
       "source_location": "L200",
       "_origin": "ast",
       "id": "app_durak_engine_reducer_say",
-      "community": 0,
+      "community": 33,
       "norm_label": "say()"
     },
     {
@@ -3710,7 +3780,7 @@
       "source_location": "L206",
       "_origin": "ast",
       "id": "app_durak_engine_reducer_nameof",
-      "community": 0,
+      "community": 33,
       "norm_label": "nameof()"
     },
     {
@@ -3720,7 +3790,7 @@
       "source_location": "L216",
       "_origin": "ast",
       "id": "app_durak_engine_reducer_boutsettled",
-      "community": 0,
+      "community": 33,
       "norm_label": "boutsettled()"
     },
     {
@@ -3730,7 +3800,7 @@
       "source_location": "L225",
       "_origin": "ast",
       "id": "app_durak_engine_reducer_refill",
-      "community": 0,
+      "community": 33,
       "norm_label": "refill()"
     },
     {
@@ -3740,7 +3810,7 @@
       "source_location": "L243",
       "_origin": "ast",
       "id": "app_durak_engine_reducer_endbout",
-      "community": 0,
+      "community": 33,
       "norm_label": "endbout()"
     },
     {
@@ -3750,7 +3820,7 @@
       "source_location": "L314",
       "_origin": "ast",
       "id": "app_durak_engine_reducer_settle",
-      "community": 0,
+      "community": 33,
       "norm_label": "settle()"
     },
     {
@@ -3760,7 +3830,7 @@
       "source_location": "L322",
       "_origin": "ast",
       "id": "app_durak_engine_reducer_deal",
-      "community": 0,
+      "community": 33,
       "norm_label": "deal()"
     },
     {
@@ -3770,7 +3840,7 @@
       "source_location": "L381",
       "_origin": "ast",
       "id": "app_durak_engine_reducer_apply",
-      "community": 0,
+      "community": 33,
       "norm_label": "apply()"
     },
     {
@@ -3780,7 +3850,7 @@
       "source_location": "L615",
       "_origin": "ast",
       "id": "app_durak_engine_reducer_replay",
-      "community": 0,
+      "community": 33,
       "norm_label": "replay()"
     },
     {
@@ -3790,7 +3860,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_durak_engine_types",
-      "community": 0,
+      "community": 97,
       "norm_label": "types.ts"
     },
     {
@@ -3800,7 +3870,7 @@
       "source_location": "L4",
       "_origin": "ast",
       "id": "app_durak_engine_types_throwinrule",
-      "community": 0,
+      "community": 97,
       "norm_label": "throwinrule"
     },
     {
@@ -3810,7 +3880,7 @@
       "source_location": "L10",
       "_origin": "ast",
       "id": "app_durak_engine_types_attackcap",
-      "community": 0,
+      "community": 97,
       "norm_label": "attackcap"
     },
     {
@@ -3820,7 +3890,7 @@
       "source_location": "L12",
       "_origin": "ast",
       "id": "app_durak_engine_types_roomconfig",
-      "community": 0,
+      "community": 97,
       "norm_label": "roomconfig"
     },
     {
@@ -3830,7 +3900,7 @@
       "source_location": "L24",
       "_origin": "ast",
       "id": "app_durak_engine_types_default_config",
-      "community": 0,
+      "community": 97,
       "norm_label": "default_config"
     },
     {
@@ -3860,7 +3930,7 @@
       "source_location": "L52",
       "_origin": "ast",
       "id": "app_durak_engine_types_feedentry",
-      "community": 0,
+      "community": 97,
       "norm_label": "feedentry"
     },
     {
@@ -3870,7 +3940,7 @@
       "source_location": "L62",
       "_origin": "ast",
       "id": "app_durak_engine_types_phase",
-      "community": 0,
+      "community": 97,
       "norm_label": "phase"
     },
     {
@@ -3880,7 +3950,7 @@
       "source_location": "L64",
       "_origin": "ast",
       "id": "app_durak_engine_types_gamestate",
-      "community": 0,
+      "community": 100,
       "norm_label": "gamestate"
     },
     {
@@ -4060,7 +4130,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_durak_net_useroom",
-      "community": 0,
+      "community": 100,
       "norm_label": "useroom.ts"
     },
     {
@@ -4070,7 +4140,7 @@
       "source_location": "L8",
       "_origin": "ast",
       "id": "app_durak_net_useroom_roomstatus",
-      "community": 0,
+      "community": 100,
       "norm_label": "roomstatus"
     },
     {
@@ -4080,7 +4150,7 @@
       "source_location": "L10",
       "_origin": "ast",
       "id": "app_durak_net_useroom_room",
-      "community": 0,
+      "community": 100,
       "norm_label": "room"
     },
     {
@@ -4090,7 +4160,7 @@
       "source_location": "L38",
       "_origin": "ast",
       "id": "app_durak_net_useroom_polldelay",
-      "community": 0,
+      "community": 100,
       "norm_label": "polldelay()"
     },
     {
@@ -4100,7 +4170,7 @@
       "source_location": "L47",
       "_origin": "ast",
       "id": "app_durak_net_useroom_pollresponse",
-      "community": 0,
+      "community": 100,
       "norm_label": "pollresponse"
     },
     {
@@ -4110,7 +4180,7 @@
       "source_location": "L55",
       "_origin": "ast",
       "id": "app_durak_net_useroom_useroom",
-      "community": 0,
+      "community": 47,
       "norm_label": "useroom()"
     },
     {
@@ -4150,7 +4220,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_durak_room_code_roomclient",
-      "community": 0,
+      "community": 47,
       "norm_label": "roomclient.tsx"
     },
     {
@@ -4160,7 +4230,7 @@
       "source_location": "L30",
       "_origin": "ast",
       "id": "app_durak_room_code_roomclient_usetick",
-      "community": 0,
+      "community": 47,
       "norm_label": "usetick()"
     },
     {
@@ -4170,7 +4240,7 @@
       "source_location": "L40",
       "_origin": "ast",
       "id": "app_durak_room_code_roomclient_roomclient",
-      "community": 0,
+      "community": 47,
       "norm_label": "roomclient()"
     },
     {
@@ -4180,7 +4250,7 @@
       "source_location": "L461",
       "_origin": "ast",
       "id": "app_durak_room_code_roomclient_header",
-      "community": 0,
+      "community": 47,
       "norm_label": "header()"
     },
     {
@@ -4190,7 +4260,7 @@
       "source_location": "L505",
       "_origin": "ast",
       "id": "app_durak_room_code_roomclient_leavebutton",
-      "community": 0,
+      "community": 47,
       "norm_label": "leavebutton()"
     },
     {
@@ -4200,7 +4270,7 @@
       "source_location": "L527",
       "_origin": "ast",
       "id": "app_durak_room_code_roomclient_gameover",
-      "community": 0,
+      "community": 47,
       "norm_label": "gameover()"
     },
     {
@@ -4232,6 +4302,1246 @@
       "id": "app_durak_room_code_page_roompage",
       "community": 47,
       "norm_label": "roompage()"
+    },
+    {
+      "label": "Analyzer.tsx",
+      "file_type": "code",
+      "source_file": "app/gd/Analyzer.tsx",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "app_gd_analyzer",
+      "community": 96,
+      "norm_label": "analyzer.tsx"
+    },
+    {
+      "label": "Meta",
+      "file_type": "code",
+      "source_file": "app/gd/Analyzer.tsx",
+      "source_location": "L11",
+      "_origin": "ast",
+      "id": "app_gd_analyzer_meta",
+      "community": 96,
+      "norm_label": "meta"
+    },
+    {
+      "label": "GraphInfo",
+      "file_type": "code",
+      "source_file": "app/gd/Analyzer.tsx",
+      "source_location": "L21",
+      "_origin": "ast",
+      "id": "app_gd_analyzer_graphinfo",
+      "community": 96,
+      "norm_label": "graphinfo"
+    },
+    {
+      "label": "Progress",
+      "file_type": "code",
+      "source_file": "app/gd/Analyzer.tsx",
+      "source_location": "L32",
+      "_origin": "ast",
+      "id": "app_gd_analyzer_progress",
+      "community": 96,
+      "norm_label": "progress"
+    },
+    {
+      "label": "Phase",
+      "file_type": "code",
+      "source_file": "app/gd/Analyzer.tsx",
+      "source_location": "L40",
+      "_origin": "ast",
+      "id": "app_gd_analyzer_phase",
+      "community": 96,
+      "norm_label": "phase"
+    },
+    {
+      "label": "decodePasted()",
+      "file_type": "code",
+      "source_file": "app/gd/Analyzer.tsx",
+      "source_location": "L42",
+      "_origin": "ast",
+      "id": "app_gd_analyzer_decodepasted",
+      "community": 96,
+      "norm_label": "decodepasted()"
+    },
+    {
+      "label": "Analyzer()",
+      "file_type": "code",
+      "source_file": "app/gd/Analyzer.tsx",
+      "source_location": "L53",
+      "_origin": "ast",
+      "id": "app_gd_analyzer_analyzer",
+      "community": 96,
+      "norm_label": "analyzer()"
+    },
+    {
+      "label": "LevelView.tsx",
+      "file_type": "code",
+      "source_file": "app/gd/LevelView.tsx",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "app_gd_levelview",
+      "community": 36,
+      "norm_label": "levelview.tsx"
+    },
+    {
+      "label": "PathData",
+      "file_type": "code",
+      "source_file": "app/gd/LevelView.tsx",
+      "source_location": "L9",
+      "_origin": "ast",
+      "id": "app_gd_levelview_pathdata",
+      "community": 96,
+      "norm_label": "pathdata"
+    },
+    {
+      "label": "Ghost",
+      "file_type": "code",
+      "source_file": "app/gd/LevelView.tsx",
+      "source_location": "L16",
+      "_origin": "ast",
+      "id": "app_gd_levelview_ghost",
+      "community": 96,
+      "norm_label": "ghost"
+    },
+    {
+      "label": "Props",
+      "file_type": "code",
+      "source_file": "app/gd/LevelView.tsx",
+      "source_location": "L23",
+      "_origin": "ast",
+      "id": "app_gd_levelview_props",
+      "community": 36,
+      "norm_label": "props"
+    },
+    {
+      "label": "MODE_COLORS",
+      "file_type": "code",
+      "source_file": "app/gd/LevelView.tsx",
+      "source_location": "L34",
+      "_origin": "ast",
+      "id": "app_gd_levelview_mode_colors",
+      "community": 36,
+      "norm_label": "mode_colors"
+    },
+    {
+      "label": "MODE_LETTERS",
+      "file_type": "code",
+      "source_file": "app/gd/LevelView.tsx",
+      "source_location": "L35",
+      "_origin": "ast",
+      "id": "app_gd_levelview_mode_letters",
+      "community": 36,
+      "norm_label": "mode_letters"
+    },
+    {
+      "label": "ORB_COLORS",
+      "file_type": "code",
+      "source_file": "app/gd/LevelView.tsx",
+      "source_location": "L36",
+      "_origin": "ast",
+      "id": "app_gd_levelview_orb_colors",
+      "community": 36,
+      "norm_label": "orb_colors"
+    },
+    {
+      "label": "PAD_COLORS",
+      "file_type": "code",
+      "source_file": "app/gd/LevelView.tsx",
+      "source_location": "L47",
+      "_origin": "ast",
+      "id": "app_gd_levelview_pad_colors",
+      "community": 36,
+      "norm_label": "pad_colors"
+    },
+    {
+      "label": "SPEED_COLORS",
+      "file_type": "code",
+      "source_file": "app/gd/LevelView.tsx",
+      "source_location": "L54",
+      "_origin": "ast",
+      "id": "app_gd_levelview_speed_colors",
+      "community": 36,
+      "norm_label": "speed_colors"
+    },
+    {
+      "label": "lowerBound()",
+      "file_type": "code",
+      "source_file": "app/gd/LevelView.tsx",
+      "source_location": "L56",
+      "_origin": "ast",
+      "id": "app_gd_levelview_lowerbound",
+      "community": 36,
+      "norm_label": "lowerbound()"
+    },
+    {
+      "label": "LevelView()",
+      "file_type": "code",
+      "source_file": "app/gd/LevelView.tsx",
+      "source_location": "L67",
+      "_origin": "ast",
+      "id": "app_gd_levelview_levelview",
+      "community": 36,
+      "norm_label": "levelview()"
+    },
+    {
+      "label": "level.ts",
+      "file_type": "code",
+      "source_file": "app/gd/engine/level.ts",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "app_gd_engine_level",
+      "community": 36,
+      "norm_label": "level.ts"
+    },
+    {
+      "label": "Kind",
+      "file_type": "code",
+      "source_file": "app/gd/engine/level.ts",
+      "source_location": "L8",
+      "_origin": "ast",
+      "id": "app_gd_engine_level_kind",
+      "community": 36,
+      "norm_label": "kind"
+    },
+    {
+      "label": "Mode",
+      "file_type": "code",
+      "source_file": "app/gd/engine/level.ts",
+      "source_location": "L22",
+      "_origin": "ast",
+      "id": "app_gd_engine_level_mode",
+      "community": 99,
+      "norm_label": "mode"
+    },
+    {
+      "label": "MODE_NAMES",
+      "file_type": "code",
+      "source_file": "app/gd/engine/level.ts",
+      "source_location": "L33",
+      "_origin": "ast",
+      "id": "app_gd_engine_level_mode_names",
+      "community": 96,
+      "norm_label": "mode_names"
+    },
+    {
+      "label": "LevelObject",
+      "file_type": "code",
+      "source_file": "app/gd/engine/level.ts",
+      "source_location": "L35",
+      "_origin": "ast",
+      "id": "app_gd_engine_level_levelobject",
+      "community": 36,
+      "norm_label": "levelobject"
+    },
+    {
+      "label": "Level",
+      "file_type": "code",
+      "source_file": "app/gd/engine/level.ts",
+      "source_location": "L67",
+      "_origin": "ast",
+      "id": "app_gd_engine_level_level",
+      "community": 36,
+      "norm_label": "level"
+    },
+    {
+      "label": "MODE_PORTALS",
+      "file_type": "code",
+      "source_file": "app/gd/engine/level.ts",
+      "source_location": "L84",
+      "_origin": "ast",
+      "id": "app_gd_engine_level_mode_portals",
+      "community": 36,
+      "norm_label": "mode_portals"
+    },
+    {
+      "label": "GRAVITY_PORTALS",
+      "file_type": "code",
+      "source_file": "app/gd/engine/level.ts",
+      "source_location": "L95",
+      "_origin": "ast",
+      "id": "app_gd_engine_level_gravity_portals",
+      "community": 36,
+      "norm_label": "gravity_portals"
+    },
+    {
+      "label": "SIZE_PORTALS",
+      "file_type": "code",
+      "source_file": "app/gd/engine/level.ts",
+      "source_location": "L96",
+      "_origin": "ast",
+      "id": "app_gd_engine_level_size_portals",
+      "community": 36,
+      "norm_label": "size_portals"
+    },
+    {
+      "label": "SPEED_PORTALS",
+      "file_type": "code",
+      "source_file": "app/gd/engine/level.ts",
+      "source_location": "L97",
+      "_origin": "ast",
+      "id": "app_gd_engine_level_speed_portals",
+      "community": 36,
+      "norm_label": "speed_portals"
+    },
+    {
+      "label": "PadType",
+      "file_type": "code",
+      "source_file": "app/gd/engine/level.ts",
+      "source_location": "L99",
+      "_origin": "ast",
+      "id": "app_gd_engine_level_padtype",
+      "community": 36,
+      "norm_label": "padtype"
+    },
+    {
+      "label": "PADS",
+      "file_type": "code",
+      "source_file": "app/gd/engine/level.ts",
+      "source_location": "L106",
+      "_origin": "ast",
+      "id": "app_gd_engine_level_pads",
+      "community": 36,
+      "norm_label": "pads"
+    },
+    {
+      "label": "OrbType",
+      "file_type": "code",
+      "source_file": "app/gd/engine/level.ts",
+      "source_location": "L114",
+      "_origin": "ast",
+      "id": "app_gd_engine_level_orbtype",
+      "community": 36,
+      "norm_label": "orbtype"
+    },
+    {
+      "label": "ORBS",
+      "file_type": "code",
+      "source_file": "app/gd/engine/level.ts",
+      "source_location": "L125",
+      "_origin": "ast",
+      "id": "app_gd_engine_level_orbs",
+      "community": 36,
+      "norm_label": "orbs"
+    },
+    {
+      "label": "STATEFUL_TRIGGERS",
+      "file_type": "code",
+      "source_file": "app/gd/engine/level.ts",
+      "source_location": "L138",
+      "_origin": "ast",
+      "id": "app_gd_engine_level_stateful_triggers",
+      "community": 36,
+      "norm_label": "stateful_triggers"
+    },
+    {
+      "label": "ALL_TRIGGERS_LOW",
+      "file_type": "code",
+      "source_file": "app/gd/engine/level.ts",
+      "source_location": "L157",
+      "_origin": "ast",
+      "id": "app_gd_engine_level_all_triggers_low",
+      "community": 36,
+      "norm_label": "all_triggers_low"
+    },
+    {
+      "label": "EXTRA_BOXES",
+      "file_type": "code",
+      "source_file": "app/gd/engine/level.ts",
+      "source_location": "L164",
+      "_origin": "ast",
+      "id": "app_gd_engine_level_extra_boxes",
+      "community": 36,
+      "norm_label": "extra_boxes"
+    },
+    {
+      "label": "ROTATE_CORNER",
+      "file_type": "code",
+      "source_file": "app/gd/engine/level.ts",
+      "source_location": "L174",
+      "_origin": "ast",
+      "id": "app_gd_engine_level_rotate_corner",
+      "community": 36,
+      "norm_label": "rotate_corner"
+    },
+    {
+      "label": "num()",
+      "file_type": "code",
+      "source_file": "app/gd/engine/level.ts",
+      "source_location": "L176",
+      "_origin": "ast",
+      "id": "app_gd_engine_level_num",
+      "community": 36,
+      "norm_label": "num()"
+    },
+    {
+      "label": "parsePairs()",
+      "file_type": "code",
+      "source_file": "app/gd/engine/level.ts",
+      "source_location": "L182",
+      "_origin": "ast",
+      "id": "app_gd_engine_level_parsepairs",
+      "community": 36,
+      "norm_label": "parsepairs()"
+    },
+    {
+      "label": "parseLevel()",
+      "file_type": "code",
+      "source_file": "app/gd/engine/level.ts",
+      "source_location": "L189",
+      "_origin": "ast",
+      "id": "app_gd_engine_level_parselevel",
+      "community": 36,
+      "norm_label": "parselevel()"
+    },
+    {
+      "label": "objectTable.ts",
+      "file_type": "code",
+      "source_file": "app/gd/engine/objectTable.ts",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "app_gd_engine_objecttable",
+      "community": 36,
+      "norm_label": "objecttable.ts"
+    },
+    {
+      "label": "OBJECT_TABLE",
+      "file_type": "code",
+      "source_file": "app/gd/engine/objectTable.ts",
+      "source_location": "L4",
+      "_origin": "ast",
+      "id": "app_gd_engine_objecttable_object_table",
+      "community": 36,
+      "norm_label": "object_table"
+    },
+    {
+      "label": "physics.ts",
+      "file_type": "code",
+      "source_file": "app/gd/engine/physics.ts",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "app_gd_engine_physics",
+      "community": 46,
+      "norm_label": "physics.ts"
+    },
+    {
+      "label": "PLAYER_SPEED",
+      "file_type": "code",
+      "source_file": "app/gd/engine/physics.ts",
+      "source_location": "L20",
+      "_origin": "ast",
+      "id": "app_gd_engine_physics_player_speed",
+      "community": 46,
+      "norm_label": "player_speed"
+    },
+    {
+      "label": "X_VEL",
+      "file_type": "code",
+      "source_file": "app/gd/engine/physics.ts",
+      "source_location": "L21",
+      "_origin": "ast",
+      "id": "app_gd_engine_physics_x_vel",
+      "community": 46,
+      "norm_label": "x_vel"
+    },
+    {
+      "label": "JUMP",
+      "file_type": "code",
+      "source_file": "app/gd/engine/physics.ts",
+      "source_location": "L22",
+      "_origin": "ast",
+      "id": "app_gd_engine_physics_jump",
+      "community": 46,
+      "norm_label": "jump"
+    },
+    {
+      "label": "GRAVITY",
+      "file_type": "code",
+      "source_file": "app/gd/engine/physics.ts",
+      "source_location": "L23",
+      "_origin": "ast",
+      "id": "app_gd_engine_physics_gravity",
+      "community": 46,
+      "norm_label": "gravity"
+    },
+    {
+      "label": "SPEED_NAMES",
+      "file_type": "code",
+      "source_file": "app/gd/engine/physics.ts",
+      "source_location": "L24",
+      "_origin": "ast",
+      "id": "app_gd_engine_physics_speed_names",
+      "community": 46,
+      "norm_label": "speed_names"
+    },
+    {
+      "label": "dxPerTick()",
+      "file_type": "code",
+      "source_file": "app/gd/engine/physics.ts",
+      "source_location": "L26",
+      "_origin": "ast",
+      "id": "app_gd_engine_physics_dxpertick",
+      "community": 46,
+      "norm_label": "dxpertick()"
+    },
+    {
+      "label": "PState",
+      "file_type": "code",
+      "source_file": "app/gd/engine/physics.ts",
+      "source_location": "L30",
+      "_origin": "ast",
+      "id": "app_gd_engine_physics_pstate",
+      "community": 99,
+      "norm_label": "pstate"
+    },
+    {
+      "label": "WIN",
+      "file_type": "code",
+      "source_file": "app/gd/engine/physics.ts",
+      "source_location": "L59",
+      "_origin": "ast",
+      "id": "app_gd_engine_physics_win",
+      "community": 95,
+      "norm_label": "win"
+    },
+    {
+      "label": "StepResult",
+      "file_type": "code",
+      "source_file": "app/gd/engine/physics.ts",
+      "source_location": "L60",
+      "_origin": "ast",
+      "id": "app_gd_engine_physics_stepresult",
+      "community": 95,
+      "norm_label": "stepresult"
+    },
+    {
+      "label": "deathInfo",
+      "file_type": "code",
+      "source_file": "app/gd/engine/physics.ts",
+      "source_location": "L63",
+      "_origin": "ast",
+      "id": "app_gd_engine_physics_deathinfo",
+      "community": 95,
+      "norm_label": "deathinfo"
+    },
+    {
+      "label": "initialState()",
+      "file_type": "code",
+      "source_file": "app/gd/engine/physics.ts",
+      "source_location": "L65",
+      "_origin": "ast",
+      "id": "app_gd_engine_physics_initialstate",
+      "community": 95,
+      "norm_label": "initialstate()"
+    },
+    {
+      "label": "hitSize()",
+      "file_type": "code",
+      "source_file": "app/gd/engine/physics.ts",
+      "source_location": "L94",
+      "_origin": "ast",
+      "id": "app_gd_engine_physics_hitsize",
+      "community": 46,
+      "norm_label": "hitsize()"
+    },
+    {
+      "label": "half()",
+      "file_type": "code",
+      "source_file": "app/gd/engine/physics.ts",
+      "source_location": "L98",
+      "_origin": "ast",
+      "id": "app_gd_engine_physics_half",
+      "community": 46,
+      "norm_label": "half()"
+    },
+    {
+      "label": "isFlyer()",
+      "file_type": "code",
+      "source_file": "app/gd/engine/physics.ts",
+      "source_location": "L101",
+      "_origin": "ast",
+      "id": "app_gd_engine_physics_isflyer",
+      "community": 46,
+      "norm_label": "isflyer()"
+    },
+    {
+      "label": "setCorridor()",
+      "file_type": "code",
+      "source_file": "app/gd/engine/physics.ts",
+      "source_location": "L103",
+      "_origin": "ast",
+      "id": "app_gd_engine_physics_setcorridor",
+      "community": 46,
+      "norm_label": "setcorridor()"
+    },
+    {
+      "label": "ColumnIndex",
+      "file_type": "code",
+      "source_file": "app/gd/engine/physics.ts",
+      "source_location": "L119",
+      "_origin": "ast",
+      "id": "app_gd_engine_physics_columnindex",
+      "community": 46,
+      "norm_label": "columnindex"
+    },
+    {
+      "label": "colCache",
+      "file_type": "code",
+      "source_file": "app/gd/engine/physics.ts",
+      "source_location": "L123",
+      "_origin": "ast",
+      "id": "app_gd_engine_physics_colcache",
+      "community": 46,
+      "norm_label": "colcache"
+    },
+    {
+      "label": "scratch",
+      "file_type": "code",
+      "source_file": "app/gd/engine/physics.ts",
+      "source_location": "L150",
+      "_origin": "ast",
+      "id": "app_gd_engine_physics_scratch",
+      "community": 46,
+      "norm_label": "scratch"
+    },
+    {
+      "label": "nearby()",
+      "file_type": "code",
+      "source_file": "app/gd/engine/physics.ts",
+      "source_location": "L159",
+      "_origin": "ast",
+      "id": "app_gd_engine_physics_nearby",
+      "community": 46,
+      "norm_label": "nearby()"
+    },
+    {
+      "label": "orbCache",
+      "file_type": "code",
+      "source_file": "app/gd/engine/physics.ts",
+      "source_location": "L182",
+      "_origin": "ast",
+      "id": "app_gd_engine_physics_orbcache",
+      "community": 46,
+      "norm_label": "orbcache"
+    },
+    {
+      "label": "orbXs()",
+      "file_type": "code",
+      "source_file": "app/gd/engine/physics.ts",
+      "source_location": "L183",
+      "_origin": "ast",
+      "id": "app_gd_engine_physics_orbxs",
+      "community": 95,
+      "norm_label": "orbxs()"
+    },
+    {
+      "label": "canonicalize()",
+      "file_type": "code",
+      "source_file": "app/gd/engine/physics.ts",
+      "source_location": "L199",
+      "_origin": "ast",
+      "id": "app_gd_engine_physics_canonicalize",
+      "community": 95,
+      "norm_label": "canonicalize()"
+    },
+    {
+      "label": "touches()",
+      "file_type": "code",
+      "source_file": "app/gd/engine/physics.ts",
+      "source_location": "L219",
+      "_origin": "ast",
+      "id": "app_gd_engine_physics_touches",
+      "community": 46,
+      "norm_label": "touches()"
+    },
+    {
+      "label": "step()",
+      "file_type": "code",
+      "source_file": "app/gd/engine/physics.ts",
+      "source_location": "L247",
+      "_origin": "ast",
+      "id": "app_gd_engine_physics_step",
+      "community": 46,
+      "norm_label": "step()"
+    },
+    {
+      "label": "clampFall()",
+      "file_type": "code",
+      "source_file": "app/gd/engine/physics.ts",
+      "source_location": "L283",
+      "_origin": "ast",
+      "id": "app_gd_engine_physics_clampfall",
+      "community": 46,
+      "norm_label": "clampfall()"
+    },
+    {
+      "label": "clampFly()",
+      "file_type": "code",
+      "source_file": "app/gd/engine/physics.ts",
+      "source_location": "L289",
+      "_origin": "ast",
+      "id": "app_gd_engine_physics_clampfly",
+      "community": 46,
+      "norm_label": "clampfly()"
+    },
+    {
+      "label": "modePhysics()",
+      "file_type": "code",
+      "source_file": "app/gd/engine/physics.ts",
+      "source_location": "L308",
+      "_origin": "ast",
+      "id": "app_gd_engine_physics_modephysics",
+      "community": 46,
+      "norm_label": "modephysics()"
+    },
+    {
+      "label": "spiderTeleport()",
+      "file_type": "code",
+      "source_file": "app/gd/engine/physics.ts",
+      "source_location": "L398",
+      "_origin": "ast",
+      "id": "app_gd_engine_physics_spiderteleport",
+      "community": 46,
+      "norm_label": "spiderteleport()"
+    },
+    {
+      "label": "dashAngleFor()",
+      "file_type": "code",
+      "source_file": "app/gd/engine/physics.ts",
+      "source_location": "L418",
+      "_origin": "ast",
+      "id": "app_gd_engine_physics_dashanglefor",
+      "community": 46,
+      "norm_label": "dashanglefor()"
+    },
+    {
+      "label": "tryOrbs()",
+      "file_type": "code",
+      "source_file": "app/gd/engine/physics.ts",
+      "source_location": "L427",
+      "_origin": "ast",
+      "id": "app_gd_engine_physics_tryorbs",
+      "community": 46,
+      "norm_label": "tryorbs()"
+    },
+    {
+      "label": "applyOrb()",
+      "file_type": "code",
+      "source_file": "app/gd/engine/physics.ts",
+      "source_location": "L443",
+      "_origin": "ast",
+      "id": "app_gd_engine_physics_applyorb",
+      "community": 46,
+      "norm_label": "applyorb()"
+    },
+    {
+      "label": "portalsAndPads()",
+      "file_type": "code",
+      "source_file": "app/gd/engine/physics.ts",
+      "source_location": "L501",
+      "_origin": "ast",
+      "id": "app_gd_engine_physics_portalsandpads",
+      "community": 46,
+      "norm_label": "portalsandpads()"
+    },
+    {
+      "label": "applyPad()",
+      "file_type": "code",
+      "source_file": "app/gd/engine/physics.ts",
+      "source_location": "L554",
+      "_origin": "ast",
+      "id": "app_gd_engine_physics_applypad",
+      "community": 46,
+      "norm_label": "applypad()"
+    },
+    {
+      "label": "collide()",
+      "file_type": "code",
+      "source_file": "app/gd/engine/physics.ts",
+      "source_location": "L607",
+      "_origin": "ast",
+      "id": "app_gd_engine_physics_collide",
+      "community": 46,
+      "norm_label": "collide()"
+    },
+    {
+      "label": "search.ts",
+      "file_type": "code",
+      "source_file": "app/gd/engine/search.ts",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "app_gd_engine_search",
+      "community": 95,
+      "norm_label": "search.ts"
+    },
+    {
+      "label": "repOf()",
+      "file_type": "code",
+      "source_file": "app/gd/engine/search.ts",
+      "source_location": "L27",
+      "_origin": "ast",
+      "id": "app_gd_engine_search_repof",
+      "community": 95,
+      "norm_label": "repof()"
+    },
+    {
+      "label": "SearchOptions",
+      "file_type": "code",
+      "source_file": "app/gd/engine/search.ts",
+      "source_location": "L29",
+      "_origin": "ast",
+      "id": "app_gd_engine_search_searchoptions",
+      "community": 95,
+      "norm_label": "searchoptions"
+    },
+    {
+      "label": "DEFAULT_OPTIONS",
+      "file_type": "code",
+      "source_file": "app/gd/engine/search.ts",
+      "source_location": "L35",
+      "_origin": "ast",
+      "id": "app_gd_engine_search_default_options",
+      "community": 95,
+      "norm_label": "default_options"
+    },
+    {
+      "label": "THOROUGH_OPTIONS",
+      "file_type": "code",
+      "source_file": "app/gd/engine/search.ts",
+      "source_location": "L42",
+      "_origin": "ast",
+      "id": "app_gd_engine_search_thorough_options",
+      "community": 95,
+      "norm_label": "thorough_options"
+    },
+    {
+      "label": "Progress",
+      "file_type": "code",
+      "source_file": "app/gd/engine/search.ts",
+      "source_location": "L48",
+      "_origin": "ast",
+      "id": "app_gd_engine_search_progress",
+      "community": 95,
+      "norm_label": "progress"
+    },
+    {
+      "label": "Grow",
+      "file_type": "code",
+      "source_file": "app/gd/engine/search.ts",
+      "source_location": "L56",
+      "_origin": "ast",
+      "id": "app_gd_engine_search_grow",
+      "community": 95,
+      "norm_label": "grow"
+    },
+    {
+      "label": ".constructor()",
+      "file_type": "code",
+      "source_file": "app/gd/engine/search.ts",
+      "source_location": "L58",
+      "_origin": "ast",
+      "id": "app_gd_engine_search_grow_constructor",
+      "community": 95,
+      "norm_label": ".constructor()"
+    },
+    {
+      "label": ".ensure()",
+      "file_type": "code",
+      "source_file": "app/gd/engine/search.ts",
+      "source_location": "L64",
+      "_origin": "ast",
+      "id": "app_gd_engine_search_grow_ensure",
+      "community": 95,
+      "norm_label": ".ensure()"
+    },
+    {
+      "label": "packInfo()",
+      "file_type": "code",
+      "source_file": "app/gd/engine/search.ts",
+      "source_location": "L75",
+      "_origin": "ast",
+      "id": "app_gd_engine_search_packinfo",
+      "community": 95,
+      "norm_label": "packinfo()"
+    },
+    {
+      "label": "Graph",
+      "file_type": "code",
+      "source_file": "app/gd/engine/search.ts",
+      "source_location": "L79",
+      "_origin": "ast",
+      "id": "app_gd_engine_search_graph",
+      "community": 36,
+      "norm_label": "graph"
+    },
+    {
+      "label": "flagsA()",
+      "file_type": "code",
+      "source_file": "app/gd/engine/search.ts",
+      "source_location": "L100",
+      "_origin": "ast",
+      "id": "app_gd_engine_search_flagsa",
+      "community": 99,
+      "norm_label": "flagsa()"
+    },
+    {
+      "label": "flagsB()",
+      "file_type": "code",
+      "source_file": "app/gd/engine/search.ts",
+      "source_location": "L117",
+      "_origin": "ast",
+      "id": "app_gd_engine_search_flagsb",
+      "community": 99,
+      "norm_label": "flagsb()"
+    },
+    {
+      "label": "StateMap",
+      "file_type": "code",
+      "source_file": "app/gd/engine/search.ts",
+      "source_location": "L125",
+      "_origin": "ast",
+      "id": "app_gd_engine_search_statemap",
+      "community": 99,
+      "norm_label": "statemap"
+    },
+    {
+      "label": ".constructor()",
+      "file_type": "code",
+      "source_file": "app/gd/engine/search.ts",
+      "source_location": "L132",
+      "_origin": "ast",
+      "id": "app_gd_engine_search_statemap_constructor",
+      "community": 99,
+      "norm_label": ".constructor()"
+    },
+    {
+      "label": ".clear()",
+      "file_type": "code",
+      "source_file": "app/gd/engine/search.ts",
+      "source_location": "L139",
+      "_origin": "ast",
+      "id": "app_gd_engine_search_statemap_clear",
+      "community": 99,
+      "norm_label": ".clear()"
+    },
+    {
+      "label": ".grow()",
+      "file_type": "code",
+      "source_file": "app/gd/engine/search.ts",
+      "source_location": "L143",
+      "_origin": "ast",
+      "id": "app_gd_engine_search_statemap_grow",
+      "community": 99,
+      "norm_label": ".grow()"
+    },
+    {
+      "label": ".put()",
+      "file_type": "code",
+      "source_file": "app/gd/engine/search.ts",
+      "source_location": "L160",
+      "_origin": "ast",
+      "id": "app_gd_engine_search_statemap_put",
+      "community": 99,
+      "norm_label": ".put()"
+    },
+    {
+      "label": ".get()",
+      "file_type": "code",
+      "source_file": "app/gd/engine/search.ts",
+      "source_location": "L188",
+      "_origin": "ast",
+      "id": "app_gd_engine_search_statemap_get",
+      "community": 99,
+      "norm_label": ".get()"
+    },
+    {
+      "label": ".add()",
+      "file_type": "code",
+      "source_file": "app/gd/engine/search.ts",
+      "source_location": "L192",
+      "_origin": "ast",
+      "id": "app_gd_engine_search_statemap_add",
+      "community": 99,
+      "norm_label": ".add()"
+    },
+    {
+      "label": "explore()",
+      "file_type": "code",
+      "source_file": "app/gd/engine/search.ts",
+      "source_location": "L202",
+      "_origin": "ast",
+      "id": "app_gd_engine_search_explore",
+      "community": 95,
+      "norm_label": "explore()"
+    },
+    {
+      "label": "ClickEvent",
+      "file_type": "code",
+      "source_file": "app/gd/engine/search.ts",
+      "source_location": "L415",
+      "_origin": "ast",
+      "id": "app_gd_engine_search_clickevent",
+      "community": 96,
+      "norm_label": "clickevent"
+    },
+    {
+      "label": "Path",
+      "file_type": "code",
+      "source_file": "app/gd/engine/search.ts",
+      "source_location": "L432",
+      "_origin": "ast",
+      "id": "app_gd_engine_search_path",
+      "community": 95,
+      "norm_label": "path"
+    },
+    {
+      "label": "childOf()",
+      "file_type": "code",
+      "source_file": "app/gd/engine/search.ts",
+      "source_location": "L442",
+      "_origin": "ast",
+      "id": "app_gd_engine_search_childof",
+      "community": 95,
+      "norm_label": "childof()"
+    },
+    {
+      "label": "ok()",
+      "file_type": "code",
+      "source_file": "app/gd/engine/search.ts",
+      "source_location": "L443",
+      "_origin": "ast",
+      "id": "app_gd_engine_search_ok",
+      "community": 95,
+      "norm_label": "ok()"
+    },
+    {
+      "label": "tapMode()",
+      "file_type": "code",
+      "source_file": "app/gd/engine/search.ts",
+      "source_location": "L446",
+      "_origin": "ast",
+      "id": "app_gd_engine_search_tapmode",
+      "community": 95,
+      "norm_label": "tapmode()"
+    },
+    {
+      "label": "okLoose()",
+      "file_type": "code",
+      "source_file": "app/gd/engine/search.ts",
+      "source_location": "L449",
+      "_origin": "ast",
+      "id": "app_gd_engine_search_okloose",
+      "community": 95,
+      "norm_label": "okloose()"
+    },
+    {
+      "label": "exactStep()",
+      "file_type": "code",
+      "source_file": "app/gd/engine/search.ts",
+      "source_location": "L452",
+      "_origin": "ast",
+      "id": "app_gd_engine_search_exactstep",
+      "community": 95,
+      "norm_label": "exactstep()"
+    },
+    {
+      "label": "analyse()",
+      "file_type": "code",
+      "source_file": "app/gd/engine/search.ts",
+      "source_location": "L465",
+      "_origin": "ast",
+      "id": "app_gd_engine_search_analyse",
+      "community": 95,
+      "norm_label": "analyse()"
+    },
+    {
+      "label": "refineWindows()",
+      "file_type": "code",
+      "source_file": "app/gd/engine/search.ts",
+      "source_location": "L733",
+      "_origin": "ast",
+      "id": "app_gd_engine_search_refinewindows",
+      "community": 95,
+      "norm_label": "refinewindows()"
+    },
+    {
+      "label": "variant()",
+      "file_type": "code",
+      "source_file": "app/gd/engine/search.ts",
+      "source_location": "L796",
+      "_origin": "ast",
+      "id": "app_gd_engine_search_variant",
+      "community": 95,
+      "norm_label": "variant()"
+    },
+    {
+      "label": "stats.ts",
+      "file_type": "code",
+      "source_file": "app/gd/engine/stats.ts",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "app_gd_engine_stats",
+      "community": 96,
+      "norm_label": "stats.ts"
+    },
+    {
+      "label": "Rating",
+      "file_type": "code",
+      "source_file": "app/gd/engine/stats.ts",
+      "source_location": "L6",
+      "_origin": "ast",
+      "id": "app_gd_engine_stats_rating",
+      "community": 96,
+      "norm_label": "rating"
+    },
+    {
+      "label": "RATINGS",
+      "file_type": "code",
+      "source_file": "app/gd/engine/stats.ts",
+      "source_location": "L13",
+      "_origin": "ast",
+      "id": "app_gd_engine_stats_ratings",
+      "community": 96,
+      "norm_label": "ratings"
+    },
+    {
+      "label": "rate()",
+      "file_type": "code",
+      "source_file": "app/gd/engine/stats.ts",
+      "source_location": "L21",
+      "_origin": "ast",
+      "id": "app_gd_engine_stats_rate",
+      "community": 96,
+      "norm_label": "rate()"
+    },
+    {
+      "label": "phi()",
+      "file_type": "code",
+      "source_file": "app/gd/engine/stats.ts",
+      "source_location": "L26",
+      "_origin": "ast",
+      "id": "app_gd_engine_stats_phi",
+      "community": 96,
+      "norm_label": "phi()"
+    },
+    {
+      "label": "hitChance()",
+      "file_type": "code",
+      "source_file": "app/gd/engine/stats.ts",
+      "source_location": "L40",
+      "_origin": "ast",
+      "id": "app_gd_engine_stats_hitchance",
+      "community": 96,
+      "norm_label": "hitchance()"
+    },
+    {
+      "label": "Summary",
+      "file_type": "code",
+      "source_file": "app/gd/engine/stats.ts",
+      "source_location": "L46",
+      "_origin": "ast",
+      "id": "app_gd_engine_stats_summary",
+      "community": 96,
+      "norm_label": "summary"
+    },
+    {
+      "label": "summarise()",
+      "file_type": "code",
+      "source_file": "app/gd/engine/stats.ts",
+      "source_location": "L60",
+      "_origin": "ast",
+      "id": "app_gd_engine_stats_summarise",
+      "community": 96,
+      "norm_label": "summarise()"
+    },
+    {
+      "label": "passChance()",
+      "file_type": "code",
+      "source_file": "app/gd/engine/stats.ts",
+      "source_location": "L94",
+      "_origin": "ast",
+      "id": "app_gd_engine_stats_passchance",
+      "community": 96,
+      "norm_label": "passchance()"
+    },
+    {
+      "label": "fmtMs()",
+      "file_type": "code",
+      "source_file": "app/gd/engine/stats.ts",
+      "source_location": "L100",
+      "_origin": "ast",
+      "id": "app_gd_engine_stats_fmtms",
+      "community": 96,
+      "norm_label": "fmtms()"
+    },
+    {
+      "label": "fmtTime()",
+      "file_type": "code",
+      "source_file": "app/gd/engine/stats.ts",
+      "source_location": "L105",
+      "_origin": "ast",
+      "id": "app_gd_engine_stats_fmttime",
+      "community": 96,
+      "norm_label": "fmttime()"
+    },
+    {
+      "label": "worker.ts",
+      "file_type": "code",
+      "source_file": "app/gd/engine/worker.ts",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "app_gd_engine_worker",
+      "community": 95,
+      "norm_label": "worker.ts"
+    },
+    {
+      "label": "ctx",
+      "file_type": "code",
+      "source_file": "app/gd/engine/worker.ts",
+      "source_location": "L16",
+      "_origin": "ast",
+      "id": "app_gd_engine_worker_ctx",
+      "community": 95,
+      "norm_label": "ctx"
+    },
+    {
+      "label": "page.tsx",
+      "file_type": "code",
+      "source_file": "app/gd/page.tsx",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "app_gd_page",
+      "community": 96,
+      "norm_label": "page.tsx"
+    },
+    {
+      "label": "display",
+      "file_type": "code",
+      "source_file": "app/gd/page.tsx",
+      "source_location": "L5",
+      "_origin": "ast",
+      "id": "app_gd_page_display",
+      "community": 96,
+      "norm_label": "display"
+    },
+    {
+      "label": "metadata",
+      "file_type": "code",
+      "source_file": "app/gd/page.tsx",
+      "source_location": "L11",
+      "_origin": "ast",
+      "id": "app_gd_page_metadata",
+      "community": 96,
+      "norm_label": "metadata"
+    },
+    {
+      "label": "GdPage()",
+      "file_type": "code",
+      "source_file": "app/gd/page.tsx",
+      "source_location": "L17",
+      "_origin": "ast",
+      "id": "app_gd_page_gdpage",
+      "community": 96,
+      "norm_label": "gdpage()"
     },
     {
       "label": "layout.tsx",
@@ -5260,7 +6570,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "lib_durak_validate",
-      "community": 0,
+      "community": 97,
       "norm_label": "validate.ts"
     },
     {
@@ -5270,7 +6580,7 @@
       "source_location": "L20",
       "_origin": "ast",
       "id": "lib_durak_validate_deck_sizes",
-      "community": 0,
+      "community": 97,
       "norm_label": "deck_sizes"
     },
     {
@@ -5280,7 +6590,7 @@
       "source_location": "L21",
       "_origin": "ast",
       "id": "lib_durak_validate_throw_in",
-      "community": 0,
+      "community": 97,
       "norm_label": "throw_in"
     },
     {
@@ -5290,7 +6600,7 @@
       "source_location": "L22",
       "_origin": "ast",
       "id": "lib_durak_validate_attack_caps",
-      "community": 0,
+      "community": 97,
       "norm_label": "attack_caps"
     },
     {
@@ -5300,7 +6610,7 @@
       "source_location": "L23",
       "_origin": "ast",
       "id": "lib_durak_validate_move_seconds",
-      "community": 0,
+      "community": 97,
       "norm_label": "move_seconds"
     },
     {
@@ -5310,7 +6620,7 @@
       "source_location": "L28",
       "_origin": "ast",
       "id": "lib_durak_validate_obj",
-      "community": 0,
+      "community": 97,
       "norm_label": "obj"
     },
     {
@@ -5320,7 +6630,7 @@
       "source_location": "L30",
       "_origin": "ast",
       "id": "lib_durak_validate_str",
-      "community": 0,
+      "community": 97,
       "norm_label": "str()"
     },
     {
@@ -5370,7 +6680,7 @@
       "source_location": "L111",
       "_origin": "ast",
       "id": "lib_durak_validate_issuit",
-      "community": 0,
+      "community": 97,
       "norm_label": "issuit()"
     },
     {
@@ -6554,13 +7864,55 @@
       "norm_label": "main()"
     },
     {
+      "label": "deploy.sh",
+      "file_type": "code",
+      "source_file": "scripts/deploy.sh",
+      "source_location": "L1",
+      "metadata": {
+        "language": "bash",
+        "kind": "file"
+      },
+      "_origin": "ast",
+      "id": "scripts_deploy",
+      "community": 103,
+      "norm_label": "deploy.sh"
+    },
+    {
+      "label": "deploy.sh script",
+      "file_type": "code",
+      "source_file": "scripts/deploy.sh",
+      "source_location": "L1",
+      "metadata": {
+        "language": "bash",
+        "kind": "bash_entrypoint"
+      },
+      "_origin": "ast",
+      "id": "scripts_deploy_sh__entry",
+      "community": 103,
+      "norm_label": "deploy.sh script"
+    },
+    {
+      "label": "say()",
+      "file_type": "code",
+      "source_file": "scripts/deploy.sh",
+      "source_location": "L24",
+      "metadata": {
+        "language": "bash",
+        "kind": "bash_function"
+      },
+      "_origin": "ast",
+      "id": "scripts_deploy_say",
+      "community": 103,
+      "norm_label": "say()"
+    },
+    {
       "label": "durak-fuzz.ts",
       "file_type": "code",
       "source_file": "scripts/durak-fuzz.ts",
       "source_location": "L1",
       "_origin": "ast",
       "id": "scripts_durak_fuzz",
-      "community": 0,
+      "community": 33,
       "norm_label": "durak-fuzz.ts"
     },
     {
@@ -6570,7 +7922,7 @@
       "source_location": "L28",
       "_origin": "ast",
       "id": "scripts_durak_fuzz_pick",
-      "community": 0,
+      "community": 33,
       "norm_label": "pick()"
     },
     {
@@ -6580,7 +7932,7 @@
       "source_location": "L33",
       "_origin": "ast",
       "id": "scripts_durak_fuzz_legalmoves",
-      "community": 0,
+      "community": 33,
       "norm_label": "legalmoves()"
     },
     {
@@ -6590,7 +7942,7 @@
       "source_location": "L51",
       "_origin": "ast",
       "id": "scripts_durak_fuzz_totalcards",
-      "community": 0,
+      "community": 33,
       "norm_label": "totalcards()"
     },
     {
@@ -6600,7 +7952,7 @@
       "source_location": "L57",
       "_origin": "ast",
       "id": "scripts_durak_fuzz_rungame",
-      "community": 0,
+      "community": 33,
       "norm_label": "rungame()"
     },
     {
@@ -6610,8 +7962,98 @@
       "source_location": "L97",
       "_origin": "ast",
       "id": "scripts_durak_fuzz_games",
-      "community": 0,
+      "community": 33,
       "norm_label": "games"
+    },
+    {
+      "label": "build_object_table.js",
+      "file_type": "code",
+      "source_file": "scripts/gd/build_object_table.js",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "scripts_gd_build_object_table",
+      "community": 101,
+      "norm_label": "build_object_table.js"
+    },
+    {
+      "label": "fs",
+      "file_type": "code",
+      "source_file": "scripts/gd/build_object_table.js",
+      "source_location": "L6",
+      "_origin": "ast",
+      "id": "scripts_gd_build_object_table_fs",
+      "community": 101,
+      "norm_label": "fs"
+    },
+    {
+      "label": "path",
+      "file_type": "code",
+      "source_file": "scripts/gd/build_object_table.js",
+      "source_location": "L7",
+      "_origin": "ast",
+      "id": "scripts_gd_build_object_table_path",
+      "community": 101,
+      "norm_label": "path"
+    },
+    {
+      "label": "[gdPath, ogPath]",
+      "file_type": "code",
+      "source_file": "scripts/gd/build_object_table.js",
+      "source_location": "L8",
+      "_origin": "ast",
+      "id": "scripts_gd_build_object_table_gdpath_ogpath",
+      "community": 101,
+      "norm_label": "[gdpath, ogpath]"
+    },
+    {
+      "label": "gd",
+      "file_type": "code",
+      "source_file": "scripts/gd/build_object_table.js",
+      "source_location": "L13",
+      "_origin": "ast",
+      "id": "scripts_gd_build_object_table_gd",
+      "community": 101,
+      "norm_label": "gd"
+    },
+    {
+      "label": "og",
+      "file_type": "code",
+      "source_file": "scripts/gd/build_object_table.js",
+      "source_location": "L14",
+      "_origin": "ast",
+      "id": "scripts_gd_build_object_table_og",
+      "community": 101,
+      "norm_label": "og"
+    },
+    {
+      "label": "rows",
+      "file_type": "code",
+      "source_file": "scripts/gd/build_object_table.js",
+      "source_location": "L17",
+      "_origin": "ast",
+      "id": "scripts_gd_build_object_table_rows",
+      "community": 101,
+      "norm_label": "rows"
+    },
+    {
+      "label": "r()",
+      "file_type": "code",
+      "source_file": "scripts/gd/build_object_table.js",
+      "source_location": "L18",
+      "_origin": "ast",
+      "id": "scripts_gd_build_object_table_r",
+      "community": 96,
+      "norm_label": "r()"
+    },
+    {
+      "label": "counts",
+      "file_type": "code",
+      "source_file": "scripts/gd/build_object_table.js",
+      "source_location": "L38",
+      "_origin": "ast",
+      "id": "scripts_gd_build_object_table_counts",
+      "community": 101,
+      "norm_label": "counts"
     },
     {
       "label": "encode-index.ts",
@@ -8694,10 +10136,20 @@
       "norm_label": "open durak \u2014 `/durak`"
     },
     {
-      "label": "Development",
+      "label": "Frame Window \u2014 `/gd`",
       "file_type": "document",
       "source_file": "README.md",
       "source_location": "L60",
+      "_origin": "ast",
+      "id": "readme_frame_window_gd",
+      "community": 3,
+      "norm_label": "frame window \u2014 `/gd`"
+    },
+    {
+      "label": "Development",
+      "file_type": "document",
+      "source_file": "README.md",
+      "source_location": "L72",
       "_origin": "ast",
       "id": "readme_development",
       "community": 3,
@@ -8707,7 +10159,7 @@
       "label": "Durak multiplayer storage",
       "file_type": "document",
       "source_file": "README.md",
-      "source_location": "L62",
+      "source_location": "L74",
       "_origin": "ast",
       "id": "readme_durak_multiplayer_storage",
       "community": 3,
@@ -8717,7 +10169,7 @@
       "label": "Testing the Durak rules engine",
       "file_type": "document",
       "source_file": "README.md",
-      "source_location": "L77",
+      "source_location": "L89",
       "_origin": "ast",
       "id": "readme_testing_the_durak_rules_engine",
       "community": 3,
@@ -8727,7 +10179,7 @@
       "label": "Rebuilding the contest problem index",
       "file_type": "document",
       "source_file": "README.md",
-      "source_location": "L85",
+      "source_location": "L97",
       "_origin": "ast",
       "id": "readme_rebuilding_the_contest_problem_index",
       "community": 3,
@@ -8737,7 +10189,7 @@
       "label": "Repository layout",
       "file_type": "document",
       "source_file": "README.md",
-      "source_location": "L93",
+      "source_location": "L105",
       "_origin": "ast",
       "id": "readme_repository_layout",
       "community": 3,
@@ -8747,7 +10199,7 @@
       "label": "Credits",
       "file_type": "document",
       "source_file": "README.md",
-      "source_location": "L108",
+      "source_location": "L122",
       "_origin": "ast",
       "id": "readme_credits",
       "community": 3,
@@ -12243,6 +13695,88 @@
       "target": "lib_durak_validate_playerid"
     },
     {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/api/gd/level/[id]/route.ts",
+      "source_location": "L31",
+      "weight": 1.0,
+      "source": "app_api_gd_level_id_route",
+      "target": "app_api_gd_level_id_route_decodelevelstring",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/api/gd/level/[id]/route.ts",
+      "source_location": "L22",
+      "weight": 1.0,
+      "source": "app_api_gd_level_id_route",
+      "target": "app_api_gd_level_id_route_demon",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/api/gd/level/[id]/route.ts",
+      "source_location": "L14",
+      "weight": 1.0,
+      "source": "app_api_gd_level_id_route",
+      "target": "app_api_gd_level_id_route_difficulty",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/api/gd/level/[id]/route.ts",
+      "source_location": "L52",
+      "weight": 1.0,
+      "source": "app_api_gd_level_id_route",
+      "target": "app_api_gd_level_id_route_get",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/api/gd/level/[id]/route.ts",
+      "source_location": "L29",
+      "weight": 1.0,
+      "source": "app_api_gd_level_id_route",
+      "target": "app_api_gd_level_id_route_length",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/api/gd/level/[id]/route.ts",
+      "source_location": "L44",
+      "weight": 1.0,
+      "source": "app_api_gd_level_id_route",
+      "target": "app_api_gd_level_id_route_parseresponse",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "app/api/gd/level/[id]/route.ts",
+      "source_location": "L88",
+      "weight": 1.0,
+      "source": "app_api_gd_level_id_route_get",
+      "target": "app_api_gd_level_id_route_decodelevelstring",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "app/api/gd/level/[id]/route.ts",
+      "source_location": "L85",
+      "weight": 1.0,
+      "source": "app_api_gd_level_id_route_get",
+      "target": "app_api_gd_level_id_route_parseresponse",
+      "confidence_score": 1.0
+    },
+    {
       "relation": "imports_from",
       "context": "import",
       "confidence": "EXTRACTED",
@@ -13978,6 +15512,17 @@
       "source": "app_contests_lib_hf_fetchrow",
       "target": "app_contests_lib_hf_sleep",
       "confidence_score": 1.0
+    },
+    {
+      "relation": "indirect_call",
+      "context": "argument",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "app/contests/lib/hf.ts",
+      "source_location": "L39",
+      "weight": 1.0,
+      "source": "app_contests_lib_hf_sleep",
+      "target": "scripts_gd_build_object_table_r"
     },
     {
       "relation": "calls",
@@ -15831,6 +17376,17 @@
       "source": "app_contests_run_contestrunner_contestrunner",
       "target": "app_contests_run_contestrunner_usecontestclock",
       "confidence_score": 1.0
+    },
+    {
+      "relation": "indirect_call",
+      "context": "argument",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "app/contests/run/ContestRunner.tsx",
+      "source_location": "L45",
+      "weight": 1.0,
+      "source": "app_contests_run_contestrunner_usecontestclock",
+      "target": "scripts_gd_build_object_table_r"
     },
     {
       "relation": "contains",
@@ -20793,6 +22349,2839 @@
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
+      "source_file": "app/gd/Analyzer.tsx",
+      "source_location": "L53",
+      "weight": 1.0,
+      "source": "app_gd_analyzer",
+      "target": "app_gd_analyzer_analyzer",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/Analyzer.tsx",
+      "source_location": "L42",
+      "weight": 1.0,
+      "source": "app_gd_analyzer",
+      "target": "app_gd_analyzer_decodepasted",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/Analyzer.tsx",
+      "source_location": "L21",
+      "weight": 1.0,
+      "source": "app_gd_analyzer",
+      "target": "app_gd_analyzer_graphinfo",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/Analyzer.tsx",
+      "source_location": "L11",
+      "weight": 1.0,
+      "source": "app_gd_analyzer",
+      "target": "app_gd_analyzer_meta",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/Analyzer.tsx",
+      "source_location": "L40",
+      "weight": 1.0,
+      "source": "app_gd_analyzer",
+      "target": "app_gd_analyzer_phase",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/Analyzer.tsx",
+      "source_location": "L32",
+      "weight": 1.0,
+      "source": "app_gd_analyzer",
+      "target": "app_gd_analyzer_progress",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/Analyzer.tsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "source": "app_gd_analyzer",
+      "target": "app_gd_engine_level",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/Analyzer.tsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "source": "app_gd_analyzer",
+      "target": "app_gd_engine_level_level",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/Analyzer.tsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "source": "app_gd_analyzer",
+      "target": "app_gd_engine_level_mode_names",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/Analyzer.tsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "source": "app_gd_analyzer",
+      "target": "app_gd_engine_level_parselevel",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/Analyzer.tsx",
+      "source_location": "L6",
+      "weight": 1.0,
+      "source": "app_gd_analyzer",
+      "target": "app_gd_engine_search",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/Analyzer.tsx",
+      "source_location": "L6",
+      "weight": 1.0,
+      "source": "app_gd_analyzer",
+      "target": "app_gd_engine_search_clickevent",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/Analyzer.tsx",
+      "source_location": "L7",
+      "weight": 1.0,
+      "source": "app_gd_analyzer",
+      "target": "app_gd_engine_stats",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/Analyzer.tsx",
+      "source_location": "L7",
+      "weight": 1.0,
+      "source": "app_gd_analyzer",
+      "target": "app_gd_engine_stats_fmtms",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/Analyzer.tsx",
+      "source_location": "L7",
+      "weight": 1.0,
+      "source": "app_gd_analyzer",
+      "target": "app_gd_engine_stats_fmttime",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/Analyzer.tsx",
+      "source_location": "L7",
+      "weight": 1.0,
+      "source": "app_gd_analyzer",
+      "target": "app_gd_engine_stats_hitchance",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/Analyzer.tsx",
+      "source_location": "L7",
+      "weight": 1.0,
+      "source": "app_gd_analyzer",
+      "target": "app_gd_engine_stats_passchance",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/Analyzer.tsx",
+      "source_location": "L7",
+      "weight": 1.0,
+      "source": "app_gd_analyzer",
+      "target": "app_gd_engine_stats_rate",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/Analyzer.tsx",
+      "source_location": "L7",
+      "weight": 1.0,
+      "source": "app_gd_analyzer",
+      "target": "app_gd_engine_stats_ratings",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/Analyzer.tsx",
+      "source_location": "L7",
+      "weight": 1.0,
+      "source": "app_gd_analyzer",
+      "target": "app_gd_engine_stats_summarise",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/Analyzer.tsx",
+      "source_location": "L8",
+      "weight": 1.0,
+      "source": "app_gd_analyzer",
+      "target": "app_gd_levelview",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/Analyzer.tsx",
+      "source_location": "L8",
+      "weight": 1.0,
+      "source": "app_gd_analyzer",
+      "target": "app_gd_levelview_ghost",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/Analyzer.tsx",
+      "source_location": "L8",
+      "weight": 1.0,
+      "source": "app_gd_analyzer",
+      "target": "app_gd_levelview_pathdata",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/page.tsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "source": "app_gd_page",
+      "target": "app_gd_analyzer",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/Analyzer.tsx",
+      "source_location": "L299",
+      "weight": 1.0,
+      "source": "app_gd_analyzer_analyzer",
+      "target": "app_gd_analyzer_decodepasted",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "app/gd/Analyzer.tsx",
+      "source_location": "L88",
+      "weight": 1.0,
+      "source": "app_gd_analyzer_analyzer",
+      "target": "app_gd_engine_level_parselevel"
+    },
+    {
+      "relation": "references",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "app/gd/Analyzer.tsx",
+      "source_location": "L256",
+      "weight": 1.0,
+      "source": "app_gd_analyzer_analyzer",
+      "target": "app_gd_engine_search_clickevent"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "app/gd/Analyzer.tsx",
+      "source_location": "L402",
+      "weight": 1.0,
+      "source": "app_gd_analyzer_analyzer",
+      "target": "app_gd_engine_stats_fmtms"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "app/gd/Analyzer.tsx",
+      "source_location": "L354",
+      "weight": 1.0,
+      "source": "app_gd_analyzer_analyzer",
+      "target": "app_gd_engine_stats_fmttime"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "app/gd/Analyzer.tsx",
+      "source_location": "L426",
+      "weight": 1.0,
+      "source": "app_gd_analyzer_analyzer",
+      "target": "app_gd_engine_stats_hitchance"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "app/gd/Analyzer.tsx",
+      "source_location": "L219",
+      "weight": 1.0,
+      "source": "app_gd_analyzer_analyzer",
+      "target": "app_gd_engine_stats_passchance"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "app/gd/Analyzer.tsx",
+      "source_location": "L388",
+      "weight": 1.0,
+      "source": "app_gd_analyzer_analyzer",
+      "target": "app_gd_engine_stats_rate"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "app/gd/Analyzer.tsx",
+      "source_location": "L218",
+      "weight": 1.0,
+      "source": "app_gd_analyzer_analyzer",
+      "target": "app_gd_engine_stats_summarise"
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/LevelView.tsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "source": "app_gd_levelview",
+      "target": "app_gd_engine_level",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/LevelView.tsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "source": "app_gd_levelview",
+      "target": "app_gd_engine_level_kind",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/LevelView.tsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "source": "app_gd_levelview",
+      "target": "app_gd_engine_level_level",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/LevelView.tsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "source": "app_gd_levelview",
+      "target": "app_gd_engine_level_levelobject",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/LevelView.tsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "source": "app_gd_levelview",
+      "target": "app_gd_engine_level_mode",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/LevelView.tsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "source": "app_gd_levelview",
+      "target": "app_gd_engine_level_orbtype",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/LevelView.tsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "source": "app_gd_levelview",
+      "target": "app_gd_engine_level_padtype",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/LevelView.tsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "source": "app_gd_levelview",
+      "target": "app_gd_engine_search",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/LevelView.tsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "source": "app_gd_levelview",
+      "target": "app_gd_engine_search_clickevent",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/LevelView.tsx",
+      "source_location": "L6",
+      "weight": 1.0,
+      "source": "app_gd_levelview",
+      "target": "app_gd_engine_stats",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/LevelView.tsx",
+      "source_location": "L6",
+      "weight": 1.0,
+      "source": "app_gd_levelview",
+      "target": "app_gd_engine_stats_rate",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/LevelView.tsx",
+      "source_location": "L16",
+      "weight": 1.0,
+      "source": "app_gd_levelview",
+      "target": "app_gd_levelview_ghost",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/LevelView.tsx",
+      "source_location": "L67",
+      "weight": 1.0,
+      "source": "app_gd_levelview",
+      "target": "app_gd_levelview_levelview",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/LevelView.tsx",
+      "source_location": "L56",
+      "weight": 1.0,
+      "source": "app_gd_levelview",
+      "target": "app_gd_levelview_lowerbound",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/LevelView.tsx",
+      "source_location": "L34",
+      "weight": 1.0,
+      "source": "app_gd_levelview",
+      "target": "app_gd_levelview_mode_colors",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/LevelView.tsx",
+      "source_location": "L35",
+      "weight": 1.0,
+      "source": "app_gd_levelview",
+      "target": "app_gd_levelview_mode_letters",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/LevelView.tsx",
+      "source_location": "L36",
+      "weight": 1.0,
+      "source": "app_gd_levelview",
+      "target": "app_gd_levelview_orb_colors",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/LevelView.tsx",
+      "source_location": "L47",
+      "weight": 1.0,
+      "source": "app_gd_levelview",
+      "target": "app_gd_levelview_pad_colors",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/LevelView.tsx",
+      "source_location": "L9",
+      "weight": 1.0,
+      "source": "app_gd_levelview",
+      "target": "app_gd_levelview_pathdata",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/LevelView.tsx",
+      "source_location": "L23",
+      "weight": 1.0,
+      "source": "app_gd_levelview",
+      "target": "app_gd_levelview_props",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/LevelView.tsx",
+      "source_location": "L54",
+      "weight": 1.0,
+      "source": "app_gd_levelview",
+      "target": "app_gd_levelview_speed_colors",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "context": "field",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/LevelView.tsx",
+      "source_location": "L24",
+      "weight": 1.0,
+      "source": "app_gd_levelview_props",
+      "target": "app_gd_engine_level_level",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "context": "field",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/LevelView.tsx",
+      "source_location": "L26",
+      "weight": 1.0,
+      "source": "app_gd_levelview_props",
+      "target": "app_gd_engine_search_clickevent",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/LevelView.tsx",
+      "source_location": "L147",
+      "weight": 1.0,
+      "source": "app_gd_levelview_levelview",
+      "target": "app_gd_levelview_lowerbound",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "app/gd/LevelView.tsx",
+      "source_location": "L392",
+      "weight": 1.0,
+      "source": "app_gd_levelview_levelview",
+      "target": "app_gd_engine_stats_rate"
+    },
+    {
+      "relation": "indirect_call",
+      "context": "argument",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "app/gd/LevelView.tsx",
+      "source_location": "L351",
+      "weight": 1.0,
+      "source": "app_gd_levelview_levelview",
+      "target": "scripts_gd_build_object_table_r"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/level.ts",
+      "source_location": "L157",
+      "weight": 1.0,
+      "source": "app_gd_engine_level",
+      "target": "app_gd_engine_level_all_triggers_low",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/level.ts",
+      "source_location": "L164",
+      "weight": 1.0,
+      "source": "app_gd_engine_level",
+      "target": "app_gd_engine_level_extra_boxes",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/level.ts",
+      "source_location": "L95",
+      "weight": 1.0,
+      "source": "app_gd_engine_level",
+      "target": "app_gd_engine_level_gravity_portals",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/level.ts",
+      "source_location": "L8",
+      "weight": 1.0,
+      "source": "app_gd_engine_level",
+      "target": "app_gd_engine_level_kind",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/level.ts",
+      "source_location": "L67",
+      "weight": 1.0,
+      "source": "app_gd_engine_level",
+      "target": "app_gd_engine_level_level",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/level.ts",
+      "source_location": "L35",
+      "weight": 1.0,
+      "source": "app_gd_engine_level",
+      "target": "app_gd_engine_level_levelobject",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/level.ts",
+      "source_location": "L22",
+      "weight": 1.0,
+      "source": "app_gd_engine_level",
+      "target": "app_gd_engine_level_mode",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/level.ts",
+      "source_location": "L33",
+      "weight": 1.0,
+      "source": "app_gd_engine_level",
+      "target": "app_gd_engine_level_mode_names",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/level.ts",
+      "source_location": "L84",
+      "weight": 1.0,
+      "source": "app_gd_engine_level",
+      "target": "app_gd_engine_level_mode_portals",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/level.ts",
+      "source_location": "L176",
+      "weight": 1.0,
+      "source": "app_gd_engine_level",
+      "target": "app_gd_engine_level_num",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/level.ts",
+      "source_location": "L125",
+      "weight": 1.0,
+      "source": "app_gd_engine_level",
+      "target": "app_gd_engine_level_orbs",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/level.ts",
+      "source_location": "L114",
+      "weight": 1.0,
+      "source": "app_gd_engine_level",
+      "target": "app_gd_engine_level_orbtype",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/level.ts",
+      "source_location": "L106",
+      "weight": 1.0,
+      "source": "app_gd_engine_level",
+      "target": "app_gd_engine_level_pads",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/level.ts",
+      "source_location": "L99",
+      "weight": 1.0,
+      "source": "app_gd_engine_level",
+      "target": "app_gd_engine_level_padtype",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/level.ts",
+      "source_location": "L189",
+      "weight": 1.0,
+      "source": "app_gd_engine_level",
+      "target": "app_gd_engine_level_parselevel",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/level.ts",
+      "source_location": "L182",
+      "weight": 1.0,
+      "source": "app_gd_engine_level",
+      "target": "app_gd_engine_level_parsepairs",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/level.ts",
+      "source_location": "L174",
+      "weight": 1.0,
+      "source": "app_gd_engine_level",
+      "target": "app_gd_engine_level_rotate_corner",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/level.ts",
+      "source_location": "L96",
+      "weight": 1.0,
+      "source": "app_gd_engine_level",
+      "target": "app_gd_engine_level_size_portals",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/level.ts",
+      "source_location": "L97",
+      "weight": 1.0,
+      "source": "app_gd_engine_level",
+      "target": "app_gd_engine_level_speed_portals",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/level.ts",
+      "source_location": "L138",
+      "weight": 1.0,
+      "source": "app_gd_engine_level",
+      "target": "app_gd_engine_level_stateful_triggers",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/level.ts",
+      "source_location": "L1",
+      "weight": 1.0,
+      "source": "app_gd_engine_level",
+      "target": "app_gd_engine_objecttable",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/level.ts",
+      "source_location": "L1",
+      "weight": 1.0,
+      "source": "app_gd_engine_level",
+      "target": "app_gd_engine_objecttable_object_table",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/physics.ts",
+      "source_location": "L1",
+      "weight": 1.0,
+      "source": "app_gd_engine_physics",
+      "target": "app_gd_engine_level",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/search.ts",
+      "source_location": "L1",
+      "weight": 1.0,
+      "source": "app_gd_engine_search",
+      "target": "app_gd_engine_level",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/worker.ts",
+      "source_location": "L2",
+      "weight": 1.0,
+      "source": "app_gd_engine_worker",
+      "target": "app_gd_engine_level",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/physics.ts",
+      "source_location": "L1",
+      "weight": 1.0,
+      "source": "app_gd_engine_physics",
+      "target": "app_gd_engine_level_kind",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/physics.ts",
+      "source_location": "L1",
+      "weight": 1.0,
+      "source": "app_gd_engine_physics",
+      "target": "app_gd_engine_level_mode",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "context": "field",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/physics.ts",
+      "source_location": "L34",
+      "weight": 1.0,
+      "source": "app_gd_engine_physics_pstate",
+      "target": "app_gd_engine_level_mode",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/search.ts",
+      "source_location": "L1",
+      "weight": 1.0,
+      "source": "app_gd_engine_search",
+      "target": "app_gd_engine_level_mode",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "context": "field",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/search.ts",
+      "source_location": "L425",
+      "weight": 1.0,
+      "source": "app_gd_engine_search_clickevent",
+      "target": "app_gd_engine_level_mode",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/physics.ts",
+      "source_location": "L1",
+      "weight": 1.0,
+      "source": "app_gd_engine_physics",
+      "target": "app_gd_engine_level_levelobject",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/physics.ts",
+      "source_location": "L1",
+      "weight": 1.0,
+      "source": "app_gd_engine_physics",
+      "target": "app_gd_engine_level_level",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/search.ts",
+      "source_location": "L1",
+      "weight": 1.0,
+      "source": "app_gd_engine_search",
+      "target": "app_gd_engine_level_level",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "context": "field",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/search.ts",
+      "source_location": "L80",
+      "weight": 1.0,
+      "source": "app_gd_engine_search_graph",
+      "target": "app_gd_engine_level_level",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/worker.ts",
+      "source_location": "L2",
+      "weight": 1.0,
+      "source": "app_gd_engine_worker",
+      "target": "app_gd_engine_level_level",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/physics.ts",
+      "source_location": "L1",
+      "weight": 1.0,
+      "source": "app_gd_engine_physics",
+      "target": "app_gd_engine_level_padtype",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/physics.ts",
+      "source_location": "L1",
+      "weight": 1.0,
+      "source": "app_gd_engine_physics",
+      "target": "app_gd_engine_level_orbtype",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "app/gd/engine/level.ts",
+      "source_location": "L224",
+      "weight": 1.0,
+      "source": "app_gd_engine_level_parselevel",
+      "target": "app_gd_engine_level_stateful_triggers"
+    },
+    {
+      "relation": "references",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "app/gd/engine/level.ts",
+      "source_location": "L229",
+      "weight": 1.0,
+      "source": "app_gd_engine_level_parselevel",
+      "target": "app_gd_engine_level_all_triggers_low"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/level.ts",
+      "source_location": "L194",
+      "weight": 1.0,
+      "source": "app_gd_engine_level_parselevel",
+      "target": "app_gd_engine_level_num",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/level.ts",
+      "source_location": "L191",
+      "weight": 1.0,
+      "source": "app_gd_engine_level_parselevel",
+      "target": "app_gd_engine_level_parsepairs",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/worker.ts",
+      "source_location": "L2",
+      "weight": 1.0,
+      "source": "app_gd_engine_worker",
+      "target": "app_gd_engine_level_parselevel",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/objectTable.ts",
+      "source_location": "L4",
+      "weight": 1.0,
+      "source": "app_gd_engine_objecttable",
+      "target": "app_gd_engine_objecttable_object_table",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/physics.ts",
+      "source_location": "L443",
+      "weight": 1.0,
+      "source": "app_gd_engine_physics",
+      "target": "app_gd_engine_physics_applyorb",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/physics.ts",
+      "source_location": "L554",
+      "weight": 1.0,
+      "source": "app_gd_engine_physics",
+      "target": "app_gd_engine_physics_applypad",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/physics.ts",
+      "source_location": "L199",
+      "weight": 1.0,
+      "source": "app_gd_engine_physics",
+      "target": "app_gd_engine_physics_canonicalize",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/physics.ts",
+      "source_location": "L283",
+      "weight": 1.0,
+      "source": "app_gd_engine_physics",
+      "target": "app_gd_engine_physics_clampfall",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/physics.ts",
+      "source_location": "L289",
+      "weight": 1.0,
+      "source": "app_gd_engine_physics",
+      "target": "app_gd_engine_physics_clampfly",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/physics.ts",
+      "source_location": "L123",
+      "weight": 1.0,
+      "source": "app_gd_engine_physics",
+      "target": "app_gd_engine_physics_colcache",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/physics.ts",
+      "source_location": "L607",
+      "weight": 1.0,
+      "source": "app_gd_engine_physics",
+      "target": "app_gd_engine_physics_collide",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/physics.ts",
+      "source_location": "L126",
+      "weight": 1.0,
+      "source": "app_gd_engine_physics",
+      "target": "app_gd_engine_physics_columnindex",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/physics.ts",
+      "source_location": "L418",
+      "weight": 1.0,
+      "source": "app_gd_engine_physics",
+      "target": "app_gd_engine_physics_dashanglefor",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/physics.ts",
+      "source_location": "L63",
+      "weight": 1.0,
+      "source": "app_gd_engine_physics",
+      "target": "app_gd_engine_physics_deathinfo",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/physics.ts",
+      "source_location": "L26",
+      "weight": 1.0,
+      "source": "app_gd_engine_physics",
+      "target": "app_gd_engine_physics_dxpertick",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/physics.ts",
+      "source_location": "L23",
+      "weight": 1.0,
+      "source": "app_gd_engine_physics",
+      "target": "app_gd_engine_physics_gravity",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/physics.ts",
+      "source_location": "L98",
+      "weight": 1.0,
+      "source": "app_gd_engine_physics",
+      "target": "app_gd_engine_physics_half",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/physics.ts",
+      "source_location": "L94",
+      "weight": 1.0,
+      "source": "app_gd_engine_physics",
+      "target": "app_gd_engine_physics_hitsize",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/physics.ts",
+      "source_location": "L65",
+      "weight": 1.0,
+      "source": "app_gd_engine_physics",
+      "target": "app_gd_engine_physics_initialstate",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/physics.ts",
+      "source_location": "L101",
+      "weight": 1.0,
+      "source": "app_gd_engine_physics",
+      "target": "app_gd_engine_physics_isflyer",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/physics.ts",
+      "source_location": "L22",
+      "weight": 1.0,
+      "source": "app_gd_engine_physics",
+      "target": "app_gd_engine_physics_jump",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/physics.ts",
+      "source_location": "L308",
+      "weight": 1.0,
+      "source": "app_gd_engine_physics",
+      "target": "app_gd_engine_physics_modephysics",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/physics.ts",
+      "source_location": "L159",
+      "weight": 1.0,
+      "source": "app_gd_engine_physics",
+      "target": "app_gd_engine_physics_nearby",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/physics.ts",
+      "source_location": "L182",
+      "weight": 1.0,
+      "source": "app_gd_engine_physics",
+      "target": "app_gd_engine_physics_orbcache",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/physics.ts",
+      "source_location": "L183",
+      "weight": 1.0,
+      "source": "app_gd_engine_physics",
+      "target": "app_gd_engine_physics_orbxs",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/physics.ts",
+      "source_location": "L20",
+      "weight": 1.0,
+      "source": "app_gd_engine_physics",
+      "target": "app_gd_engine_physics_player_speed",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/physics.ts",
+      "source_location": "L501",
+      "weight": 1.0,
+      "source": "app_gd_engine_physics",
+      "target": "app_gd_engine_physics_portalsandpads",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/physics.ts",
+      "source_location": "L30",
+      "weight": 1.0,
+      "source": "app_gd_engine_physics",
+      "target": "app_gd_engine_physics_pstate",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/physics.ts",
+      "source_location": "L150",
+      "weight": 1.0,
+      "source": "app_gd_engine_physics",
+      "target": "app_gd_engine_physics_scratch",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/physics.ts",
+      "source_location": "L103",
+      "weight": 1.0,
+      "source": "app_gd_engine_physics",
+      "target": "app_gd_engine_physics_setcorridor",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/physics.ts",
+      "source_location": "L24",
+      "weight": 1.0,
+      "source": "app_gd_engine_physics",
+      "target": "app_gd_engine_physics_speed_names",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/physics.ts",
+      "source_location": "L398",
+      "weight": 1.0,
+      "source": "app_gd_engine_physics",
+      "target": "app_gd_engine_physics_spiderteleport",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/physics.ts",
+      "source_location": "L247",
+      "weight": 1.0,
+      "source": "app_gd_engine_physics",
+      "target": "app_gd_engine_physics_step",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/physics.ts",
+      "source_location": "L60",
+      "weight": 1.0,
+      "source": "app_gd_engine_physics",
+      "target": "app_gd_engine_physics_stepresult",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/physics.ts",
+      "source_location": "L219",
+      "weight": 1.0,
+      "source": "app_gd_engine_physics",
+      "target": "app_gd_engine_physics_touches",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/physics.ts",
+      "source_location": "L427",
+      "weight": 1.0,
+      "source": "app_gd_engine_physics",
+      "target": "app_gd_engine_physics_tryorbs",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/physics.ts",
+      "source_location": "L59",
+      "weight": 1.0,
+      "source": "app_gd_engine_physics",
+      "target": "app_gd_engine_physics_win",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/physics.ts",
+      "source_location": "L21",
+      "weight": 1.0,
+      "source": "app_gd_engine_physics",
+      "target": "app_gd_engine_physics_x_vel",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/search.ts",
+      "source_location": "L2",
+      "weight": 1.0,
+      "source": "app_gd_engine_search",
+      "target": "app_gd_engine_physics",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/stats.ts",
+      "source_location": "L2",
+      "weight": 1.0,
+      "source": "app_gd_engine_stats",
+      "target": "app_gd_engine_physics",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/physics.ts",
+      "source_location": "L268",
+      "weight": 1.0,
+      "source": "app_gd_engine_physics_step",
+      "target": "app_gd_engine_physics_dxpertick",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/search.ts",
+      "source_location": "L2",
+      "weight": 1.0,
+      "source": "app_gd_engine_search",
+      "target": "app_gd_engine_physics_pstate",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/search.ts",
+      "source_location": "L192",
+      "weight": 1.0,
+      "source": "app_gd_engine_search_statemap_add",
+      "target": "app_gd_engine_physics_pstate",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/search.ts",
+      "source_location": "L188",
+      "weight": 1.0,
+      "source": "app_gd_engine_search_statemap_get",
+      "target": "app_gd_engine_physics_pstate",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/search.ts",
+      "source_location": "L2",
+      "weight": 1.0,
+      "source": "app_gd_engine_search",
+      "target": "app_gd_engine_physics_win",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/search.ts",
+      "source_location": "L2",
+      "weight": 1.0,
+      "source": "app_gd_engine_search",
+      "target": "app_gd_engine_physics_stepresult",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/search.ts",
+      "source_location": "L2",
+      "weight": 1.0,
+      "source": "app_gd_engine_search",
+      "target": "app_gd_engine_physics_deathinfo",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/physics.ts",
+      "source_location": "L90",
+      "weight": 1.0,
+      "source": "app_gd_engine_physics_initialstate",
+      "target": "app_gd_engine_physics_half",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/physics.ts",
+      "source_location": "L89",
+      "weight": 1.0,
+      "source": "app_gd_engine_physics_initialstate",
+      "target": "app_gd_engine_physics_setcorridor",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/search.ts",
+      "source_location": "L2",
+      "weight": 1.0,
+      "source": "app_gd_engine_search",
+      "target": "app_gd_engine_physics_initialstate",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "app/gd/engine/search.ts",
+      "source_location": "L467",
+      "weight": 1.0,
+      "source": "app_gd_engine_search_analyse",
+      "target": "app_gd_engine_physics_initialstate"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "app/gd/engine/search.ts",
+      "source_location": "L214",
+      "weight": 1.0,
+      "source": "app_gd_engine_search_explore",
+      "target": "app_gd_engine_physics_initialstate"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "app/gd/engine/search.ts",
+      "source_location": "L803",
+      "weight": 1.0,
+      "source": "app_gd_engine_search_variant",
+      "target": "app_gd_engine_physics_initialstate"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/physics.ts",
+      "source_location": "L99",
+      "weight": 1.0,
+      "source": "app_gd_engine_physics_half",
+      "target": "app_gd_engine_physics_hitsize",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/physics.ts",
+      "source_location": "L608",
+      "weight": 1.0,
+      "source": "app_gd_engine_physics_collide",
+      "target": "app_gd_engine_physics_half",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/physics.ts",
+      "source_location": "L502",
+      "weight": 1.0,
+      "source": "app_gd_engine_physics_portalsandpads",
+      "target": "app_gd_engine_physics_half",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/physics.ts",
+      "source_location": "L402",
+      "weight": 1.0,
+      "source": "app_gd_engine_physics_spiderteleport",
+      "target": "app_gd_engine_physics_half",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/physics.ts",
+      "source_location": "L428",
+      "weight": 1.0,
+      "source": "app_gd_engine_physics_tryorbs",
+      "target": "app_gd_engine_physics_half",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/physics.ts",
+      "source_location": "L609",
+      "weight": 1.0,
+      "source": "app_gd_engine_physics_collide",
+      "target": "app_gd_engine_physics_isflyer",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/physics.ts",
+      "source_location": "L516",
+      "weight": 1.0,
+      "source": "app_gd_engine_physics_portalsandpads",
+      "target": "app_gd_engine_physics_setcorridor",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/physics.ts",
+      "source_location": "L617",
+      "weight": 1.0,
+      "source": "app_gd_engine_physics_collide",
+      "target": "app_gd_engine_physics_nearby",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/physics.ts",
+      "source_location": "L503",
+      "weight": 1.0,
+      "source": "app_gd_engine_physics_portalsandpads",
+      "target": "app_gd_engine_physics_nearby",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/physics.ts",
+      "source_location": "L405",
+      "weight": 1.0,
+      "source": "app_gd_engine_physics_spiderteleport",
+      "target": "app_gd_engine_physics_nearby",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/physics.ts",
+      "source_location": "L429",
+      "weight": 1.0,
+      "source": "app_gd_engine_physics_tryorbs",
+      "target": "app_gd_engine_physics_nearby",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/physics.ts",
+      "source_location": "L202",
+      "weight": 1.0,
+      "source": "app_gd_engine_physics_canonicalize",
+      "target": "app_gd_engine_physics_orbxs",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/search.ts",
+      "source_location": "L2",
+      "weight": 1.0,
+      "source": "app_gd_engine_search",
+      "target": "app_gd_engine_physics_canonicalize",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/search.ts",
+      "source_location": "L454",
+      "weight": 1.0,
+      "source": "app_gd_engine_search_exactstep",
+      "target": "app_gd_engine_physics_canonicalize",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "app/gd/engine/search.ts",
+      "source_location": "L258",
+      "weight": 1.0,
+      "source": "app_gd_engine_search_explore",
+      "target": "app_gd_engine_physics_canonicalize"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/physics.ts",
+      "source_location": "L623",
+      "weight": 1.0,
+      "source": "app_gd_engine_physics_collide",
+      "target": "app_gd_engine_physics_touches",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/physics.ts",
+      "source_location": "L505",
+      "weight": 1.0,
+      "source": "app_gd_engine_physics_portalsandpads",
+      "target": "app_gd_engine_physics_touches",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/physics.ts",
+      "source_location": "L432",
+      "weight": 1.0,
+      "source": "app_gd_engine_physics_tryorbs",
+      "target": "app_gd_engine_physics_touches",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/physics.ts",
+      "source_location": "L278",
+      "weight": 1.0,
+      "source": "app_gd_engine_physics_step",
+      "target": "app_gd_engine_physics_collide",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/physics.ts",
+      "source_location": "L261",
+      "weight": 1.0,
+      "source": "app_gd_engine_physics_step",
+      "target": "app_gd_engine_physics_modephysics",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/physics.ts",
+      "source_location": "L277",
+      "weight": 1.0,
+      "source": "app_gd_engine_physics_step",
+      "target": "app_gd_engine_physics_portalsandpads",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/physics.ts",
+      "source_location": "L255",
+      "weight": 1.0,
+      "source": "app_gd_engine_physics_step",
+      "target": "app_gd_engine_physics_tryorbs",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/search.ts",
+      "source_location": "L2",
+      "weight": 1.0,
+      "source": "app_gd_engine_search",
+      "target": "app_gd_engine_physics_step",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/search.ts",
+      "source_location": "L453",
+      "weight": 1.0,
+      "source": "app_gd_engine_search_exactstep",
+      "target": "app_gd_engine_physics_step",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "app/gd/engine/search.ts",
+      "source_location": "L251",
+      "weight": 1.0,
+      "source": "app_gd_engine_search_explore",
+      "target": "app_gd_engine_physics_step"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/physics.ts",
+      "source_location": "L321",
+      "weight": 1.0,
+      "source": "app_gd_engine_physics_modephysics",
+      "target": "app_gd_engine_physics_clampfall",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/physics.ts",
+      "source_location": "L363",
+      "weight": 1.0,
+      "source": "app_gd_engine_physics_modephysics",
+      "target": "app_gd_engine_physics_clampfly",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/physics.ts",
+      "source_location": "L351",
+      "weight": 1.0,
+      "source": "app_gd_engine_physics_modephysics",
+      "target": "app_gd_engine_physics_spiderteleport",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/physics.ts",
+      "source_location": "L496",
+      "weight": 1.0,
+      "source": "app_gd_engine_physics_applyorb",
+      "target": "app_gd_engine_physics_spiderteleport",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/physics.ts",
+      "source_location": "L596",
+      "weight": 1.0,
+      "source": "app_gd_engine_physics_applypad",
+      "target": "app_gd_engine_physics_spiderteleport",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/physics.ts",
+      "source_location": "L491",
+      "weight": 1.0,
+      "source": "app_gd_engine_physics_applyorb",
+      "target": "app_gd_engine_physics_dashanglefor",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/physics.ts",
+      "source_location": "L438",
+      "weight": 1.0,
+      "source": "app_gd_engine_physics_tryorbs",
+      "target": "app_gd_engine_physics_applyorb",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/physics.ts",
+      "source_location": "L548",
+      "weight": 1.0,
+      "source": "app_gd_engine_physics_portalsandpads",
+      "target": "app_gd_engine_physics_applypad",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/search.ts",
+      "source_location": "L465",
+      "weight": 1.0,
+      "source": "app_gd_engine_search",
+      "target": "app_gd_engine_search_analyse",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/search.ts",
+      "source_location": "L442",
+      "weight": 1.0,
+      "source": "app_gd_engine_search",
+      "target": "app_gd_engine_search_childof",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/search.ts",
+      "source_location": "L415",
+      "weight": 1.0,
+      "source": "app_gd_engine_search",
+      "target": "app_gd_engine_search_clickevent",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/search.ts",
+      "source_location": "L35",
+      "weight": 1.0,
+      "source": "app_gd_engine_search",
+      "target": "app_gd_engine_search_default_options",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/search.ts",
+      "source_location": "L452",
+      "weight": 1.0,
+      "source": "app_gd_engine_search",
+      "target": "app_gd_engine_search_exactstep",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/search.ts",
+      "source_location": "L202",
+      "weight": 1.0,
+      "source": "app_gd_engine_search",
+      "target": "app_gd_engine_search_explore",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/search.ts",
+      "source_location": "L100",
+      "weight": 1.0,
+      "source": "app_gd_engine_search",
+      "target": "app_gd_engine_search_flagsa",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/search.ts",
+      "source_location": "L117",
+      "weight": 1.0,
+      "source": "app_gd_engine_search",
+      "target": "app_gd_engine_search_flagsb",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/search.ts",
+      "source_location": "L79",
+      "weight": 1.0,
+      "source": "app_gd_engine_search",
+      "target": "app_gd_engine_search_graph",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/search.ts",
+      "source_location": "L56",
+      "weight": 1.0,
+      "source": "app_gd_engine_search",
+      "target": "app_gd_engine_search_grow",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/search.ts",
+      "source_location": "L443",
+      "weight": 1.0,
+      "source": "app_gd_engine_search",
+      "target": "app_gd_engine_search_ok",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/search.ts",
+      "source_location": "L449",
+      "weight": 1.0,
+      "source": "app_gd_engine_search",
+      "target": "app_gd_engine_search_okloose",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/search.ts",
+      "source_location": "L75",
+      "weight": 1.0,
+      "source": "app_gd_engine_search",
+      "target": "app_gd_engine_search_packinfo",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/search.ts",
+      "source_location": "L432",
+      "weight": 1.0,
+      "source": "app_gd_engine_search",
+      "target": "app_gd_engine_search_path",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/search.ts",
+      "source_location": "L48",
+      "weight": 1.0,
+      "source": "app_gd_engine_search",
+      "target": "app_gd_engine_search_progress",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/search.ts",
+      "source_location": "L733",
+      "weight": 1.0,
+      "source": "app_gd_engine_search",
+      "target": "app_gd_engine_search_refinewindows",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/search.ts",
+      "source_location": "L27",
+      "weight": 1.0,
+      "source": "app_gd_engine_search",
+      "target": "app_gd_engine_search_repof",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/search.ts",
+      "source_location": "L29",
+      "weight": 1.0,
+      "source": "app_gd_engine_search",
+      "target": "app_gd_engine_search_searchoptions",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/search.ts",
+      "source_location": "L125",
+      "weight": 1.0,
+      "source": "app_gd_engine_search",
+      "target": "app_gd_engine_search_statemap",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/search.ts",
+      "source_location": "L446",
+      "weight": 1.0,
+      "source": "app_gd_engine_search",
+      "target": "app_gd_engine_search_tapmode",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/search.ts",
+      "source_location": "L42",
+      "weight": 1.0,
+      "source": "app_gd_engine_search",
+      "target": "app_gd_engine_search_thorough_options",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/search.ts",
+      "source_location": "L796",
+      "weight": 1.0,
+      "source": "app_gd_engine_search",
+      "target": "app_gd_engine_search_variant",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/stats.ts",
+      "source_location": "L1",
+      "weight": 1.0,
+      "source": "app_gd_engine_stats",
+      "target": "app_gd_engine_search",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/worker.ts",
+      "source_location": "L3",
+      "weight": 1.0,
+      "source": "app_gd_engine_worker",
+      "target": "app_gd_engine_search",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/search.ts",
+      "source_location": "L547",
+      "weight": 1.0,
+      "source": "app_gd_engine_search_analyse",
+      "target": "app_gd_engine_search_repof",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/search.ts",
+      "source_location": "L388",
+      "weight": 1.0,
+      "source": "app_gd_engine_search_explore",
+      "target": "app_gd_engine_search_repof",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/search.ts",
+      "source_location": "L450",
+      "weight": 1.0,
+      "source": "app_gd_engine_search_okloose",
+      "target": "app_gd_engine_search_repof",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/search.ts",
+      "source_location": "L737",
+      "weight": 1.0,
+      "source": "app_gd_engine_search_refinewindows",
+      "target": "app_gd_engine_search_repof",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/worker.ts",
+      "source_location": "L3",
+      "weight": 1.0,
+      "source": "app_gd_engine_worker",
+      "target": "app_gd_engine_search_default_options",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/worker.ts",
+      "source_location": "L3",
+      "weight": 1.0,
+      "source": "app_gd_engine_worker",
+      "target": "app_gd_engine_search_thorough_options",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/search.ts",
+      "source_location": "L58",
+      "weight": 1.0,
+      "source": "app_gd_engine_search_grow",
+      "target": "app_gd_engine_search_grow_constructor",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/search.ts",
+      "source_location": "L64",
+      "weight": 1.0,
+      "source": "app_gd_engine_search_grow",
+      "target": "app_gd_engine_search_grow_ensure",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/search.ts",
+      "source_location": "L238",
+      "weight": 1.0,
+      "source": "app_gd_engine_search_explore",
+      "target": "app_gd_engine_search_grow_ensure",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/search.ts",
+      "source_location": "L470",
+      "weight": 1.0,
+      "source": "app_gd_engine_search_analyse",
+      "target": "app_gd_engine_search_packinfo",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/search.ts",
+      "source_location": "L221",
+      "weight": 1.0,
+      "source": "app_gd_engine_search_explore",
+      "target": "app_gd_engine_search_packinfo",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/search.ts",
+      "source_location": "L194",
+      "weight": 1.0,
+      "source": "app_gd_engine_search_statemap_add",
+      "target": "app_gd_engine_search_flagsa",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/search.ts",
+      "source_location": "L189",
+      "weight": 1.0,
+      "source": "app_gd_engine_search_statemap_get",
+      "target": "app_gd_engine_search_flagsa",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/search.ts",
+      "source_location": "L194",
+      "weight": 1.0,
+      "source": "app_gd_engine_search_statemap_add",
+      "target": "app_gd_engine_search_flagsb",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/search.ts",
+      "source_location": "L189",
+      "weight": 1.0,
+      "source": "app_gd_engine_search_statemap_get",
+      "target": "app_gd_engine_search_flagsb",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/search.ts",
+      "source_location": "L192",
+      "weight": 1.0,
+      "source": "app_gd_engine_search_statemap",
+      "target": "app_gd_engine_search_statemap_add",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/search.ts",
+      "source_location": "L139",
+      "weight": 1.0,
+      "source": "app_gd_engine_search_statemap",
+      "target": "app_gd_engine_search_statemap_clear",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/search.ts",
+      "source_location": "L132",
+      "weight": 1.0,
+      "source": "app_gd_engine_search_statemap",
+      "target": "app_gd_engine_search_statemap_constructor",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/search.ts",
+      "source_location": "L188",
+      "weight": 1.0,
+      "source": "app_gd_engine_search_statemap",
+      "target": "app_gd_engine_search_statemap_get",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/search.ts",
+      "source_location": "L143",
+      "weight": 1.0,
+      "source": "app_gd_engine_search_statemap",
+      "target": "app_gd_engine_search_statemap_grow",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/search.ts",
+      "source_location": "L160",
+      "weight": 1.0,
+      "source": "app_gd_engine_search_statemap",
+      "target": "app_gd_engine_search_statemap_put",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/search.ts",
+      "source_location": "L241",
+      "weight": 1.0,
+      "source": "app_gd_engine_search_explore",
+      "target": "app_gd_engine_search_statemap_clear",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/search.ts",
+      "source_location": "L193",
+      "weight": 1.0,
+      "source": "app_gd_engine_search_statemap_add",
+      "target": "app_gd_engine_search_statemap_grow",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/search.ts",
+      "source_location": "L157",
+      "weight": 1.0,
+      "source": "app_gd_engine_search_statemap_grow",
+      "target": "app_gd_engine_search_statemap_put",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/search.ts",
+      "source_location": "L194",
+      "weight": 1.0,
+      "source": "app_gd_engine_search_statemap_add",
+      "target": "app_gd_engine_search_statemap_put",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/search.ts",
+      "source_location": "L189",
+      "weight": 1.0,
+      "source": "app_gd_engine_search_statemap_get",
+      "target": "app_gd_engine_search_statemap_put",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/search.ts",
+      "source_location": "L259",
+      "weight": 1.0,
+      "source": "app_gd_engine_search_explore",
+      "target": "app_gd_engine_search_statemap_add",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/worker.ts",
+      "source_location": "L3",
+      "weight": 1.0,
+      "source": "app_gd_engine_worker",
+      "target": "app_gd_engine_search_explore",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/stats.ts",
+      "source_location": "L1",
+      "weight": 1.0,
+      "source": "app_gd_engine_stats",
+      "target": "app_gd_engine_search_clickevent",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "context": "field",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/stats.ts",
+      "source_location": "L55",
+      "weight": 1.0,
+      "source": "app_gd_engine_stats_summary",
+      "target": "app_gd_engine_search_clickevent",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/worker.ts",
+      "source_location": "L3",
+      "weight": 1.0,
+      "source": "app_gd_engine_worker",
+      "target": "app_gd_engine_search_path",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/search.ts",
+      "source_location": "L535",
+      "weight": 1.0,
+      "source": "app_gd_engine_search_analyse",
+      "target": "app_gd_engine_search_childof",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/search.ts",
+      "source_location": "L736",
+      "weight": 1.0,
+      "source": "app_gd_engine_search_refinewindows",
+      "target": "app_gd_engine_search_childof",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/search.ts",
+      "source_location": "L536",
+      "weight": 1.0,
+      "source": "app_gd_engine_search_analyse",
+      "target": "app_gd_engine_search_ok",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/search.ts",
+      "source_location": "L563",
+      "weight": 1.0,
+      "source": "app_gd_engine_search_analyse",
+      "target": "app_gd_engine_search_tapmode",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/search.ts",
+      "source_location": "L537",
+      "weight": 1.0,
+      "source": "app_gd_engine_search_analyse",
+      "target": "app_gd_engine_search_okloose",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/search.ts",
+      "source_location": "L538",
+      "weight": 1.0,
+      "source": "app_gd_engine_search_analyse",
+      "target": "app_gd_engine_search_exactstep",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/search.ts",
+      "source_location": "L754",
+      "weight": 1.0,
+      "source": "app_gd_engine_search_refinewindows",
+      "target": "app_gd_engine_search_exactstep",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/search.ts",
+      "source_location": "L815",
+      "weight": 1.0,
+      "source": "app_gd_engine_search_variant",
+      "target": "app_gd_engine_search_exactstep",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/search.ts",
+      "source_location": "L715",
+      "weight": 1.0,
+      "source": "app_gd_engine_search_analyse",
+      "target": "app_gd_engine_search_refinewindows",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/worker.ts",
+      "source_location": "L3",
+      "weight": 1.0,
+      "source": "app_gd_engine_worker",
+      "target": "app_gd_engine_search_analyse",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/worker.ts",
+      "source_location": "L3",
+      "weight": 1.0,
+      "source": "app_gd_engine_worker",
+      "target": "app_gd_engine_search_variant",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/stats.ts",
+      "source_location": "L100",
+      "weight": 1.0,
+      "source": "app_gd_engine_stats",
+      "target": "app_gd_engine_stats_fmtms",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/stats.ts",
+      "source_location": "L105",
+      "weight": 1.0,
+      "source": "app_gd_engine_stats",
+      "target": "app_gd_engine_stats_fmttime",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/stats.ts",
+      "source_location": "L40",
+      "weight": 1.0,
+      "source": "app_gd_engine_stats",
+      "target": "app_gd_engine_stats_hitchance",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/stats.ts",
+      "source_location": "L94",
+      "weight": 1.0,
+      "source": "app_gd_engine_stats",
+      "target": "app_gd_engine_stats_passchance",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/stats.ts",
+      "source_location": "L26",
+      "weight": 1.0,
+      "source": "app_gd_engine_stats",
+      "target": "app_gd_engine_stats_phi",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/stats.ts",
+      "source_location": "L21",
+      "weight": 1.0,
+      "source": "app_gd_engine_stats",
+      "target": "app_gd_engine_stats_rate",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/stats.ts",
+      "source_location": "L6",
+      "weight": 1.0,
+      "source": "app_gd_engine_stats",
+      "target": "app_gd_engine_stats_rating",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/stats.ts",
+      "source_location": "L13",
+      "weight": 1.0,
+      "source": "app_gd_engine_stats",
+      "target": "app_gd_engine_stats_ratings",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/stats.ts",
+      "source_location": "L60",
+      "weight": 1.0,
+      "source": "app_gd_engine_stats",
+      "target": "app_gd_engine_stats_summarise",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/stats.ts",
+      "source_location": "L46",
+      "weight": 1.0,
+      "source": "app_gd_engine_stats",
+      "target": "app_gd_engine_stats_summary",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "app/gd/engine/stats.ts",
+      "source_location": "L22",
+      "weight": 1.0,
+      "source": "app_gd_engine_stats_rate",
+      "target": "app_gd_engine_stats_ratings"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/stats.ts",
+      "source_location": "L43",
+      "weight": 1.0,
+      "source": "app_gd_engine_stats_hitchance",
+      "target": "app_gd_engine_stats_phi",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/stats.ts",
+      "source_location": "L96",
+      "weight": 1.0,
+      "source": "app_gd_engine_stats_passchance",
+      "target": "app_gd_engine_stats_hitchance",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "indirect_call",
+      "context": "collection",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "app/gd/engine/stats.ts",
+      "source_location": "L84",
+      "weight": 1.0,
+      "source": "app_gd_engine_stats_summarise",
+      "target": "scripts_gd_build_object_table_r"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/engine/worker.ts",
+      "source_location": "L16",
+      "weight": 1.0,
+      "source": "app_gd_engine_worker",
+      "target": "app_gd_engine_worker_ctx",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/page.tsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "source": "app_gd_page",
+      "target": "app_gd_page_display",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/page.tsx",
+      "source_location": "L17",
+      "weight": 1.0,
+      "source": "app_gd_page",
+      "target": "app_gd_page_gdpage",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/gd/page.tsx",
+      "source_location": "L11",
+      "weight": 1.0,
+      "source": "app_gd_page",
+      "target": "app_gd_page_metadata",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
       "source_file": "app/layout.tsx",
       "source_location": "L10",
       "weight": 1.0,
@@ -20962,7 +25351,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "app/unicomp/about/page.tsx",
-      "source_location": "L110",
+      "source_location": "L112",
       "weight": 1.0,
       "source": "app_unicomp_about_page_aboutpage",
       "target": "app_unicomp_about_page_host",
@@ -21130,6 +25519,17 @@
       "weight": 1.0,
       "source": "app_unicomp_browse_page_browsepage",
       "target": "lib_competitions_problemlabel"
+    },
+    {
+      "relation": "indirect_call",
+      "context": "argument",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "app/unicomp/browse/page.tsx",
+      "source_location": "L20",
+      "weight": 1.0,
+      "source": "app_unicomp_browse_page_browsepage",
+      "target": "scripts_gd_build_object_table_r"
     },
     {
       "relation": "contains",
@@ -22420,7 +26820,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/unicomp/page.tsx",
-      "source_location": "L172",
+      "source_location": "L174",
       "weight": 1.0,
       "source": "app_unicomp_page_home",
       "target": "lib_competitions_competitionforproblem"
@@ -22442,7 +26842,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/unicomp/page.tsx",
-      "source_location": "L128",
+      "source_location": "L130",
       "weight": 1.0,
       "source": "app_unicomp_page_home",
       "target": "lib_competitions_joinnames"
@@ -22453,7 +26853,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/unicomp/page.tsx",
-      "source_location": "L153",
+      "source_location": "L155",
       "weight": 1.0,
       "source": "app_unicomp_page_home",
       "target": "lib_competitions_ordinal"
@@ -22464,7 +26864,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/unicomp/page.tsx",
-      "source_location": "L173",
+      "source_location": "L175",
       "weight": 1.0,
       "source": "app_unicomp_page_home",
       "target": "lib_competitions_papername"
@@ -22475,7 +26875,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/unicomp/page.tsx",
-      "source_location": "L179",
+      "source_location": "L181",
       "weight": 1.0,
       "source": "app_unicomp_page_home",
       "target": "lib_competitions_problemname"
@@ -22486,7 +26886,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/unicomp/page.tsx",
-      "source_location": "L153",
+      "source_location": "L155",
       "weight": 1.0,
       "source": "app_unicomp_page_home",
       "target": "lib_competitions_venue"
@@ -22497,7 +26897,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/unicomp/page.tsx",
-      "source_location": "L170",
+      "source_location": "L172",
       "weight": 1.0,
       "source": "app_unicomp_page_home",
       "target": "lib_problems_getproblem"
@@ -22508,7 +26908,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/unicomp/page.tsx",
-      "source_location": "L187",
+      "source_location": "L189",
       "weight": 1.0,
       "source": "app_unicomp_page_home",
       "target": "lib_problems_preview"
@@ -25912,6 +30312,37 @@
       "confidence_score": 1.0
     },
     {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/deploy.sh",
+      "source_location": "L24",
+      "weight": 1.0,
+      "source": "scripts_deploy",
+      "target": "scripts_deploy_say",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/deploy.sh",
+      "source_location": "L1",
+      "weight": 1.0,
+      "source": "scripts_deploy",
+      "target": "scripts_deploy_sh__entry",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/deploy.sh",
+      "source_location": "L29",
+      "weight": 1.0,
+      "context": "call",
+      "source": "scripts_deploy_sh__entry",
+      "target": "scripts_deploy_say",
+      "confidence_score": 1.0
+    },
+    {
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "scripts/durak-fuzz.ts",
@@ -25993,6 +30424,97 @@
       "source": "scripts_durak_fuzz_rungame",
       "target": "scripts_durak_fuzz_totalcards",
       "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/gd/build_object_table.js",
+      "source_location": "L38",
+      "weight": 1.0,
+      "source": "scripts_gd_build_object_table",
+      "target": "scripts_gd_build_object_table_counts",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/gd/build_object_table.js",
+      "source_location": "L6",
+      "weight": 1.0,
+      "source": "scripts_gd_build_object_table",
+      "target": "scripts_gd_build_object_table_fs",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/gd/build_object_table.js",
+      "source_location": "L13",
+      "weight": 1.0,
+      "source": "scripts_gd_build_object_table",
+      "target": "scripts_gd_build_object_table_gd",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/gd/build_object_table.js",
+      "source_location": "L8",
+      "weight": 1.0,
+      "source": "scripts_gd_build_object_table",
+      "target": "scripts_gd_build_object_table_gdpath_ogpath",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/gd/build_object_table.js",
+      "source_location": "L14",
+      "weight": 1.0,
+      "source": "scripts_gd_build_object_table",
+      "target": "scripts_gd_build_object_table_og",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/gd/build_object_table.js",
+      "source_location": "L7",
+      "weight": 1.0,
+      "source": "scripts_gd_build_object_table",
+      "target": "scripts_gd_build_object_table_path",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/gd/build_object_table.js",
+      "source_location": "L18",
+      "weight": 1.0,
+      "source": "scripts_gd_build_object_table",
+      "target": "scripts_gd_build_object_table_r",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/gd/build_object_table.js",
+      "source_location": "L17",
+      "weight": 1.0,
+      "source": "scripts_gd_build_object_table",
+      "target": "scripts_gd_build_object_table_rows",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "indirect_call",
+      "context": "argument",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "scripts/mathnet/fetch-pages.ts",
+      "source_location": "L51",
+      "weight": 1.0,
+      "source": "scripts_mathnet_fetch_pages_sleep",
+      "target": "scripts_gd_build_object_table_r"
     },
     {
       "relation": "contains",
@@ -28716,7 +33238,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "README.md",
-      "source_location": "L108",
+      "source_location": "L122",
       "weight": 1.0,
       "source": "readme_bentsa_eu",
       "target": "readme_credits",
@@ -28726,7 +33248,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "README.md",
-      "source_location": "L60",
+      "source_location": "L72",
       "weight": 1.0,
       "source": "readme_bentsa_eu",
       "target": "readme_development",
@@ -28736,7 +33258,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "README.md",
-      "source_location": "L93",
+      "source_location": "L105",
       "weight": 1.0,
       "source": "readme_bentsa_eu",
       "target": "readme_repository_layout",
@@ -28776,6 +33298,16 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "README.md",
+      "source_location": "L60",
+      "weight": 1.0,
+      "source": "readme_what_s_on_the_site",
+      "target": "readme_frame_window_gd",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "README.md",
       "source_location": "L7",
       "weight": 1.0,
       "source": "readme_what_s_on_the_site",
@@ -28796,7 +33328,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "README.md",
-      "source_location": "L62",
+      "source_location": "L74",
       "weight": 1.0,
       "source": "readme_development",
       "target": "readme_durak_multiplayer_storage",
@@ -28806,7 +33338,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "README.md",
-      "source_location": "L85",
+      "source_location": "L97",
       "weight": 1.0,
       "source": "readme_development",
       "target": "readme_rebuilding_the_contest_problem_index",
@@ -28816,7 +33348,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "README.md",
-      "source_location": "L77",
+      "source_location": "L89",
       "weight": 1.0,
       "source": "readme_development",
       "target": "readme_testing_the_durak_rules_engine",
@@ -28962,5 +33494,5 @@
       "source_file": "README.md"
     }
   ],
-  "built_at_commit": "7db3b524586a0dd3e5728dc75f96c02d541acf12"
+  "built_at_commit": "dcbcdf53d9de8f9e0823716463ba747c43fc6b2b"
 }

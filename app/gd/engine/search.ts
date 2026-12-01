@@ -33,14 +33,14 @@ export interface SearchOptions {
 }
 
 export const DEFAULT_OPTIONS: SearchOptions = {
-  maxStates: 14_000_000,
+  maxStates: 24_000_000,
   maxPerFrame: 1000,
   maxTicks: TPS * 60 * 6,
 };
 
 /** Slower and hungrier: for levels where two routes compete for the budget. */
 export const THOROUGH_OPTIONS: SearchOptions = {
-  maxStates: 26_000_000,
+  maxStates: 40_000_000,
   maxPerFrame: 2500,
   maxTicks: TPS * 60 * 6,
 };
@@ -64,7 +64,9 @@ class Grow<T extends Int32Array | Float32Array | Uint8Array> {
   ensure(n: number) {
     if (n <= this.arr.length) return;
     let cap = this.arr.length;
-    while (cap < n) cap *= 2;
+    // Grow by a quarter: these arrays reach hundreds of MB, and doubling
+    // would briefly need three times what is in use.
+    while (cap < n) cap = Math.ceil(cap * 1.25) + 1024;
     const next = new this.ctor(cap);
     next.set(this.arr as never);
     this.arr = next;
@@ -205,9 +207,11 @@ export function explore(
   onProgress?: (p: Progress) => void,
   onFrame?: (t: number, frontier: PState[]) => void,
 ): Graph {
-  const child0 = new Grow(Int32Array, 1 << 16);
-  const child1 = new Grow(Int32Array, 1 << 16);
-  const info = new Grow(Uint8Array, 1 << 16);
+  // Start near the expected size: ~400 states per tick of level.
+  const guess = Math.min(opts.maxStates, Math.max(1 << 16, Math.round((level.endX / 1.3) * 400)));
+  const child0 = new Grow(Int32Array, guess);
+  const child1 = new Grow(Int32Array, guess);
+  const info = new Grow(Uint8Array, guess);
   const cellY = new Grow(Float32Array, 1 << 12);
   const cellV = new Grow(Float32Array, 1 << 12);
 

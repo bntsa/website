@@ -1,16 +1,16 @@
 # Graph Report - db  (2026-12-01)
 
 ## Corpus Check
-- 137 files · ~1,276,742 words
+- 149 files · ~1,303,352 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 924 nodes · 1837 edges · 95 communities (40 shown, 55 thin omitted)
-- Extraction: 98% EXTRACTED · 2% INFERRED · 0% AMBIGUOUS · INFERRED: 29 edges (avg confidence: 0.69)
+- 1068 nodes · 2129 edges · 105 communities (51 shown, 54 thin omitted)
+- Extraction: 98% EXTRACTED · 2% INFERRED · 0% AMBIGUOUS · INFERRED: 35 edges (avg confidence: 0.71)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `7db3b524`
+- Built from commit: `dcbcdf53`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -110,6 +110,15 @@
 - Supabase Postgres (profiles, comps, results)
 - Upstash Redis room storage
 - Vercel deployment
+- search.ts
+- Analyzer.tsx
+- validate.ts
+- format.ts
+- StateMap
+- useRoom.ts
+- build_object_table.js
+- route.ts
+- deploy.sh
 
 ## God Nodes (most connected - your core abstractions)
 1. `apply()` - 24 edges
@@ -124,16 +133,16 @@
 10. `YearPage()` - 14 edges
 
 ## Surprising Connections (you probably didn't know these)
+- `sleep()` --indirect_call--> `r()`  [INFERRED]
+  app/contests/lib/hf.ts → scripts/gd/build_object_table.js
+- `useContestClock()` --indirect_call--> `r()`  [INFERRED]
+  app/contests/run/ContestRunner.tsx → scripts/gd/build_object_table.js
 - `RoomSlice` --references--> `StampedAction`  [EXTRACTED]
   lib/durak/store.ts → app/durak/engine/actions.ts
-- `Seat()` --indirect_call--> `card()`  [INFERRED]
-  app/durak/components/Seat.tsx → lib/durak/validate.ts
-- `Stock()` --indirect_call--> `card()`  [INFERRED]
-  app/durak/components/Table.tsx → lib/durak/validate.ts
 - `RoomClient()` --indirect_call--> `card()`  [INFERRED]
   app/durak/room/[code]/RoomClient.tsx → lib/durak/validate.ts
-- `generateStaticParams()` --references--> `COMPETITIONS`  [EXTRACTED]
-  app/unicomp/competitions/[slug]/[year]/page.tsx → lib/competitions.ts
+- `LevelView()` --indirect_call--> `r()`  [INFERRED]
+  app/gd/LevelView.tsx → scripts/gd/build_object_table.js
 
 ## Import Cycles
 - None detected.
@@ -143,11 +152,11 @@
 - **MathNet problem pipeline: crawl, index, fetch, render** — readme_mathnet_dataset, readme_huggingface_datasets_server, readme_build_mathnet_index_script, readme_contests_index_json, readme_contest_simulator, readme_katex_rendering [EXTRACTED 1.00]
 - **No-account, client-side-only state pattern** — readme_localstorage_persistence, readme_contest_history, readme_amoebae, readme_persistent_timer [INFERRED 0.85]
 
-## Communities (95 total, 55 thin omitted)
+## Communities (105 total, 54 thin omitted)
 
 ### Community 0 - "Durak Rules Engine and Table UI"
-Cohesion: 0.06
-Nodes (92): hashSeed(), mulberry32(), CardBack(), CardProps, PlayingCard(), SPOKEN_RANK, CAPS, DECK_SIZES (+84 more)
+Cohesion: 0.13
+Nodes (28): CardBack(), CardProps, PlayingCard(), SPOKEN_RANK, Props, ROLE_CLASS, ROLE_LABEL, Seat() (+20 more)
 
 ### Community 1 - "UniComp Archive Pages"
 Cohesion: 0.06
@@ -155,35 +164,35 @@ Nodes (73): AboutPage(), host(), metadata, BrowsePage(), metadata, CompetitionsP
 
 ### Community 2 - "Amoebae Puzzle Engine"
 Cohesion: 0.08
-Nodes (42): AmoebaeGame(), clampSize(), dailySeed(), GRADE_LABEL, neverChanges(), onClient(), onServer(), parseDifficulty() (+34 more)
+Nodes (44): AmoebaeGame(), clampSize(), dailySeed(), GRADE_LABEL, neverChanges(), onClient(), onServer(), parseDifficulty() (+36 more)
 
 ### Community 3 - "Site Architecture Documentation"
-Cohesion: 0.15
-Nodes (12): Amoebae — `/amoebae`, bentsa.eu, Contest Simulator — `/contests`, Credits, Development, Durak multiplayer storage, Olympiad Profile Database — `/db`, Open Durak — `/durak` (+4 more)
+Cohesion: 0.14
+Nodes (13): Amoebae — `/amoebae`, bentsa.eu, Contest Simulator — `/contests`, Credits, Development, Durak multiplayer storage, Frame Window — `/gd`, Olympiad Profile Database — `/db` (+5 more)
 
 ### Community 4 - "MathNet Index Build Scripts"
-Cohesion: 0.12
-Nodes (27): PROBLEM_TYPES, CACHE_DIR, main(), OUT_DIR, parseArgs(), ROOT, canonicalizeCompetitions(), encodeIndex() (+19 more)
+Cohesion: 0.10
+Nodes (30): IndexProblemRow, MathNetIndex, MathNetIndexMeta, PROBLEM_TYPES, CACHE_DIR, main(), OUT_DIR, parseArgs() (+22 more)
 
 ### Community 5 - "Olympiad Database Admin"
 Cohesion: 0.11
 Nodes (18): addContest(), addProfiles(), addResults(), formatName(), names, namesToAdd, metadata, AdminBar() (+10 more)
 
 ### Community 6 - "Contest Setup and Sampling"
-Cohesion: 0.14
-Nodes (10): FacetOption, TopicCounts, buildAttempt(), fetchIndex(), LoadedIndex, loadIndex(), ProblemMeta, DURATION_PRESETS (+2 more)
+Cohesion: 0.10
+Nodes (23): FacetOption, TopicCounts, fetchIndex(), LoadedIndex, loadIndex(), hashSeed(), mulberry32(), Rand (+15 more)
 
 ### Community 7 - "People Search and Folding"
 Cohesion: 0.17
 Nodes (25): PeopleSearch(), ProfileView(), CompetitionLabel, Appearance, byScore(), collect(), Contestant, dayTotal() (+17 more)
 
 ### Community 8 - "Contest Attempt Storage"
-Cohesion: 0.27
-Nodes (18): attemptKey(), attemptSnapshots, deleteAttempt(), emit(), emptyMeta(), hasStorage(), isQuotaError(), listeners (+10 more)
+Cohesion: 0.21
+Nodes (26): finishAttempt(), fetchImages(), getSessionImages(), attemptKey(), attemptSnapshots, deleteAttempt(), emit(), emptyMeta() (+18 more)
 
 ### Community 9 - "Contest Problem Fetching"
 Cohesion: 0.11
-Nodes (16): MarkdownErrorBoundary, MathMarkdown(), normalizeTexDelimiters(), parseShareParams(), SharedPaper, Attempt, AttemptProblem, AttemptSummary (+8 more)
+Nodes (17): buildAttempt(), fetchContestProblems(), fetchProblemContent(), fetchRow(), imageCache, RawRowResponse, sleep(), StaleIndexError (+9 more)
 
 ### Community 10 - "Durak Room Store and API"
 Cohesion: 0.22
@@ -210,12 +219,12 @@ Cohesion: 0.21
 Nodes (11): Chest(), Crab(), DecorProps, GULL_VARIANTS, GullVariant, Pebble(), Poof(), Seagull() (+3 more)
 
 ### Community 16 - "Contest History Screen"
-Cohesion: 0.31
-Nodes (8): HistoryScreen(), metadata, formatDate(), formatDuration(), getMetaSnapshot(), getServerMetaSnapshot(), countBy(), SetupScreen()
+Cohesion: 0.35
+Nodes (8): HistoryScreen(), metadata, formatDate(), formatDuration(), getMetaSnapshot(), getServerMetaSnapshot(), subscribeStore(), SetupScreen()
 
 ### Community 17 - "Contest Review Screen"
-Cohesion: 0.24
-Nodes (14): CountdownTimer(), finishAttempt(), buildShareLink(), formatClock(), fetchImages(), getSessionImages(), getAttemptSnapshot(), getServerAttemptSnapshot() (+6 more)
+Cohesion: 0.32
+Nodes (4): buildShareLink(), emptySubscribe(), useHydrated(), metadata
 
 ### Community 18 - "Landing Project Cards"
 Cohesion: 0.36
@@ -254,8 +263,8 @@ Cohesion: 0.11
 Nodes (19): katex, motion, next, dependencies, katex, motion, next, react (+11 more)
 
 ### Community 33 - "sampling.ts"
-Cohesion: 0.22
-Nodes (13): hashSeed(), mulberry32(), Rand, randInt(), randomSeedString(), shuffle(), EMPTY_FILTERS, filterPool() (+5 more)
+Cohesion: 0.20
+Nodes (29): beats(), rankOf(), activePlayers(), apply(), boutLimit(), boutSettled(), canAttack(), canDefend() (+21 more)
 
 ### Community 34 - "icpc_standings.py"
 Cohesion: 0.26
@@ -266,8 +275,8 @@ Cohesion: 0.35
 Nodes (9): cells_of(), find_results_table(), num(), parse_individual(), parse_teams_modern(), parse_teams_table(), The individual-results table is the one whose header row has Pos + Sum., rows_of() (+1 more)
 
 ### Community 36 - "hf.ts"
-Cohesion: 0.27
-Nodes (8): fetchContestProblems(), fetchProblemContent(), fetchRow(), imageCache, RawRowResponse, sleep(), StaleIndexError, ProblemContent
+Cohesion: 0.09
+Nodes (28): ALL_TRIGGERS_LOW, EXTRA_BOXES, GRAVITY_PORTALS, Kind, Level, LevelObject, MODE_PORTALS, num() (+20 more)
 
 ### Community 37 - "UniComp"
 Cohesion: 0.20
@@ -305,25 +314,65 @@ Nodes (5): current, fs, path, sorted, target
 Cohesion: 0.33
 Nodes (6): clamp(), Stack the slices vertically into a single transparent-background WebP., Shrink [y0,y1] padding so it never crosses a neighbouring text line., Merge a problem's line rects into one clip rect per source page., render(), slices_for()
 
+### Community 46 - "page.tsx"
+Cohesion: 0.14
+Nodes (27): applyOrb(), applyPad(), clampFall(), clampFly(), colCache, collide(), ColumnIndex, dashAngleFor() (+19 more)
+
+### Community 47 - "page.tsx"
+Cohesion: 0.23
+Nodes (9): Options(), deadlineOf(), legalAttacks(), maxPlayersFor(), onTheClock(), useRoom(), metadata, RoomClient() (+1 more)
+
+### Community 95 - "search.ts"
+Cohesion: 0.14
+Nodes (24): canonicalize(), deathInfo, initialState(), orbXs(), StepResult, WIN, analyse(), childOf() (+16 more)
+
+### Community 96 - "Analyzer.tsx"
+Cohesion: 0.13
+Nodes (23): Analyzer(), decodePasted(), GraphInfo, Meta, Phase, Progress, MODE_NAMES, ClickEvent (+15 more)
+
+### Community 97 - "validate.ts"
+Cohesion: 0.12
+Nodes (18): CAPS, DECK_SIZES, Props, THROW_IN, TIMERS, DeckSize, SUITS, AttackCap (+10 more)
+
+### Community 98 - "format.ts"
+Cohesion: 0.21
+Nodes (7): CountdownTimer(), MarkdownErrorBoundary, MathMarkdown(), formatClock(), normalizeTexDelimiters(), parseShareParams(), SharedPaper
+
+### Community 99 - "StateMap"
+Cohesion: 0.31
+Nodes (5): Mode, PState, flagsA(), flagsB(), StateMap
+
+### Community 100 - "useRoom.ts"
+Cohesion: 0.36
+Nodes (7): Action, StampedAction, GameState, pollDelay(), PollResponse, Room, RoomStatus
+
+### Community 101 - "build_object_table.js"
+Cohesion: 0.25
+Nodes (7): counts, fs, gd, [gdPath, ogPath], og, path, rows
+
+### Community 102 - "route.ts"
+Cohesion: 0.38
+Nodes (6): decodeLevelString(), DEMON, DIFFICULTY, GET(), LENGTH, parseResponse()
+
 ## Knowledge Gaps
-- **252 isolated node(s):** `BubbleConfig`, `DecorProps`, `GULL_VARIANTS`, `GULLS`, `BANNER` (+247 more)
+- **295 isolated node(s):** `BubbleConfig`, `DecorProps`, `GULL_VARIANTS`, `GULLS`, `BANNER` (+290 more)
   These have ≤1 connection - possible missing edges or undocumented components.
-- **55 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **54 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `shuffle()` connect `Amoebae Puzzle Engine` to `Durak Rules Engine and Table UI`?**
-  _High betweenness centrality (0.004) - this node is a cross-community bridge._
-- **Why does `StampedAction` connect `Durak Rules Engine and Table UI` to `Durak Room Store and API`?**
-  _High betweenness centrality (0.002) - this node is a cross-community bridge._
-- **Why does `dependencies` connect `dependencies` to `mongoose`, `package.json`?**
-  _High betweenness centrality (0.002) - this node is a cross-community bridge._
+- **Why does `r()` connect `Analyzer.tsx` to `UniComp Archive Pages`, `hf.ts`, `build_object_table.js`, `MathNet Index Build Scripts`, `Contest Attempt Storage`, `Contest Problem Fetching`?**
+  _High betweenness centrality (0.128) - this node is a cross-community bridge._
+- **Why does `BrowsePage()` connect `UniComp Archive Pages` to `Analyzer.tsx`?**
+  _High betweenness centrality (0.071) - this node is a cross-community bridge._
 - **Are the 4 inferred relationships involving `ContestRunner()` (e.g. with `getMetaSnapshot()` and `getServerAttemptSnapshot()`) actually correct?**
   _`ContestRunner()` has 4 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `BubbleConfig`, `DecorProps`, `GULL_VARIANTS` to the rest of the system?**
-  _252 weakly-connected nodes found - possible documentation gaps or missing edges._
+  _295 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Durak Rules Engine and Table UI` be split into smaller, more focused modules?**
-  _Cohesion score 0.05694980694980695 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.12878787878787878 - nodes in this community are weakly interconnected._
 - **Should `UniComp Archive Pages` be split into smaller, more focused modules?**
   _Cohesion score 0.0586340206185567 - nodes in this community are weakly interconnected._
+- **Should `Amoebae Puzzle Engine` be split into smaller, more focused modules?**
+  _Cohesion score 0.08080808080808081 - nodes in this community are weakly interconnected._

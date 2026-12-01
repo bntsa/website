@@ -62,6 +62,13 @@ export type StepResult = PState | null | typeof WIN;
 /** Why the last `step` call returned null (for diagnostics). */
 export const deathInfo = { obj: -1, reason: "" };
 
+/**
+ * Units by which hazard hitboxes are shrunk. 0 is the game's own hitboxes;
+ * the search raises it when a level is only impassable by a hair, because
+ * this re-implementation is not exact to the sub-unit.
+ */
+export const tolerance = { hazard: 0 };
+
 export function initialState(level: Level): PState {
   const s: PState = {
     x: 0,
@@ -275,7 +282,7 @@ export function step(level: Level, s: PState, held: boolean): StepResult {
   }
 
   portalsAndPads(level, n);
-  if (!collide(level, n, dx)) return null;
+  if (!collide(level, n, dx, s.y)) return null;
   if (n.x >= level.endX) return WIN;
   return n;
 }
@@ -356,10 +363,13 @@ function modePhysics(level: Level, n: PState, held: boolean) {
       }
       break;
     case Mode.Ship: {
+      // Factors fitted to a real 2.2 trace by gd-simulate (OpenGD's 2.1 values
+      // are 0.5 / 0.4 / 0.32 / 0.48): stronger hold while falling, weaker
+      // pull when released while rising. Ship gravity ignores speed.
       const size = n.mini ? 0.85 : 1;
-      const falling = up > 0 ? n.vy < g : n.vy > -g;
-      const acc = held ? (falling ? -0.5 : -0.4) : (falling ? 0.8 : 1.2) * 0.4;
-      n.vy -= (g * DTS * up * acc) / size;
+      const falling = up > 0 ? n.vy < 0.9582 : n.vy > -0.9582;
+      const acc = held ? (falling ? -0.5376 : -0.3902) : falling ? 0.8 * 0.3978 : 1.2 * 0.3422;
+      n.vy -= (0.9582 * DTS * up * acc) / size;
       clampFly(n);
       break;
     }
@@ -604,7 +614,7 @@ function applyPad(level: Level, n: PState, o: LevelObject): boolean {
 }
 
 /** Resolve solids, slopes, the corridor and hazards. Returns false on death. */
-function collide(level: Level, n: PState, dx: number): boolean {
+function collide(level: Level, n: PState, dx: number, prevY: number): boolean {
   const h = half(n);
   const flyer = isFlyer(n.mode);
   const wave = n.mode === Mode.Wave;
@@ -661,9 +671,12 @@ function collide(level: Level, n: PState, dx: number): boolean {
         c === 1 ? o.minY + H * f : c === 0 ? o.maxY - H * f : c === 2 ? o.maxY - H * f : o.minY + H * f;
       const slope = (rises ? 1 : -1) * (H / W);
       const stol = 10 * scale + Math.abs(slope) * dx * 2;
+      // Only an icon arriving from the walkable side gets caught: last tick it
+      // was no deeper than the surface's own movement since then.
+      const reach = Math.abs(slope) * dx + Math.abs(n.vy * DTS) + 1;
       if (n.up > 0) {
         const bottom = n.y - h;
-        if (bottom <= surf + 0.01 && bottom >= surf - stol && toward <= Math.max(0, slope * dx / DTS) + 0.5) {
+        if (bottom <= surf + 0.01 && bottom >= surf - stol && prevY - h >= surf - reach && toward <= Math.max(0, slope * dx / DTS) + 0.5) {
           const t = surf + h;
           if (!(t <= land)) {
             land = t;
@@ -672,7 +685,7 @@ function collide(level: Level, n: PState, dx: number): boolean {
         }
       } else {
         const top = n.y + h;
-        if (top >= surf - 0.01 && top <= surf + stol && toward <= Math.max(0, -slope * dx / DTS) + 0.5) {
+        if (top >= surf - 0.01 && top <= surf + stol && prevY + h <= surf + reach && toward <= Math.max(0, -slope * dx / DTS) + 0.5) {
           const t = surf - h;
           if (!(t >= land)) {
             land = t;
@@ -685,7 +698,13 @@ function collide(level: Level, n: PState, dx: number): boolean {
 
   if (!Number.isNaN(land)) {
     n.y = land;
-    n.vy = Number.isNaN(slopeVy) ? 0 : slopeVy;
+    // Riding a slope carries the icon along it (and off the top).
+    if (Number.isNaN(slopeVy)) n.vy = 0;
+    else if (flyer) {
+      // GD keeps a flyer's own speed only if it is already climbing hard;
+      // the slope moves it by position, not by velocity.
+      if (!(n.vy * n.up > 5)) n.vy = 0;
+    } else n.vy = slopeVy;
     n.ground = true;
     if (!flyer) n.accel = false;
     if (n.dashOn) n.dashOn = false;
@@ -721,7 +740,7 @@ function collide(level: Level, n: PState, dx: number): boolean {
         return false;
       }
     } else if (o.kind === Kind.Hazard) {
-      if (touches(o, n.x, n.y, h, 0)) {
+      if (touches(o, n.x, n.y, h, tolerance.hazard)) {
         deathInfo.obj = o.index;
         deathInfo.reason = "hit a hazard";
         return false;
