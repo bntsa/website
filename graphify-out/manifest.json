@@ -150,9 +150,9 @@
     "semantic_hash": "27ab0ec9e97009eb5ee4ba879784a9e5"
   },
   "package.json": {
-    "mtime": 1784925618.5492487,
-    "ast_hash": "0b5fadbb40f1a28eb0d910458d61f99c",
-    "semantic_hash": "0b5fadbb40f1a28eb0d910458d61f99c"
+    "mtime": 1796132923.4928894,
+    "ast_hash": "6899d57529f7cc0b699ea2e2d6537c25",
+    "semantic_hash": ""
   },
   "postcss.config.mjs": {
     "mtime": 1769717462.5249405,
@@ -235,9 +235,9 @@
     "semantic_hash": "b9cdcdcde2f467e070fc3849581ab10f"
   },
   ".claude/launch.json": {
-    "mtime": 1784755027.871812,
-    "ast_hash": "4913d2ceea290a14d555e4fdce5f6bad",
-    "semantic_hash": "4913d2ceea290a14d555e4fdce5f6bad"
+    "mtime": 1796133195.3705063,
+    "ast_hash": "bad4e77af3ca2584ec792a900e759d1d",
+    "semantic_hash": ""
   },
   "app/_landing/Sealife.tsx": {
     "mtime": 1784277448.014709,
@@ -515,9 +515,9 @@
     "semantic_hash": "37f06c10765900aed49df4278bc26668"
   },
   "data/results.json": {
-    "mtime": 1784894835.1404855,
-    "ast_hash": "729543234a78d07c9e47f1f640163e7f",
-    "semantic_hash": "729543234a78d07c9e47f1f640163e7f"
+    "mtime": 1796132856.491153,
+    "ast_hash": "99aa91b8498531c78f91f85ab0b81789",
+    "semantic_hash": ""
   },
   "data/transcripts.json": {
     "mtime": 1784894835.1290941,
@@ -525,9 +525,9 @@
     "semantic_hash": "3e549262111be5b132b4f290eabd236f"
   },
   "lib/competitions.ts": {
-    "mtime": 1784894834.7007241,
-    "ast_hash": "13cfb4dfec1dc7fb4386a9b342aec366",
-    "semantic_hash": "13cfb4dfec1dc7fb4386a9b342aec366"
+    "mtime": 1796132858.6616333,
+    "ast_hash": "e5add554c6dc1fab9a3fef260e90b5f4",
+    "semantic_hash": ""
   },
   "lib/people.ts": {
     "mtime": 1784925618.541281,
@@ -580,9 +580,9 @@
     "semantic_hash": "c0ef0812eb6550c2a1f303e9089799b4"
   },
   "app/durak/engine/actions.ts": {
-    "mtime": 1788558835.6595454,
-    "ast_hash": "c26fe1229839dbcb58f8b0cc9a88d77d",
-    "semantic_hash": "c26fe1229839dbcb58f8b0cc9a88d77d"
+    "mtime": 1796131635.0075274,
+    "ast_hash": "e256ac6940bdfe1510c84cddfc7f0a8f",
+    "semantic_hash": ""
   },
   "app/durak/engine/cards.ts": {
     "mtime": 1788558760.4546423,
@@ -590,14 +590,14 @@
     "semantic_hash": "4d4a193a78edceae56a61db0f368f395"
   },
   "app/durak/engine/reducer.ts": {
-    "mtime": 1788560179.5297332,
-    "ast_hash": "76b2aa12b77534d3ca6e2ac121063838",
-    "semantic_hash": "76b2aa12b77534d3ca6e2ac121063838"
+    "mtime": 1796131635.0213146,
+    "ast_hash": "c525761caffc626a69c2ad49d91375c9",
+    "semantic_hash": ""
   },
   "app/durak/engine/types.ts": {
-    "mtime": 1788560179.5287187,
-    "ast_hash": "94b24ce5f883cd2f886f43dfedb65db3",
-    "semantic_hash": "94b24ce5f883cd2f886f43dfedb65db3"
+    "mtime": 1796131635.0065136,
+    "ast_hash": "f6544f438926fd12314b4b4424e0867e",
+    "semantic_hash": ""
   },
   "app/durak/layout.tsx": {
     "mtime": 1788559574.3364425,
@@ -620,9 +620,9 @@
     "semantic_hash": "cd895b2ab1ba2764ca6e12821d267aef"
   },
   "app/durak/room/[code]/RoomClient.tsx": {
-    "mtime": 1788560824.1852949,
-    "ast_hash": "50324f840ad5990a0d39558ed3ce3959",
-    "semantic_hash": "50324f840ad5990a0d39558ed3ce3959"
+    "mtime": 1796131736.735581,
+    "ast_hash": "50eabac3422694f082e10968b82f1e1c",
+    "semantic_hash": ""
   },
   "app/durak/room/[code]/page.tsx": {
     "mtime": 1788559694.2215235,
@@ -635,14 +635,14 @@
     "semantic_hash": "ea794c2ab4a2bd130c24f2223fe9c0b1"
   },
   "lib/durak/validate.ts": {
-    "mtime": 1788559198.7269092,
-    "ast_hash": "07cef4152c2a80a6a139624334d18e3b",
-    "semantic_hash": "07cef4152c2a80a6a139624334d18e3b"
+    "mtime": 1796131635.0085342,
+    "ast_hash": "f5394af03d0ea02e80d628162b21c18a",
+    "semantic_hash": ""
   },
   "public/people-index.json": {
-    "mtime": 1784894840.5934477,
-    "ast_hash": "2465b631bdf197a32e2797a975308aff",
-    "semantic_hash": "2465b631bdf197a32e2797a975308aff"
+    "mtime": 1796132954.419433,
+    "ast_hash": "d019ab38bffd87d8ffb8ec635e8ebf32",
+    "semantic_hash": ""
   },
   "scripts/durak-fuzz.ts": {
     "mtime": 1788559094.5517206,
@@ -4518,5 +4518,65 @@
     "mtime": 1784894836.841323,
     "ast_hash": "b990b0beaca1de2091fad7586e873fa0",
     "semantic_hash": "b990b0beaca1de2091fad7586e873fa0"
+  },
+  "scripts/unicomp/build_people_index.js": {
+    "mtime": 1796132869.3694823,
+    "ast_hash": "8003a656cca89fbfd9f09570e13c012a",
+    "semantic_hash": ""
+  },
+  "scripts/unicomp/check_transcripts.js": {
+    "mtime": 1796132869.398863,
+    "ast_hash": "79cb5d63544d6f6cc0ff5cb9a01538dd",
+    "semantic_hash": ""
+  },
+  "scripts/unicomp/extract.py": {
+    "mtime": 1796132856.9475038,
+    "ast_hash": "a865c126eafb9c2b1c1b91d1386fd8b6",
+    "semantic_hash": ""
+  },
+  "scripts/unicomp/icpc_sources.json": {
+    "mtime": 1796132857.1471188,
+    "ast_hash": "2ac56a224a095f18faddb93329586880",
+    "semantic_hash": ""
+  },
+  "scripts/unicomp/icpc_standings.py": {
+    "mtime": 1796132857.179562,
+    "ast_hash": "b8b87e34a3078e9ab5d1bb2b09a64419",
+    "semantic_hash": ""
+  },
+  "scripts/unicomp/icpc_wf.py": {
+    "mtime": 1796132857.218004,
+    "ast_hash": "53928ca1f80a5e3ff0e3b39f797d582b",
+    "semantic_hash": ""
+  },
+  "scripts/unicomp/merge_problems.js": {
+    "mtime": 1796132869.5624793,
+    "ast_hash": "cbe0536ed2137767392831d489e9c8bd",
+    "semantic_hash": ""
+  },
+  "scripts/unicomp/merge_transcripts.js": {
+    "mtime": 1796132869.6389346,
+    "ast_hash": "494924db985c69457f37af30d4362e76",
+    "semantic_hash": ""
+  },
+  "scripts/unicomp/render.py": {
+    "mtime": 1796132856.9823067,
+    "ast_hash": "624fa30581e84ed1db1851397a975b06",
+    "semantic_hash": ""
+  },
+  "scripts/unicomp/results_build.py": {
+    "mtime": 1796132857.021437,
+    "ast_hash": "dfb7821ddd0dd87828f149b7234b4cf7",
+    "semantic_hash": ""
+  },
+  "scripts/unicomp/results_fetch.py": {
+    "mtime": 1796132857.0776267,
+    "ast_hash": "c2d28392d6e95a6e121f4b3a9e4340c8",
+    "semantic_hash": ""
+  },
+  "app/unicomp/README.md": {
+    "mtime": 1796133139.2730062,
+    "ast_hash": "57ce738bba823dd669444e199b312e29",
+    "semantic_hash": ""
   }
 }

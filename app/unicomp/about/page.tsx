@@ -77,9 +77,11 @@ export default function AboutPage() {
           transcripts; the one that has none is excluded from keyword search.
         </li>
         <li>
-          <strong>Solutions are not transcribed yet.</strong> They are roughly
-          five times the volume of the statements; until they are done, revealing
-          a solution shows the crop from the original paper.
+          <strong>Most solutions are not transcribed yet.</strong> They are
+          roughly five times the volume of the statements. Only the IMC 2026
+          solutions, which were added from the organisers&rsquo; PDFs rather than
+          the archive collection, are typeset as LaTeX; for every other edition,
+          revealing a solution shows the crop from the original paper.
         </li>
         <li>
           <strong>ICPC coverage varies by year.</strong> Every World Finals from

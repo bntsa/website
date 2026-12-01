@@ -44,7 +44,9 @@ export default function Home() {
       ),
     0,
   );
-  const withSolutions = PROBLEMS.filter((p) => p.solution_image).length;
+  const withSolutions = PROBLEMS.filter(
+    (p) => p.solution_image || p.solution_latex,
+  ).length;
 
   return (
     <>
