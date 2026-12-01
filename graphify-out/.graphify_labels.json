@@ -93,5 +93,15 @@
   "91": "Supabase Auth password gate",
   "92": "Supabase Postgres (profiles, comps, results)",
   "93": "Upstash Redis room storage",
-  "94": "Vercel deployment"
+  "94": "Vercel deployment",
+  "95": "search.ts",
+  "96": "Analyzer.tsx",
+  "97": "validate.ts",
+  "98": "format.ts",
+  "99": "StateMap",
+  "100": "useRoom.ts",
+  "101": "build_object_table.js",
+  "102": "route.ts",
+  "103": "deploy.sh",
+  "104": "ProblemTabs.tsx"
 }

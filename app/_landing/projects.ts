@@ -42,6 +42,13 @@ export const PROJECTS: Project[] = [
     tag: "Play",
   },
   {
+    title: "Frame Window",
+    blurb:
+      "Enter a Geometry Dash level ID and see how precise every click has to be, measured tick by tick at the game's 240 Hz physics rate.",
+    href: "/gd",
+    tag: "Live",
+  },
+  {
     title: "Something's brewing…",
     blurb: "The next project is still down here somewhere, taking shape in the dark.",
     href: null,
