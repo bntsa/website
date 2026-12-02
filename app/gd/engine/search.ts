@@ -202,9 +202,9 @@ class StateMap {
     return this.put(Math.round(s.y / by), Math.round(s.vy / bv), Math.round(s.x * 4), flagsA(s), flagsB(s), -1);
   }
   /** Stores v (≥ 0) for this state's cell unless one is there; returns the stored index. */
-  add(s: PState, by: number, bv: number, v: number): number {
+  add(s: PState, by: number, bv: number, v: number, bx = 0.25): number {
     if (this.count * 2 > this.mask) this.grow();
-    return this.put(Math.round(s.y / by), Math.round(s.vy / bv), Math.round(s.x * 4), flagsA(s), flagsB(s), v);
+    return this.put(Math.round(s.y / by), Math.round(s.vy / bv), Math.round(s.x / bx), flagsA(s), flagsB(s), v);
   }
 }
 
@@ -253,7 +253,8 @@ export function explore(
   const m2 = new StateMap();
   let order = new Int32Array(4096);
   let rng = 12345;
-  let lastCell = 0.25;
+  /** Last cell size per form (mode | mini), so each starts near its own scale. */
+  const lastCell = new Map<number, number>();
   for (let t = 0; ; t++) {
     const base = frameStart[t];
     const nextBase = base + frontier.length;
@@ -331,27 +332,63 @@ export function explore(
         const i = shuffled[o];
         order[counts[bucket(i)]++] = i;
       }
-      let by = Math.max(0.25, lastCell / 1.5);
-      let bv = by / 10;
+      // The cap is shared fairly between forms (mode and size): a portal's
+      // few new arrivals would otherwise be thinned at the scale of the many
+      // states that skipped it, and die out before they can prove themselves.
+      // Small groups keep everything; the rest split what is left.
+      const formOf = (q: PState) => q.mode | (q.mini ? 8 : 0);
+      const size = new Map<number, number>();
+      for (const q of next) size.set(formOf(q), (size.get(formOf(q)) ?? 0) + 1);
+      const allot = new Map<number, number>();
+      const bys = new Map<number, number>();
+      {
+        const groups = [...size.entries()].sort((a, b) => a[1] - b[1]);
+        let left = cap;
+        groups.forEach(([form, n], k) => {
+          const share = Math.max(1, Math.floor(left / (groups.length - k)));
+          const a = Math.min(n, share);
+          allot.set(form, a);
+          left = Math.max(0, left - a);
+          bys.set(form, a >= n ? EXACT_Y : Math.max(0.25, (lastCell.get(form) ?? 0.25) / 1.5));
+        });
+      }
       let remap: Int32Array | null = null;
       let kept: PState[] = [];
+      const keptOf = new Map<number, number>();
       for (;;) {
         m2.clear();
         remap = new Int32Array(next.length);
         kept = [];
+        keptOf.clear();
         for (let o = 0; o < next.length; o++) {
           const i = order[o];
-          const hit = m2.add(next[i], by, bv, kept.length);
+          const form = formOf(next[i]);
+          const by = bys.get(form)!;
+          // x is coarsened too: rotated portals spread one tick's states over
+          // many x positions, each of which would otherwise be its own cell.
+          const hit = m2.add(next[i], by, by === EXACT_Y ? EXACT_V : by / 10, kept.length, Math.max(0.25, by));
           if (hit === kept.length) {
             remap[i] = hit;
             kept.push(next[i]);
+            keptOf.set(form, (keptOf.get(form) ?? 0) + 1);
           } else remap[i] = PRUNED_BASE - hit;
         }
-        if (kept.length <= cap || by > 300) break;
-        by *= 1.25;
-        bv *= 1.25;
+        let again = false;
+        for (const [form, k] of keptOf) {
+          const by = bys.get(form)!;
+          if (k > allot.get(form)! && by <= 300) {
+            bys.set(form, by === EXACT_Y ? 0.25 : by * 1.25);
+            again = true;
+          }
+        }
+        if (!again) break;
       }
-      lastCell = by;
+      let by = 0.25;
+      for (const [form, b] of bys) {
+        if (b !== EXACT_Y) lastCell.set(form, b);
+        by = Math.max(by, b);
+      }
+      const bv = by / 10;
       pruned += next.length - kept.length;
       prunedFrames++;
       cellY.arr[t + 1] = by;
@@ -519,12 +556,16 @@ const TICK_COST = 0.001;
  */
 const HOLD_COST = 0.004;
 /**
- * Reward for going through a mode portal. Levels funnel you into their
- * portals, but where this simulation leaves a gap (a slightly small hitbox,
- * a trigger it doesn't run) the route would otherwise slip past one and play
- * the rest of the level in the wrong mode.
+ * Reward for going through a mode or size portal. Levels funnel you into
+ * their portals, but where this simulation leaves a gap (a slightly small
+ * hitbox, a trigger or dual icon it doesn't run) the route would otherwise
+ * slip past one and play the rest of the level in the wrong form. It outweighs
+ * any section's clicks, so a portal is skipped only when every way through it
+ * dies.
  */
-const PORTAL_BONUS = 3;
+const PORTAL_BONUS = 40;
+/** packInfo bits that portals change: the mode (0–2) and mini (5). */
+const FORM_BITS = 0x27;
 const NEG = -1e30;
 
 /** log P(|error| < m − ½ tick) for a player aiming at a tick with m safe ticks each side. */
@@ -562,7 +603,7 @@ interface RouteValues {
  * the best one can be replayed exactly; margins still count every tick the
  * generous verdict allows, as that is what a player experiences.
  */
-function routeValues(g: Graph, strict: boolean): RouteValues {
+export function routeValues(g: Graph, strict: boolean): RouteValues {
   const n = g.total;
   const c0 = g.child0,
     c1 = g.child1;
@@ -588,13 +629,13 @@ function routeValues(g: Graph, strict: boolean): RouteValues {
   const val = (c: number, V: Float32Array) =>
     c === WON ? 0 : c >= 0 ? V[c] : !strict && c <= PRUNED_BASE ? V[repOf(c)] : NEG;
   const may = (c: number) => (strict ? c === WON || (c >= 0 && g.alive[c] === 1) : true);
-  const mode = (c: number) => (c >= 0 ? g.info[c] & 7 : c <= PRUNED_BASE ? g.info[repOf(c)] & 7 : -1);
+  const form = (c: number) => (c >= 0 ? g.info[c] & FORM_BITS : c <= PRUNED_BASE ? g.info[repOf(c)] & FORM_BITS : -1);
   for (let u = n - 1; u >= 0; u--) {
     const a = c0[u],
       b = c1[u];
-    const m0 = g.info[u] & 7;
-    const bonusA = mode(a) >= 0 && mode(a) !== m0 ? PORTAL_BONUS : 0;
-    const bonusB = mode(b) >= 0 && mode(b) !== m0 ? PORTAL_BONUS : 0;
+    const f0 = g.info[u] & FORM_BITS;
+    const bonusA = form(a) >= 0 && form(a) !== f0 ? PORTAL_BONUS : 0;
+    const bonusB = form(b) >= 0 && form(b) !== f0 ? PORTAL_BONUS : 0;
     // held input 0: keep → a, switch → b
     let keep = val(a, V0) + bonusA;
     let best = keep;
@@ -817,10 +858,11 @@ export function analyse(g: Graph, maxBacktracks = 60000): Path {
         swC = kk ? c0 : c1;
       const runB = kk ? R.runB1 : R.runB0,
         runF = kk ? R.runF1 : R.runF0;
-      const keepV = val(keepC, kk ? R.V1 : R.V0);
+      const edge = (c: number) => (c >= 0 && (g.info[c] & FORM_BITS) !== (g.info[u] & FORM_BITS) ? PORTAL_BONUS : 0);
+      const keepV = val(keepC, kk ? R.V1 : R.V0) + edge(keepC);
       let swV = NEG;
       if (runF[u] > 0 && (swC === WON || (swC >= 0 && g.alive[swC] === 1)))
-        swV = MARGIN_SCORE[Math.min(runB[u] + 1, runF[u])] - CLICK_COST + val(swC, kk ? R.V0 : R.V1);
+        swV = MARGIN_SCORE[Math.min(runB[u] + 1, runF[u])] - CLICK_COST + val(swC, kk ? R.V0 : R.V1) + edge(swC);
       const flip = swV > keepV;
       const inp = flip ? 1 - kk : kk;
       const c = flip ? swC : keepC;
@@ -892,8 +934,10 @@ export function analyse(g: Graph, maxBacktracks = 60000): Path {
       parent: number;
       inp: number;
       cost: number;
+      /** Portal bonuses earned on the way, so they count as in the route values. */
+      bonus: number;
     }
-    const nodes: Node[][] = [[{ s: states[t0], k: t0 > 0 ? inputs[t0 - 1] : 0, parent: -1, inp: -1, cost: 0 }]];
+    const nodes: Node[][] = [[{ s: states[t0], k: t0 > 0 ? inputs[t0 - 1] : 0, parent: -1, inp: -1, cost: 0, bonus: 0 }]];
     let won0: { t: number; i: number; inp: number } | null = null;
     let by = 0.25;
     for (let t = t0; t < until && !won0; t++) {
@@ -918,7 +962,8 @@ export function analyse(g: Graph, maxBacktracks = 60000): Path {
             break;
           }
           if (r === null) continue;
-          children.push({ s: r, k: inp, parent: i, inp, cost: p.cost + (inp === p.k ? 0 : 1) });
+          const bonus = p.bonus + ((packInfo(r) & FORM_BITS) !== (packInfo(p.s) & FORM_BITS) ? PORTAL_BONUS : 0);
+          children.push({ s: r, k: inp, parent: i, inp, cost: p.cost + (inp === p.k ? 0 : 1), bonus });
         }
       }
       if (won0) break;
@@ -948,7 +993,7 @@ export function analyse(g: Graph, maxBacktracks = 60000): Path {
       for (let i = 0; i < last.length; i++) {
         const f = anchor.find(until, last[i].s);
         if (f.u < 0 || g.loose[f.u] !== 1) continue;
-        const v = (last[i].k ? V1 : V0)[f.u] - 0.3 * last[i].cost;
+        const v = (last[i].k ? V1 : V0)[f.u] + last[i].bonus - 0.3 * last[i].cost;
         if (v > bestV) {
           bestV = v;
           best = i;
@@ -1017,6 +1062,11 @@ export function analyse(g: Graph, maxBacktracks = 60000): Path {
     const lsw: boolean[] = [];
     const swVal: number[] = [];
     const Vn = k === 1 ? V0 : V1;
+    // Portal bonuses earned along the keep chain count towards switching
+    // after them, as they do in the route values; otherwise every switch past
+    // a portal looks worse than one before it and the walk defers it forever.
+    const formOf = (q: PState) => packInfo(q) & FORM_BITS;
+    let earned = 0;
     let keepWins = false;
     let K = S,
       KL = SL,
@@ -1041,7 +1091,7 @@ export function analyse(g: Graph, maxBacktracks = 60000): Path {
         const ok = b.u >= 0 && g.loose[b.u] === 1;
         lsw.push(ok);
         certain.push(ok && b.exact && g.alive[b.u] === 1);
-        swVal.push(ok ? Vn[b.u] : NEG);
+        swVal.push(ok ? Vn[b.u] + earned + (formOf(SW) !== formOf(K) ? PORTAL_BONUS : 0) : NEG);
         swAt.push(b);
       }
       const KN = exactStep(level, K, k === 1);
@@ -1051,6 +1101,7 @@ export function analyse(g: Graph, maxBacktracks = 60000): Path {
       }
       if (KN === null) break;
       KL = locate(g, anchor, t + 1, KN, KL, k);
+      if (formOf(KN) !== formOf(K)) earned += PORTAL_BONUS;
       K = KN;
       t++;
     }

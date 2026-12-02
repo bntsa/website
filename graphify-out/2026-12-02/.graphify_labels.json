@@ -48,7 +48,7 @@
   "46": "page.tsx",
   "47": "page.tsx",
   "48": "eslint.config.mjs",
-  "49": "validate.ts",
+  "49": "page.tsx",
   "50": "postcss.config.mjs",
   "51": "Adaptive polling client (0.9s–15s backoff)",
   "52": "Amoebae (/amoebae)",
@@ -96,13 +96,9 @@
   "94": "Vercel deployment",
   "95": "search.ts",
   "96": "Analyzer.tsx",
-  "97": "RoomClient.tsx",
   "98": "format.ts",
   "99": "StateMap",
-  "100": "useRoom.ts",
   "101": "build_object_table.js",
   "102": "route.ts",
-  "103": "deploy.sh",
-  "104": "ProblemTabs.tsx",
-  "105": "level-proxy.worker.js"
+  "103": "deploy.sh"
 }

@@ -68,7 +68,15 @@ export default function LevelView({ level, path, events, selected, onSelect, gho
   const wrapRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const stripRef = useRef<HTMLCanvasElement>(null);
-  const cam = useRef({ x: -120, zoom: 1.4 });
+  /**
+   * y: bottom edge of the view. dy: in follow mode, the viewer's offset from
+   * the path-following framing. snap: frame the icon on the next draw.
+   */
+  const cam = useRef({ x: -120, zoom: 1.4, y: -40, dy: 0, snap: true });
+  /** Follow mode: scrolling along the level keeps the icon framed vertically. */
+  const [follow, setFollow] = useState(true);
+  /** Bottom of the view from the automatic framing, as last drawn. */
+  const autoY = useRef(-40);
   const [size, setSize] = useState({ w: 800, h: 380 });
   const [playing, setPlaying] = useState(false);
   const [speed, setSpeed] = useState(1);
@@ -76,7 +84,7 @@ export default function LevelView({ level, path, events, selected, onSelect, gho
   const playhead = useRef(0);
   const [, force] = useState(0);
   const redraw = useCallback(() => force((n) => n + 1), []);
-  const drag = useRef<{ x: number; camX: number; moved: boolean } | null>(null);
+  const drag = useRef<{ x: number; y: number; camX: number; camY: number; moved: boolean } | null>(null);
   /** Where each decision marker was last drawn (CSS px), for hit-testing clicks. */
   const markers = useRef<{ k: number; x: number; y: number }[]>([]);
 
@@ -102,6 +110,7 @@ export default function LevelView({ level, path, events, selected, onSelect, gho
     const t = Math.max(0, Math.min(totalTicks, focus.tick));
     playhead.current = t;
     cam.current.x = path.xs[t] - size.w / cam.current.zoom / 2.6;
+    cam.current.snap = true;
     // No redraw needed: the drawing effect below runs after this one.
   }, [focus, path, size.w, totalTicks]);
 
@@ -154,6 +163,19 @@ export default function LevelView({ level, path, events, selected, onSelect, gho
       }
       const py = n ? sum / n : 15;
       camY = Math.max(-40, py - (H / zoom) * 0.42);
+    }
+    autoY.current = camY;
+    // Dragging pans freely in either mode; otherwise follow mode tracks the
+    // icon (with the viewer's offset), and so does playback.
+    {
+      const c = cam.current;
+      if (c.snap) {
+        c.y = camY;
+        c.dy = 0;
+        c.snap = false;
+      } else if ((follow || playing) && !drag.current) c.y = camY + c.dy;
+      c.y = Math.max(-40, c.y);
+      camY = c.y;
     }
     const sx = (x: number) => (x - camX) * zoom;
     const sy = (y: number) => H - (y - camY) * zoom;
@@ -549,7 +571,7 @@ export default function LevelView({ level, path, events, selected, onSelect, gho
   };
 
   const onPointerDown = (e: React.PointerEvent) => {
-    drag.current = { x: e.clientX, camX: cam.current.x, moved: false };
+    drag.current = { x: e.clientX, y: e.clientY, camX: cam.current.x, camY: cam.current.y, moved: false };
     try {
       (e.target as Element).setPointerCapture(e.pointerId);
     } catch {
@@ -558,14 +580,18 @@ export default function LevelView({ level, path, events, selected, onSelect, gho
   };
   const onPointerMove = (e: React.PointerEvent) => {
     if (!drag.current) return;
-    const dx = e.clientX - drag.current.x;
-    if (Math.abs(dx) > 3) drag.current.moved = true;
+    const dx = e.clientX - drag.current.x,
+      dy = e.clientY - drag.current.y;
+    if (Math.abs(dx) > 3 || Math.abs(dy) > 3) drag.current.moved = true;
     cam.current.x = drag.current.camX - dx / cam.current.zoom;
+    cam.current.y = Math.max(-40, drag.current.camY + dy / cam.current.zoom);
     redraw();
   };
   const onPointerUp = (e: React.PointerEvent) => {
     const d = drag.current;
     drag.current = null;
+    // Follow mode carries on from where the drag left the view.
+    cam.current.dy = cam.current.y - autoY.current;
     if (d && !d.moved) {
       const hit = hitEvent(e.clientX, e.clientY);
       onSelect(hit);
@@ -583,6 +609,11 @@ export default function LevelView({ level, path, events, selected, onSelect, gho
         const wx = c.x + (e.clientX - r.left) / c.zoom;
         c.zoom = Math.max(0.15, Math.min(6, c.zoom * Math.exp(-e.deltaY * 0.0015)));
         c.x = wx - (e.clientX - r.left) / c.zoom;
+      } else if (e.shiftKey) {
+        // Shift + wheel pans vertically (some browsers report it as deltaX).
+        const d = Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+        c.y = Math.max(-40, c.y - d / c.zoom);
+        c.dy = c.y - autoY.current;
       } else {
         const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
         c.x += d / c.zoom;
@@ -598,6 +629,7 @@ export default function LevelView({ level, path, events, selected, onSelect, gho
     const r = (e.currentTarget as HTMLCanvasElement).getBoundingClientRect();
     const x = ((e.clientX - r.left) / r.width) * (endX + 60);
     cam.current.x = x - size.w / cam.current.zoom / 2;
+    cam.current.snap = true;
     if (path) playhead.current = Math.min(totalTicks, lowerBound(path.xs, x));
     redraw();
   };
@@ -619,7 +651,7 @@ export default function LevelView({ level, path, events, selected, onSelect, gho
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
         onPointerUp={onPointerUp}
-        aria-label="Level view: drag to scroll, Ctrl+wheel to zoom, click a marker to inspect it"
+        aria-label="Level view: drag to pan, Shift+wheel to scroll vertically, Ctrl+wheel to zoom, click a marker to inspect it"
       />
       <canvas
         ref={stripRef}
@@ -663,10 +695,21 @@ export default function LevelView({ level, path, events, selected, onSelect, gho
         <label className={styles.check}>
           <input type="checkbox" checked={showHitboxes} onChange={(e) => setShowHitboxes(e.target.checked)} /> Hitboxes
         </label>
+        <label className={styles.check} title="Keep the icon in view vertically while scrolling along the level">
+          <input
+            type="checkbox"
+            checked={follow}
+            onChange={(e) => {
+              setFollow(e.target.checked);
+              if (e.target.checked) cam.current.snap = true;
+            }}
+          />{" "}
+          Follow icon
+        </label>
         <span className={styles.legend}>
           <i style={{ background: "#7fdcff" }} /> released <i style={{ background: "#ffb347" }} /> held
         </span>
-        <span className={styles.hint}>Drag or scroll to move · Ctrl + scroll to zoom · click a dot</span>
+        <span className={styles.hint}>Drag to move · Shift + scroll for up/down · Ctrl + scroll to zoom · click a dot</span>
       </div>
     </div>
   );

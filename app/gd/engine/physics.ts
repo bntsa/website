@@ -107,18 +107,24 @@ function half(s: PState): number {
 }
 const isFlyer = (m: Mode) => m === Mode.Ship || m === Mode.Ufo || m === Mode.Wave || m === Mode.Swing;
 
+/**
+ * Floor and ceiling a mode portal sets: 10 blocks for flying modes, 8 for the
+ * ball, 9 for the spider; the cube and robot run free. The corridor is centred
+ * on the portal, its floor snapped down to the block grid and never below the
+ * ground (heights as in GD 2.2; dual mode, which widens them, isn't modelled).
+ */
 function setCorridor(s: PState, mode: Mode, portalY: number) {
-  let h = 0;
-  if (mode === Mode.Ship || mode === Mode.Ufo || mode === Mode.Wave || mode === Mode.Swing) h = 150;
-  else if (mode === Mode.Ball || mode === Mode.Spider) h = 120;
-  if (h === 0) {
+  let height = 0;
+  if (mode === Mode.Ship || mode === Mode.Ufo || mode === Mode.Wave || mode === Mode.Swing) height = 300;
+  else if (mode === Mode.Ball) height = 240;
+  else if (mode === Mode.Spider) height = 270;
+  if (height === 0) {
     s.floor = 0;
     s.ceil = Infinity;
     return;
   }
-  const centre = Math.max(Math.floor(portalY / 30) * 30, h);
-  s.floor = centre - h;
-  s.ceil = centre + h;
+  s.floor = Math.max(0, Math.floor((portalY - height / 2) / 30) * 30);
+  s.ceil = s.floor + height;
 }
 
 // --- broad phase -------------------------------------------------------------
@@ -247,6 +253,21 @@ function touches(o: LevelObject, px: number, py: number, ph: number, eps = 0): b
   const pv = Math.abs(-dx * s + dy * c);
   if (pv >= o.hh + ru - eps) return false;
   return true;
+}
+
+/** Player box (centre px,py, half-size ph) overlapping a slope's solid triangle. */
+function insideSlope(o: LevelObject, px: number, py: number, ph: number, eps: number): boolean {
+  if (px + ph <= o.minX + eps || px - ph >= o.maxX - eps || py + ph <= o.minY + eps || py - ph >= o.maxY - eps)
+    return false;
+  const c = o.corner;
+  const W = o.maxX - o.minX,
+    H = o.maxY - o.minY;
+  // The box corner nearest the right angle is the deepest one.
+  const qx = c === 0 || c === 3 ? px - ph : px + ph;
+  const qy = c <= 1 ? py - ph : py + ph;
+  const line = c === 1 || c === 3 ? o.minY + (H * (qx - o.minX)) / W : o.maxY - (H * (qx - o.minX)) / W;
+  // Distance into the solid side, measured vertically.
+  return c <= 1 ? qy < line - eps : qy > line + eps;
 }
 
 // --- the step ------------------------------------------------------------------
@@ -387,7 +408,9 @@ function modePhysics(level: Level, n: PState, held: boolean) {
       break;
     }
     case Mode.Wave:
-      n.vy = X_VEL[n.speed] * (n.mini ? 2 : 1) * (held ? 1 : -1) * up;
+      // The wave travels at exactly 45° (mini: 2:1) at every speed, so its
+      // vertical step matches the horizontal one tick for tick.
+      n.vy = (dxPerTick(n.speed) / DTS) * (n.mini ? 2 : 1) * (held ? 1 : -1) * up;
       break;
     case Mode.Swing: {
       if (n.buf) {
@@ -660,36 +683,85 @@ function collide(level: Level, n: PState, dx: number, prevY: number): boolean {
       const W = o.maxX - o.minX,
         H = o.maxY - o.minY;
       const c = o.corner;
+      // A "floor" slope has its sloped face towards the icon's feet.
       const floorSlope = n.up > 0 ? c <= 1 : c >= 2;
-      if (!floorSlope) continue;
-      // Rising-to-the-right slopes are met by the icon's leading corner,
-      // falling ones by its trailing corner.
       const rises = c === 1 || c === 3; // surface y increases with x
-      const px = Math.min(o.maxX, Math.max(o.minX, rises === n.up > 0 ? n.x + h : n.x - h));
-      const f = (px - o.minX) / W;
-      const surf =
-        c === 1 ? o.minY + H * f : c === 0 ? o.maxY - H * f : c === 2 ? o.maxY - H * f : o.minY + H * f;
       const slope = (rises ? 1 : -1) * (H / W);
+      const surfAt = (x: number) => {
+        const f = (Math.min(o.maxX, Math.max(o.minX, x)) - o.minX) / W;
+        return rises ? o.minY + H * f : o.maxY - H * f;
+      };
       const stol = 10 * scale + Math.abs(slope) * dx * 2;
-      // Only an icon arriving from the walkable side gets caught: last tick it
+      // Only an icon arriving from the open side gets caught: last tick it
       // was no deeper than the surface's own movement since then.
       const reach = Math.abs(slope) * dx + Math.abs(n.vy * DTS) + 1;
-      if (n.up > 0) {
-        const bottom = n.y - h;
-        if (bottom <= surf + 0.01 && bottom >= surf - stol && prevY - h >= surf - reach && toward <= Math.max(0, slope * dx / DTS) + 0.5) {
-          const t = surf + h;
-          if (!(t <= land)) {
-            land = t;
-            slopeVy = (slope * dx) / DTS;
+      // The flat leg opposite the sloped face behaves like a block's face.
+      const flatLow = c <= 1; // right angle at the bottom: flat bottom, sloped top
+      if (floorSlope) {
+        // Rising-to-the-right slopes are met by the icon's leading corner,
+        // falling ones by its trailing corner.
+        const surf = surfAt(rises === n.up > 0 ? n.x + h : n.x - h);
+        if (n.up > 0) {
+          const bottom = n.y - h;
+          if (bottom <= surf + 0.01 && bottom >= surf - stol && prevY - h >= surf - reach && toward <= Math.max(0, slope * dx / DTS) + 0.5) {
+            const t = surf + h;
+            if (!(t <= land)) {
+              land = t;
+              slopeVy = (slope * dx) / DTS;
+            }
+          }
+        } else {
+          const top = n.y + h;
+          if (top >= surf - 0.01 && top <= surf + stol && prevY + h <= surf + reach && toward <= Math.max(0, -slope * dx / DTS) + 0.5) {
+            const t = surf - h;
+            if (!(t >= land)) {
+              land = t;
+              slopeVy = (slope * dx) / DTS;
+            }
+          }
+        }
+        // Flying up into the flat underside.
+        if (flyer && toward > 0 && touches(o, n.x, n.y, h, 0)) {
+          if (n.up > 0 && flatLow && n.y + h - tol <= o.minY) {
+            const t = o.minY - h;
+            if (!(t >= ceil)) ceil = t;
+          } else if (n.up < 0 && !flatLow && n.y - h + tol >= o.maxY) {
+            const t = o.maxY + h;
+            if (!(t <= ceil)) ceil = t;
           }
         }
       } else {
-        const top = n.y + h;
-        if (top >= surf - 0.01 && top <= surf + stol && prevY + h <= surf + reach && toward <= Math.max(0, -slope * dx / DTS) + 0.5) {
-          const t = surf - h;
-          if (!(t >= land)) {
-            land = t;
-            slopeVy = (slope * dx) / DTS;
+        // Sloped face overhead: a flyer slides along it as along a ceiling.
+        if (flyer && toward > 0) {
+          const surf = surfAt(rises === n.up > 0 ? n.x - h : n.x + h);
+          if (n.up > 0) {
+            const top = n.y + h;
+            if (top >= surf - 0.01 && top <= surf + stol && prevY + h <= surf + reach) {
+              const t = surf - h;
+              if (!(t >= ceil)) ceil = t;
+            }
+          } else {
+            const bottom = n.y - h;
+            if (bottom <= surf + 0.01 && bottom >= surf - stol && prevY - h >= surf - reach) {
+              const t = surf + h;
+              if (!(t <= ceil)) ceil = t;
+            }
+          }
+        }
+        // Landing on the flat top (or, upside down, the flat bottom).
+        if (toward <= 0 && touches(o, n.x, n.y, h, 0)) {
+          if (n.up > 0 && !flatLow && n.y - h + tol >= o.maxY) {
+            const t = o.maxY + h;
+            if (!(t <= land)) {
+              land = t;
+              slopeVy = NaN;
+            }
+          } else if (n.up < 0 && flatLow && n.y + h - tol <= o.minY) {
+            const t = o.minY - h;
+            if (!(t >= land)) {
+              land = t;
+              slopeVy = NaN;
+            }
           }
         }
       }
@@ -737,6 +809,12 @@ function collide(level: Level, n: PState, dx: number, prevY: number): boolean {
       if (touches(o, n.x, n.y, inner, 0.01)) {
         deathInfo.obj = o.index;
         deathInfo.reason = "crashed into a block";
+        return false;
+      }
+    } else if (o.kind === Kind.Slope) {
+      if (insideSlope(o, n.x, n.y, inner, 0.01)) {
+        deathInfo.obj = o.index;
+        deathInfo.reason = "crashed into a slope";
         return false;
       }
     } else if (o.kind === Kind.Hazard) {
