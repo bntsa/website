@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Level, MODE_NAMES, parseLevel } from "./engine/level";
+import { TPS } from "./engine/physics";
 import type { ClickEvent } from "./engine/search";
 import { fmtMs, fmtTime, hitChance, passChance, rate, RATINGS, summarise, TICK_MS } from "./engine/stats";
 import LevelView, { Ghost, PathData } from "./LevelView";
@@ -54,6 +55,13 @@ function fmtOdds(n: number): string {
   return `${m.toFixed(1)} × 10${sup}`;
 }
 
+/** A .gmd export is a plist: the level string is the <s> after <k>k4</k>, the name after k2. */
+function unwrapGmd(text: string): { data: string; name: string | null } {
+  const field = (k: string) => text.match(new RegExp(`<k>${k}</k>\\s*<s>([^<]*)</s>`))?.[1] ?? null;
+  const data = field("k4");
+  return data ? { data, name: field("k2") } : { data: text, name: null };
+}
+
 async function decodePasted(text: string): Promise<string> {
   const t = text.trim();
   if (t.startsWith("kS") || t.includes(";1,")) return t;
@@ -73,6 +81,7 @@ export default function Analyzer({ className }: { className?: string }) {
   const [meta, setMeta] = useState<Meta | null>(null);
   const [level, setLevel] = useState<Level | null>(null);
   const [progress, setProgress] = useState<Progress | null>(null);
+  const [routing, setRouting] = useState<number | null>(null);
   const [graph, setGraph] = useState<GraphInfo | null>(null);
   const [path, setPath] = useState<PathData | null>(null);
   const [events, setEvents] = useState<ClickEvent[]>([]);
@@ -83,6 +92,8 @@ export default function Analyzer({ className }: { className?: string }) {
   const [sortBy, setSortBy] = useState<"time" | "window">("time");
   const [thorough, setThorough] = useState(false);
   const [lastRun, setLastRun] = useState<{ levelString: string; meta: Meta } | null>(null);
+  const [blockedId, setBlockedId] = useState<string | null>(null);
+  const pasteRef = useRef<HTMLDetailsElement>(null);
   const workerRef = useRef<Worker | null>(null);
   const variantSeq = useRef(0);
   const pending = useRef(new Map<number, (g: { xs: number[]; ys: number[]; died: boolean }) => void>());
@@ -114,6 +125,7 @@ export default function Analyzer({ className }: { className?: string }) {
     setSelected(null);
     setGhosts([]);
     setProgress(null);
+    setRouting(null);
     setPhase("analysing");
     startedAt.current = performance.now();
     const w = new Worker(new URL("./engine/worker.ts", import.meta.url));
@@ -121,6 +133,7 @@ export default function Analyzer({ className }: { className?: string }) {
     w.onmessage = (ev: MessageEvent) => {
       const d = ev.data;
       if (d.type === "progress") setProgress(d);
+      else if (d.type === "routing") setRouting(d.states);
       else if (d.type === "done") {
         setGraph(d.graph);
         if (d.path) {
@@ -155,11 +168,18 @@ export default function Analyzer({ className }: { className?: string }) {
       stopWorker();
       setPhase("fetching");
       setError("");
+      setBlockedId(null);
       window.history.replaceState(null, "", `?id=${id}`);
       try {
         const res = await fetch(`/api/gd/level/${id}`);
         const j = await res.json();
-        if (!res.ok) throw new Error(j.error || `HTTP ${res.status}`);
+        if (!res.ok) {
+          if (j.blocked) {
+            setBlockedId(id);
+            if (pasteRef.current) pasteRef.current.open = true;
+          }
+          throw new Error(j.error || `HTTP ${res.status}`);
+        }
         startAnalysis(j.levelString, {
           id: j.id,
           name: j.name,
@@ -191,6 +211,20 @@ export default function Analyzer({ className }: { className?: string }) {
       return () => clearTimeout(t);
     }
   }, [runId]);
+
+  const analysePasted = useCallback(
+    async (text: string, fileName: string | null) => {
+      setBlockedId(null);
+      try {
+        const { data, name } = unwrapGmd(text);
+        startAnalysis(await decodePasted(data), { id: null, name: name ?? fileName ?? "Pasted level" }, thorough);
+      } catch {
+        setPhase("error");
+        setError("That doesn't look like Geometry Dash level data.");
+      }
+    },
+    [startAnalysis, thorough],
+  );
 
   const requestVariant = useCallback((e: ClickEvent, at: number, horizon: number) => {
     return new Promise<{ xs: number[]; ys: number[]; died: boolean }>((resolve) => {
@@ -231,6 +265,8 @@ export default function Analyzer({ className }: { className?: string }) {
   );
 
   const summary = useMemo(() => summarise(events), [events]);
+  /** Inputs whose window is at most one frame long at `hz`. */
+  const framePerfect = (hz: number) => events.filter((e) => e.decision && e.window <= TPS / hz).length;
   const chance = useMemo(() => passChance(events, sigma), [events, sigma]);
   const decisions = useMemo(
     () =>
@@ -299,30 +335,45 @@ export default function Analyzer({ className }: { className?: string }) {
           </button>
         )}
       </form>
-      <details className={styles.paste}>
-        <summary>Or paste level data</summary>
+      <details className={styles.paste} ref={pasteRef}>
+        <summary>Or use a .gmd file or level data</summary>
         <p>
-          The level string from a <code>.gmd</code> export or your save file, either raw (<code>kS38,…;1,1,2,15,…</code>)
-          or compressed (<code>H4sIAAAA…</code>).
+          A <code>.gmd</code> export (from GDHistory, GDShare or Geode), or the level string from your save file,
+          either raw (<code>kS38,…;1,1,2,15,…</code>) or compressed (<code>H4sIAAAA…</code>).
         </p>
-        <textarea className={styles.textarea} value={pasted} onChange={(e) => setPasted(e.target.value)} rows={3} />
-        <button
-          className={styles.btn}
-          disabled={!pasted.trim() || busy}
-          onClick={async () => {
-            try {
-              startAnalysis(await decodePasted(pasted), { id: null, name: "Pasted level" }, thorough);
-            } catch {
-              setPhase("error");
-              setError("That doesn't look like Geometry Dash level data.");
-            }
+        <input
+          className={styles.file}
+          type="file"
+          accept=".gmd,.txt,text/plain,application/xml"
+          disabled={busy}
+          onChange={async (e) => {
+            const f = e.target.files?.[0];
+            e.target.value = "";
+            if (f) await analysePasted(await f.text(), f.name.replace(/\.(gmd|txt)$/i, ""));
           }}
-        >
+        />
+        <textarea className={styles.textarea} value={pasted} onChange={(e) => setPasted(e.target.value)} rows={3} />
+        <button className={styles.btn} disabled={!pasted.trim() || busy} onClick={() => analysePasted(pasted, null)}>
           Analyse pasted data
         </button>
       </details>
 
-      {phase === "error" && <p className={styles.error}>{error}</p>}
+      {phase === "error" && (
+        <p className={styles.error}>
+          {error}
+          {blockedId && (
+            <>
+              {" "}
+              RobTop&apos;s servers sometimes refuse requests from this site&apos;s host. You can download the level as a{" "}
+              <code>.gmd</code> file from{" "}
+              <a href={`https://history.geometrydash.eu/level/${blockedId}/`} target="_blank" rel="noreferrer">
+                its GDHistory page
+              </a>{" "}
+              and open it under <em>Or use a .gmd file</em> above.
+            </>
+          )}
+        </p>
+      )}
 
       {meta && level && (
         <section className={styles.meta}>
@@ -357,7 +408,9 @@ export default function Analyzer({ className }: { className?: string }) {
                 ? `No route yet — retrying with hazards ${progress.tolerance} unit${progress.tolerance === 1 ? "" : "s"} smaller. `
                 : "No route yet — retrying with a wider search. "
               : ""}
-            {progress
+            {routing
+              ? `Every tick explored (${routing.toLocaleString()} states). Finding the easiest route and measuring each input…`
+              : progress
               ? `Exploring tick ${progress.tick.toLocaleString()} (${pct.toFixed(0)}% of the level) · ${progress.states.toLocaleString()} states so far · ${progress.frontier.toLocaleString()} alive this tick`
               : "Starting…"}
           </p>
@@ -482,10 +535,12 @@ export default function Analyzer({ className }: { className?: string }) {
               <strong>{fmtMs(summary.median)}</strong>
               <em>10% of inputs are tighter than {fmtMs(summary.p10)}</em>
             </div>
-            <div className={styles.card}>
-              <span>Frame-perfect inputs</span>
-              <strong>{summary.buckets[0].count}</strong>
-              <em>{summary.buckets[1].count} more within one 60 fps frame</em>
+            <div className={styles.card} title="Inputs whose whole window fits inside one frame at that refresh rate">
+              <span>Frame-perfect at 30 Hz</span>
+              <strong>{framePerfect(30)}</strong>
+              <em>
+                {framePerfect(60)} at 60 Hz · {framePerfect(240)} at 240 Hz
+              </em>
             </div>
           </section>
 
@@ -640,9 +695,11 @@ export default function Analyzer({ className }: { className?: string }) {
           {TICK_MS.toFixed(2)} ms; four ticks are one frame on a 60 Hz screen.
         </p>
         <p>
-          The reference route plays like a careful player: it jumps where the level requires it, flies the middle of
-          ship gaps, and releases taps quickly. Releases of a tap don&apos;t count as inputs unless holding changes
-          something.
+          The reference route is the easiest one the search found: among all ways through, it maximises the chance
+          that a player whose timing wanders by about {(3 * TICK_MS).toFixed(1)} ms hits every input, with a small
+          penalty per click. So it takes the comfortable way round an obstacle rather than a narrow shortcut, and
+          holds or releases for as long as it safely can instead of tapping nervously. Releases of a tap don&apos;t
+          count as inputs unless holding changes something.
         </p>
         <p>
           It&apos;s a re-implementation, not the game: cube, ship, ball, UFO and wave follow the reverse-engineered

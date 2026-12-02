@@ -41,6 +41,54 @@ function decodeLevelString(raw: string): string {
   }
 }
 
+async function direct(id: string): Promise<string> {
+  const res = await fetch(ENDPOINT, {
+    method: "POST",
+    headers: { "Content-Type": "application/x-www-form-urlencoded", "User-Agent": "" },
+    body: new URLSearchParams({ levelID: id, secret: SECRET }).toString(),
+    cache: "no-store",
+    signal: AbortSignal.timeout(15_000),
+  });
+  const text = await res.text();
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  return text;
+}
+
+/**
+ * RobTop's Cloudflare setup answers 403 to most cloud providers' addresses
+ * (Vercel's included), so a deployment can name a relay that forwards the
+ * request from somewhere it accepts: scripts/gd/level-proxy.worker.js is one
+ * for Cloudflare Workers. GD_PROXY_URL is its URL; the level ID is appended
+ * as ?id=.
+ */
+async function viaProxy(id: string): Promise<string> {
+  const base = process.env.GD_PROXY_URL;
+  if (!base) throw new Error("no relay configured");
+  const url = new URL(base);
+  url.searchParams.set("id", id);
+  const headers: Record<string, string> = {};
+  if (process.env.GD_PROXY_KEY) headers["x-relay-key"] = process.env.GD_PROXY_KEY;
+  const res = await fetch(url, { headers, cache: "no-store", signal: AbortSignal.timeout(15_000) });
+  const text = await res.text();
+  if (!res.ok) throw new Error(`relay HTTP ${res.status}`);
+  return text;
+}
+
+async function download(id: string): Promise<string> {
+  let first: Error;
+  try {
+    return await direct(id);
+  } catch (e) {
+    first = e as Error;
+  }
+  if (!process.env.GD_PROXY_URL) throw first;
+  try {
+    return await viaProxy(id);
+  } catch (e) {
+    throw new Error(`${first.message}; ${(e as Error).message}`);
+  }
+}
+
 function parseResponse(text: string): Record<string, string> {
   const main = text.split("#")[0];
   const parts = main.split(":");
@@ -57,17 +105,10 @@ export async function GET(_req: Request, ctx: { params: Promise<{ id: string }> 
 
   let text: string;
   try {
-    const res = await fetch(ENDPOINT, {
-      method: "POST",
-      headers: { "Content-Type": "application/x-www-form-urlencoded", "User-Agent": "" },
-      body: new URLSearchParams({ levelID: id, secret: SECRET }).toString(),
-      cache: "no-store",
-    });
-    text = await res.text();
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    text = await download(id);
   } catch (e) {
     return NextResponse.json(
-      { error: `The Geometry Dash servers didn't answer (${(e as Error).message}).` },
+      { error: `The Geometry Dash servers didn't answer (${(e as Error).message}).`, blocked: true },
       { status: 502 },
     );
   }

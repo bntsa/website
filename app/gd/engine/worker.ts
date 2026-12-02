@@ -75,6 +75,7 @@ ctx.onmessage = (ev: MessageEvent) => {
         ctx.postMessage({ type: "done", graph: graphInfo, path: null });
         return;
       }
+      ctx.postMessage({ type: "routing", states: g.total });
       path = analyse(g);
       const p = path;
       // The graph is large; drop it before answering so it can be collected.

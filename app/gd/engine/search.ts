@@ -86,6 +86,11 @@ export interface Graph {
   child0: Int32Array; // button up
   child1: Int32Array; // button down
   info: Uint8Array;
+  /** Each state's height and vertical speed, for matching exact states to graph states. */
+  ys: Float32Array;
+  vys: Float32Array;
+  /** A byte hashed from the flags packInfo leaves out (orbs used, buffered click, …). */
+  fhash: Uint8Array;
   alive: Uint8Array;
   loose: Uint8Array;
   /** Per frame: the (y, vy) cell size used when states were dropped, 0 if none were. */
@@ -118,6 +123,12 @@ function flagsA(s: PState): number {
 }
 function flagsB(s: PState): number {
   return ((s.usedOrb + 1) & 0xffff) | (((s.usedOrb2 + 1) & 0xffff) << 16);
+}
+function flagHash(s: PState): number {
+  let h = Math.imul(flagsA(s), 0x9e3779b1) ^ Math.imul(flagsB(s), 0x85ebca77);
+  h ^= h >>> 16;
+  h ^= h >>> 8;
+  return h & 0xff;
 }
 
 /**
@@ -212,17 +223,24 @@ export function explore(
   const child0 = new Grow(Int32Array, guess);
   const child1 = new Grow(Int32Array, guess);
   const info = new Grow(Uint8Array, guess);
+  const ysG = new Grow(Float32Array, guess);
+  const vysG = new Grow(Float32Array, guess);
+  const fhG = new Grow(Uint8Array, guess);
   const cellY = new Grow(Float32Array, 1 << 12);
   const cellV = new Grow(Float32Array, 1 << 12);
 
   const root = initialState(level);
   let frontier: PState[] = [root];
-  // The input that produced each frontier state, and whether some parent
-  // reached it without changing input (used to keep lineages continuous).
+  // The input that produced each frontier state, and the fewest input
+  // changes any path to it has made (used to keep smooth lineages).
   let lastIn = new Uint8Array(1);
+  let lastCost = new Uint32Array(1);
   const frameStart = [0];
   let total = 1;
   info.arr[0] = packInfo(root);
+  ysG.arr[0] = root.y;
+  vysG.arr[0] = root.vy;
+  fhG.arr[0] = flagHash(root);
 
   let failure: Graph["failure"] = null;
   let truncated: string | null = null;
@@ -247,6 +265,7 @@ export function explore(
     const local0 = new Int32Array(frontier.length);
     const local1 = new Int32Array(frontier.length);
     let nextIn = new Uint8Array(Math.max(16, frontier.length * 2));
+    let nextCost = new Uint32Array(nextIn.length).fill(0xffffffff);
     let nextKeep = new Uint8Array(nextIn.length);
 
     for (let i = 0; i < frontier.length; i++) {
@@ -266,6 +285,11 @@ export function explore(
             nextIn[c] = inp;
           }
           if (inp === lastIn[i]) nextKeep[c] = 1;
+          const cost = lastCost[i] + (inp === lastIn[i] ? 0 : 1);
+          if (cost < nextCost[c]) {
+            nextCost[c] = cost;
+            nextIn[c] = inp;
+          }
         }
         if (inp === 0) local0[i] = c;
         else local1[i] = c;
@@ -278,28 +302,35 @@ export function explore(
     cellY.ensure(t + 2);
     cellV.ensure(t + 2);
     if (next.length > cap) {
-      // Visit states in a random order so the survivor of each cell isn't
-      // always the descendant of the same lineage (that bias starves narrow
-      // passages). Cells start a notch below last frame's size.
       // States reached without an input change go first, so a cell keeps the
-      // continuation of an existing lineage when it can: otherwise smooth
-      // flying paths shatter into tick-by-tick toggling through the graph.
+      // continuation of an existing lineage when it can (otherwise smooth
+      // flying paths shatter into tick-by-tick toggling through the graph);
+      // among those, lineages with fewer input changes so far go first.
+      // Otherwise the order is random, so the survivor of a cell isn't always
+      // the descendant of the same lineage (that bias starves narrow
+      // passages). Ranking every state by its input changes does exactly
+      // that. Cells start a notch below last frame's size.
       if (order.length < next.length) order = new Int32Array(next.length * 2);
-      let nk = 0;
-      for (let i = 0; i < next.length; i++) if (nextKeep[i]) order[nk++] = i;
-      let no = nk;
-      for (let i = 0; i < next.length; i++) if (!nextKeep[i]) order[no++] = i;
-      const shuffle = (lo: number, hi: number) => {
-        for (let i = hi - 1; i > lo; i--) {
-          rng = (Math.imul(rng, 1664525) + 1013904223) | 0;
-          const j = lo + ((rng >>> 0) % (i - lo + 1));
-          const tmp = order[i];
-          order[i] = order[j];
-          order[j] = tmp;
-        }
-      };
-      shuffle(0, nk);
-      shuffle(nk, next.length);
+      const shuffled = new Int32Array(next.length);
+      for (let i = 0; i < next.length; i++) shuffled[i] = i;
+      for (let i = next.length - 1; i > 0; i--) {
+        rng = (Math.imul(rng, 1664525) + 1013904223) | 0;
+        const j = (rng >>> 0) % (i + 1);
+        const tmp = shuffled[i];
+        shuffled[i] = shuffled[j];
+        shuffled[j] = tmp;
+      }
+      let minCost = 0xffffffff;
+      for (let i = 0; i < next.length; i++) minCost = Math.min(minCost, nextCost[i]);
+      const BUCKETS = 64;
+      const counts = new Int32Array(BUCKETS + 1);
+      const bucket = (i: number) => (nextKeep[i] ? Math.min(BUCKETS - 2, nextCost[i] - minCost) : BUCKETS - 1);
+      for (let i = 0; i < next.length; i++) counts[bucket(i) + 1]++;
+      for (let b = 0; b < BUCKETS; b++) counts[b + 1] += counts[b];
+      for (let o = 0; o < next.length; o++) {
+        const i = shuffled[o];
+        order[counts[bucket(i)]++] = i;
+      }
       let by = Math.max(0.25, lastCell / 1.5);
       let bv = by / 10;
       let remap: Int32Array | null = null;
@@ -330,8 +361,14 @@ export function explore(
         if (local1[i] >= 0) local1[i] = remap[local1[i]];
       }
       const keptIn = new Uint8Array(Math.max(16, kept.length));
-      for (let i = 0; i < next.length; i++) if (remap[i] >= 0) keptIn[remap[i]] = nextIn[i];
+      const keptCost = new Uint32Array(Math.max(16, kept.length));
+      for (let i = 0; i < next.length; i++)
+        if (remap[i] >= 0) {
+          keptIn[remap[i]] = nextIn[i];
+          keptCost[remap[i]] = nextCost[i];
+        }
       nextIn = keptIn;
+      nextCost = keptCost;
       nextKeep = new Uint8Array(0);
       next = kept;
     }
@@ -345,10 +382,19 @@ export function explore(
     const nextTotal = nextBase + next.length;
     frameStart.push(nextBase);
     info.ensure(nextTotal);
-    for (let i = 0; i < next.length; i++) info.arr[nextBase + i] = packInfo(next[i]);
+    ysG.ensure(nextTotal);
+    vysG.ensure(nextTotal);
+    fhG.ensure(nextTotal);
+    for (let i = 0; i < next.length; i++) {
+      info.arr[nextBase + i] = packInfo(next[i]);
+      ysG.arr[nextBase + i] = next[i].y;
+      vysG.arr[nextBase + i] = next[i].vy;
+      fhG.arr[nextBase + i] = flagHash(next[i]);
+    }
     total = nextTotal;
     frontier = next;
     lastIn = nextIn;
+    lastCost = nextCost;
     onFrame?.(t + 1, next);
 
     if (onProgress && (t - lastReport >= 120 || next.length === 0)) {
@@ -403,6 +449,9 @@ export function explore(
     child0: c0,
     child1: c1,
     info: info.arr,
+    ys: ysG.arr,
+    vys: vysG.arr,
+    fhash: fhG.arr,
     alive,
     loose,
     cellY: cellY.arr,
@@ -443,8 +492,6 @@ export interface Path {
   won: boolean;
 }
 
-const childOf = (g: Graph, s: number, inp: number) => (inp ? g.child1[s] : g.child0[s]);
-const ok = (g: Graph, c: number) => c === WON || (c >= 0 && g.alive[c] === 1);
 
 /** Modes where only the press does anything (the release is bookkeeping). */
 const tapMode = (m: Mode) =>
@@ -453,6 +500,128 @@ const tapMode = (m: Mode) =>
 const okLoose = (g: Graph, c: number) =>
   c === WON || (c >= 0 && g.loose[c] === 1) || (c <= PRUNED_BASE && g.loose[repOf(c)] === 1);
 
+// --- route values ----------------------------------------------------------------
+
+/** Timing spread (in ticks) of the imagined player the route is chosen for. */
+const ROUTE_SIGMA = 3;
+/** Cost of an input change on top of its timing risk, so needless clicks are avoided. */
+const CLICK_COST = 0.03;
+/**
+ * Cost per tick, so of two routes the one that keeps the level's pace wins:
+ * without it the route would happily dodge a speed portal where nothing in the
+ * simulation stops it, and play the rest slowed down.
+ */
+const TICK_COST = 0.001;
+/**
+ * Cost per tick of holding in a tap mode (cube, ball, …). Holding a cube
+ * through a run of auto-jumps is legal but nobody plays that way, and it
+ * would chain every later jump to one press.
+ */
+const HOLD_COST = 0.004;
+/**
+ * Reward for going through a mode portal. Levels funnel you into their
+ * portals, but where this simulation leaves a gap (a slightly small hitbox,
+ * a trigger it doesn't run) the route would otherwise slip past one and play
+ * the rest of the level in the wrong mode.
+ */
+const PORTAL_BONUS = 3;
+const NEG = -1e30;
+
+/** log P(|error| < m − ½ tick) for a player aiming at a tick with m safe ticks each side. */
+const MARGIN_SCORE: Float64Array = (() => {
+  const erf = (x: number) => {
+    const t = 1 / (1 + 0.3275911 * x);
+    return 1 - ((((1.061405429 * t - 1.453152027) * t + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-x * x);
+  };
+  const a = new Float64Array(256);
+  a[0] = NEG;
+  for (let m = 1; m < 256; m++) a[m] = Math.log(Math.max(1e-12, erf((m - 0.5) / ROUTE_SIGMA / Math.SQRT2)));
+  return a;
+})();
+
+/**
+ * For every state and held input, how good the best way to the finish is: the
+ * sum over its input changes of log(chance a player with ROUTE_SIGMA timing
+ * hits it) minus CLICK_COST each. An input change's chance comes from how many
+ * consecutive ticks either side of it would also have worked (the switch
+ * "margin"). The walk follows these values, so the route is the one a player
+ * would take — the comfortable way round, and long holds rather than jitter —
+ * instead of whichever narrow gap is reached first.
+ */
+interface RouteValues {
+  V0: Float32Array;
+  V1: Float32Array;
+  runB0: Uint8Array;
+  runB1: Uint8Array;
+  runF0: Uint8Array;
+  runF1: Uint8Array;
+}
+
+/**
+ * With `strict`, routes may only use real edges (states the graph kept), so
+ * the best one can be replayed exactly; margins still count every tick the
+ * generous verdict allows, as that is what a player experiences.
+ */
+function routeValues(g: Graph, strict: boolean): RouteValues {
+  const n = g.total;
+  const c0 = g.child0,
+    c1 = g.child1;
+  const sw = (u: number, k: number) => okLoose(g, k ? c0[u] : c1[u]);
+  const real = (c: number) => (c >= 0 ? c : c <= PRUNED_BASE ? repOf(c) : -1);
+  // Consecutive switchable ticks before each state along the keep chain.
+  const runB0 = new Uint8Array(n),
+    runB1 = new Uint8Array(n);
+  for (let u = 0; u < n; u++) {
+    if (sw(u, 0)) {
+      const c = real(c0[u]);
+      if (c >= 0) runB0[c] = Math.max(runB0[c], Math.min(255, runB0[u] + 1));
+    }
+    if (sw(u, 1)) {
+      const c = real(c1[u]);
+      if (c >= 0) runB1[c] = Math.max(runB1[c], Math.min(255, runB1[u] + 1));
+    }
+  }
+  const runF0 = new Uint8Array(n),
+    runF1 = new Uint8Array(n);
+  const V0 = new Float32Array(n),
+    V1 = new Float32Array(n);
+  const val = (c: number, V: Float32Array) =>
+    c === WON ? 0 : c >= 0 ? V[c] : !strict && c <= PRUNED_BASE ? V[repOf(c)] : NEG;
+  const may = (c: number) => (strict ? c === WON || (c >= 0 && g.alive[c] === 1) : true);
+  const mode = (c: number) => (c >= 0 ? g.info[c] & 7 : c <= PRUNED_BASE ? g.info[repOf(c)] & 7 : -1);
+  for (let u = n - 1; u >= 0; u--) {
+    const a = c0[u],
+      b = c1[u];
+    const m0 = g.info[u] & 7;
+    const bonusA = mode(a) >= 0 && mode(a) !== m0 ? PORTAL_BONUS : 0;
+    const bonusB = mode(b) >= 0 && mode(b) !== m0 ? PORTAL_BONUS : 0;
+    // held input 0: keep → a, switch → b
+    let keep = val(a, V0) + bonusA;
+    let best = keep;
+    if (sw(u, 0)) {
+      const ka = real(a);
+      const rf = Math.min(255, 1 + (ka >= 0 ? runF0[ka] : 0));
+      runF0[u] = rf;
+      const m = Math.min(runB0[u] + 1, rf);
+      const s = MARGIN_SCORE[m] - CLICK_COST + val(b, V1) + bonusB;
+      if (s > best && may(b)) best = s;
+    }
+    V0[u] = best - TICK_COST;
+    keep = val(b, V1) + bonusB;
+    best = keep;
+    if (sw(u, 1)) {
+      const kb = real(b);
+      const rf = Math.min(255, 1 + (kb >= 0 ? runF1[kb] : 0));
+      runF1[u] = rf;
+      const m = Math.min(runB1[u] + 1, rf);
+      const s = MARGIN_SCORE[m] - CLICK_COST + val(a, V0) + bonusA;
+      if (s > best && may(a)) best = s;
+    }
+    V1[u] = best - TICK_COST - (tapMode((g.info[u] & 7) as Mode) ? HOLD_COST : 0);
+  }
+  return { V0, V1, runB0, runB1, runF0, runF1 };
+}
+
 function exactStep(level: Level, s: PState, held: boolean): StepResult {
   const r = step(level, s, held);
   if (r !== null && r !== WIN) canonicalize(level, r);
@@ -460,225 +629,537 @@ function exactStep(level: Level, s: PState, held: boolean): StepResult {
 }
 
 /**
- * Plays the level along the graph, choosing for every input change a tick
- * inside a survivable window: the last window before keeping the input
- * becomes fatal for tap modes (the jump the level demands), the middle of the
- * widest window for ship and wave, and an early release for taps. The path is
- * simulated exactly as it goes, so it is a real, replayable input sequence.
+ * Finds the graph state that stands for an exact state: the one in the same
+ * frame with the same flags and the nearest (y, vy). Where nothing was
+ * dropped that is the state itself; where states were dropped it is the
+ * survivor of its cell (or a close neighbour). Re-anchoring every tick keeps
+ * the walk's verdicts about the exact trajectory, instead of letting them
+ * drift with a stand-in state's own path.
  */
-export function analyse(g: Graph, maxBacktracks = 20000): Path {
+class Anchor {
+  private sorted = new Map<number, Int32Array>();
+  constructor(private g: Graph) {}
+  private frame(t: number): Int32Array {
+    let a = this.sorted.get(t);
+    if (!a) {
+      const lo = this.g.frameStart[t],
+        hi = t + 1 < this.g.frameStart.length ? this.g.frameStart[t + 1] : this.g.total;
+      const ys = this.g.ys;
+      a = Int32Array.from({ length: Math.max(0, hi - lo) }, (_, i) => lo + i).sort((p, q) => ys[p] - ys[q]);
+      if (this.sorted.size > 4096) this.sorted.clear();
+      this.sorted.set(t, a);
+    }
+    return a;
+  }
+  /** Graph index for s at tick t (−1 if none), and how far off it is. */
+  find(t: number, s: PState): { u: number; d: number; same: boolean } {
+    if (t >= this.g.frameStart.length) return { u: -1, d: Infinity, same: false };
+    const a = this.frame(t);
+    const ys = this.g.ys,
+      vys = this.g.vys,
+      info = this.g.info;
+    const want = packInfo(s);
+    let lo = 0,
+      hi = a.length;
+    while (lo < hi) {
+      const m = (lo + hi) >> 1;
+      if (ys[a[m]] < s.y) lo = m + 1;
+      else hi = m;
+    }
+    // Distance is |dy| + 10·|dvy|, the shape of the cells states were kept by.
+    // A state dropped from a cell was judged by any survivor of that cell, so
+    // the nearest finishable state within a cell's reach wins over a nearer
+    // dead one: a single unlucky neighbour shouldn't veto a tick.
+    const reach = Math.max(SAME, 2 * this.g.cellY[t]);
+    const loose = this.g.loose;
+    let best = -1,
+      bestD = Infinity,
+      good = -1,
+      goodD = Infinity;
+    const consider = (u: number, dy: number) => {
+      if (info[u] !== want) return;
+      const d = dy + 10 * Math.abs(vys[u] - s.vy);
+      if (d < bestD) {
+        bestD = d;
+        best = u;
+      }
+      if (d <= reach && d < goodD && loose[u] === 1) {
+        goodD = d;
+        good = u;
+      }
+    };
+    for (let i = lo; i < a.length && ys[a[i]] - s.y < Math.max(bestD, reach); i++) consider(a[i], ys[a[i]] - s.y);
+    for (let i = lo - 1; i >= 0 && s.y - ys[a[i]] < Math.max(bestD, reach); i--) consider(a[i], s.y - ys[a[i]]);
+    const u = good >= 0 ? good : best,
+      d = good >= 0 ? goodD : bestD;
+    return { u, d, same: u >= 0 && d < IDENTICAL && this.g.fhash[u] === flagHash(s) };
+  }
+}
+
+/** Anchor distance below which no search could tell two states apart. */
+const SAME = 0.05;
+/** Closer than this, with the same flags, the graph state is the exact state (merges use 0.002). */
+const IDENTICAL = 0.004;
+
+/** Where an exact state sits in the graph: exact when the graph state is that very state. */
+interface Loc {
+  u: number;
+  exact: boolean;
+  /** Distance to that graph state (0 when reached along real edges). */
+  d: number;
+}
+
+/**
+ * The graph state for s (at tick t), reached from `from` with input `inp`.
+ * Real edges are followed while the walk is on the graph — they are precise,
+ * flags and all; only a dropped child or an off-graph parent falls back to
+ * the nearest kept state.
+ */
+function locate(g: Graph, anchor: Anchor, t: number, s: PState, from: Loc, inp: number): Loc {
+  if (from.exact && from.u >= 0) {
+    const c = inp ? g.child1[from.u] : g.child0[from.u];
+    if (c >= 0) return { u: c, exact: true, d: 0 };
+  }
+  const f = anchor.find(t, s);
+  return { u: f.u, exact: f.same, d: f.d };
+}
+
+/**
+ * Plays the level by exact simulation, steered by the graph: at every input
+ * change it picks the tick with the best route value (see routeValues) among
+ * those the graph says are survivable, backtracking when a choice dead-ends.
+ *
+ * Those verdicts lean on states the search dropped, so in heavily thinned
+ * sections a choice can look fine and still be doomed far later. When the
+ * walk gets stuck it rewinds to the last point where it sat exactly on a
+ * graph state and follows the best route over real graph edges past the
+ * trouble — that route is exact physics and always finishes — then carries on
+ * steering. The path is a real, replayable input sequence.
+ */
+export function analyse(g: Graph, maxBacktracks = 60000): Path {
   const level = g.level;
+  const anchor = new Anchor(g);
+  const { V0, V1 } = routeValues(g, false);
+  let strictR: RouteValues | null = null;
   const root = initialState(level);
   const xs: number[] = [root.x];
   const ys: number[] = [root.y];
   const infos: number[] = [packInfo(root)];
   const inputs: number[] = [];
   const events: ClickEvent[] = [];
-  // Exact state and (possibly proxy) graph index at every tick of the path.
+  // Exact state and its place in the graph at every tick of the path.
   const states: PState[] = [root];
-  const gids: number[] = [0];
-  const record = (s: PState, inp: number, gid: number) => {
+  const locs: Loc[] = [{ u: 0, exact: true, d: 0 }];
+  const record = (s: PState, inp: number, loc: Loc) => {
     xs.push(s.x);
     ys.push(s.y);
     infos.push(packInfo(s));
     inputs.push(inp);
     states.push(s);
-    gids.push(gid);
+    locs.push(loc);
+  };
+  const truncate = (t: number) => {
+    xs.length = ys.length = infos.length = states.length = locs.length = t + 1;
+    inputs.length = t;
+    let n = events.length;
+    while (n > 0 && events[n - 1].tick >= t) n--;
+    events.length = n;
   };
 
   /** One input change still to be decided, with the ticks left to try. */
   interface Decision {
     st: PState[];
-    idx: number[];
-    proxyAt: boolean[];
+    at: Loc[];
+    swAt: Loc[];
     lsw: boolean[];
-    gsw: boolean[];
+    certain: boolean[];
     k: number;
     tick: number;
     mode: Mode;
     tapRelease: boolean;
     candidates: number[];
-    /** candidates[i] is a real graph edge (from a non-proxy state). */
-    exact: boolean[];
     next: number;
     pathLen: number;
-    eventCount: number;
   }
   const stack: Decision[] = [];
   let backtracks = 0;
-  // After a dead end, stick to real edges for a while instead of re-trying
-  // generous ticks that drift into the same trap.
-  let exactMode = 0;
   let failStreak = 0;
   let furthest = 0;
   let won = false;
 
   // The state the next decision starts from.
   let S = root,
-    cur = 0,
-    curProxy = false,
+    SL: Loc = { u: 0, exact: true, d: 0 },
     k = 0,
     tick = 0;
+
+  /**
+   * Rewinds to the last tick at or before `tick` that sits exactly on a
+   * finishable graph state, and follows the best real-edge route from there
+   * until tick `until` (or the finish). False if there is no such tick.
+   */
+  const followStrict = (until: number): boolean => {
+    let t0 = Math.min(tick, states.length - 1);
+    while (t0 > 0 && !(locs[t0].exact && locs[t0].u >= 0 && g.alive[locs[t0].u] === 1)) t0--;
+    const l0 = locs[t0];
+    if (!(l0.exact && l0.u >= 0 && g.alive[l0.u] === 1)) return false;
+    strictR ??= routeValues(g, true);
+    const R = strictR;
+    const val = (c: number, V: Float32Array) => (c === WON ? 0 : c >= 0 ? V[c] : NEG);
+    let kk = t0 > 0 ? inputs[t0 - 1] : 0;
+    let u = l0.u;
+    let s = states[t0];
+    truncate(t0);
+    for (let t = t0; ; t++) {
+      const c0 = g.child0[u],
+        c1 = g.child1[u];
+      const keepC = kk ? c1 : c0,
+        swC = kk ? c0 : c1;
+      const runB = kk ? R.runB1 : R.runB0,
+        runF = kk ? R.runF1 : R.runF0;
+      const keepV = val(keepC, kk ? R.V1 : R.V0);
+      let swV = NEG;
+      if (runF[u] > 0 && (swC === WON || (swC >= 0 && g.alive[swC] === 1)))
+        swV = MARGIN_SCORE[Math.min(runB[u] + 1, runF[u])] - CLICK_COST + val(swC, kk ? R.V0 : R.V1);
+      const flip = swV > keepV;
+      const inp = flip ? 1 - kk : kk;
+      const c = flip ? swC : keepC;
+      if (c !== WON && c < 0) return false;
+      if (flip) {
+        events.push({
+          tick: t,
+          kind: inp === 1 ? "press" : "release",
+          earliest: t - runB[u],
+          latest: t + runF[u] - 1,
+          window: runB[u] + runF[u],
+          x: s.x,
+          y: s.y,
+          mode: s.mode,
+          decision: !(inp === 0 && tapMode(s.mode)),
+          approx: true,
+        });
+      }
+      const r = exactStep(level, s, inp === 1);
+      if (r === WIN) {
+        if (c !== WON) return false;
+        inputs.push(inp);
+        won = true;
+        return true;
+      }
+      if (r === null || c === WON) return false;
+      // The graph state should be this very state; if not, the starting point
+      // only looked identical. Never start from it again, and hand back to
+      // the steering walk.
+      if (Math.abs(g.ys[c] - r.y) + Math.abs(g.vys[c] - r.vy) > IDENTICAL * 4) {
+        locs[t0] = { ...locs[t0], exact: false };
+        record(r, inp, { u: -1, exact: false, d: Infinity });
+        const f = anchor.find(t + 1, r);
+        locs[locs.length - 1] = { u: f.u, exact: false, d: f.d };
+        S = r;
+        SL = locs[locs.length - 1];
+        k = inp;
+        tick = t + 1;
+        return true;
+      }
+      const loc = { u: c, exact: true, d: 0 };
+      record(r, inp, loc);
+      s = r;
+      u = c;
+      kk = inp;
+      if (t + 1 >= until) {
+        S = s;
+        SL = loc;
+        k = kk;
+        tick = t + 1;
+        return true;
+      }
+    }
+  };
+
+  /**
+   * Re-searches the stretch from tick t0 of the current path to tick `until`
+   * with fresh exact states only: both inputs every tick, one state per small
+   * (y, vy) cell, keeping in each cell the lineage with the fewest input
+   * changes. From the survivors it continues from the one the graph rates
+   * best. False if nothing survives to `until` in a finishable place.
+   */
+  const LOCAL_CAP = 1500;
+  const localSearch = (t0: number, until: number): boolean => {
+    if (t0 < 0 || t0 >= states.length || until <= t0) return false;
+    interface Node {
+      s: PState;
+      k: number;
+      parent: number;
+      inp: number;
+      cost: number;
+    }
+    const nodes: Node[][] = [[{ s: states[t0], k: t0 > 0 ? inputs[t0 - 1] : 0, parent: -1, inp: -1, cost: 0 }]];
+    let won0: { t: number; i: number; inp: number } | null = null;
+    let by = 0.25;
+    for (let t = t0; t < until && !won0; t++) {
+      const cur = nodes[nodes.length - 1];
+      const cells = new Map<string, number>();
+      let next: Node[] = [];
+      const add = (n: Node, cy: number) => {
+        const key = `${Math.round(n.s.y / cy)},${Math.round(n.s.vy / (cy / 10))},${packInfo(n.s)},${flagHash(n.s)},${Math.round(n.s.x * 4)}`;
+        const at = cells.get(key);
+        if (at === undefined) {
+          cells.set(key, next.length);
+          next.push(n);
+        } else if (n.cost < next[at].cost) next[at] = n;
+      };
+      const children: Node[] = [];
+      for (let i = 0; i < cur.length && !won0; i++) {
+        const p = cur[i];
+        for (const inp of [p.k, 1 - p.k]) {
+          const r = exactStep(level, p.s, inp === 1);
+          if (r === WIN) {
+            won0 = { t, i, inp };
+            break;
+          }
+          if (r === null) continue;
+          children.push({ s: r, k: inp, parent: i, inp, cost: p.cost + (inp === p.k ? 0 : 1) });
+        }
+      }
+      if (won0) break;
+      // Cheapest lineages claim cells first; grow the cells until it fits.
+      children.sort((a, b) => a.cost - b.cost);
+      for (;;) {
+        cells.clear();
+        next = [];
+        for (const n of children) add(n, by);
+        if (next.length <= LOCAL_CAP || by > 300) break;
+        by *= 1.25;
+      }
+      by = Math.max(0.25, by / 1.25);
+      if (next.length === 0) return false;
+      nodes.push(next);
+    }
+    // Pick the end point.
+    let endT: number, endI: number, lastInp: number;
+    if (won0) {
+      endT = won0.t;
+      endI = won0.i;
+      lastInp = won0.inp;
+    } else {
+      const last = nodes[nodes.length - 1];
+      let best = -1,
+        bestV = NEG;
+      for (let i = 0; i < last.length; i++) {
+        const f = anchor.find(until, last[i].s);
+        if (f.u < 0 || g.loose[f.u] !== 1) continue;
+        const v = (last[i].k ? V1 : V0)[f.u] - 0.3 * last[i].cost;
+        if (v > bestV) {
+          bestV = v;
+          best = i;
+        }
+      }
+      if (best < 0) return false;
+      endT = until;
+      endI = best;
+      lastInp = -1;
+    }
+    // Rebuild the inputs and replay them onto the path.
+    const seq: number[] = [];
+    for (let lvl = endT - t0, i = endI; lvl > 0; lvl--) {
+      const n = nodes[lvl][i];
+      seq.push(n.inp);
+      i = n.parent;
+    }
+    seq.reverse();
+    if (lastInp >= 0) seq.push(lastInp);
+    truncate(t0);
+    let st = states[t0],
+      kk = t0 > 0 ? inputs[t0 - 1] : 0;
+    let loc = locs[t0];
+    for (let j = 0; j < seq.length; j++) {
+      const t = t0 + j;
+      const inp = seq[j];
+      if (inp !== kk)
+        events.push({
+          tick: t,
+          kind: inp === 1 ? "press" : "release",
+          earliest: t,
+          latest: t,
+          window: 1,
+          x: st.x,
+          y: st.y,
+          mode: st.mode,
+          decision: !(inp === 0 && tapMode(st.mode)),
+          approx: true,
+        });
+      const r = exactStep(level, st, inp === 1);
+      if (r === WIN) {
+        inputs.push(inp);
+        won = true;
+        return true;
+      }
+      if (r === null) return false; // cannot happen: the same steps survived above
+      loc = locate(g, anchor, t + 1, r, loc, inp);
+      record(r, inp, loc);
+      st = r;
+      kk = inp;
+    }
+    S = st;
+    SL = loc;
+    k = kk;
+    tick = t0 + seq.length;
+    return true;
+  };
+  let localTried = -1;
 
   for (;;) {
     // Build the "keep the current input" chain and the verdicts on switching.
     const st: PState[] = [];
-    const idx: number[] = [];
-    const proxyAt: boolean[] = [];
-    const gsw: boolean[] = [];
+    const at: Loc[] = [];
+    const swAt: Loc[] = [];
+    const certain: boolean[] = [];
     const lsw: boolean[] = [];
+    const swVal: number[] = [];
+    const Vn = k === 1 ? V0 : V1;
     let keepWins = false;
-    let u = cur,
-      K = S,
-      proxy = curProxy;
+    let K = S,
+      KL = SL,
+      t = tick;
     for (;;) {
-      if (g.loose[u] !== 1) break;
+      if (KL.u < 0 || g.loose[KL.u] !== 1) break;
       st.push(K);
-      idx.push(u);
-      proxyAt.push(proxy);
-      const sc = childOf(g, u, 1 - k);
-      gsw.push(!proxy && ok(g, sc));
-      lsw.push(okLoose(g, sc));
+      at.push(KL);
+      const SW = exactStep(level, K, k === 0);
+      if (SW === WIN) {
+        lsw.push(true);
+        certain.push(true);
+        swVal.push(0);
+        swAt.push({ u: -1, exact: false, d: Infinity });
+      } else if (SW === null) {
+        lsw.push(false);
+        certain.push(false);
+        swVal.push(NEG);
+        swAt.push({ u: -1, exact: false, d: Infinity });
+      } else {
+        const b = locate(g, anchor, t + 1, SW, KL, 1 - k);
+        const ok = b.u >= 0 && g.loose[b.u] === 1;
+        lsw.push(ok);
+        certain.push(ok && b.exact && g.alive[b.u] === 1);
+        swVal.push(ok ? Vn[b.u] : NEG);
+        swAt.push(b);
+      }
       const KN = exactStep(level, K, k === 1);
       if (KN === WIN) {
         keepWins = true;
         break;
       }
       if (KN === null) break;
-      const nx = childOf(g, u, k);
-      if (nx >= 0) u = nx;
-      else if (nx <= PRUNED_BASE) {
-        u = repOf(nx);
-        proxy = true;
-      } else break;
+      KL = locate(g, anchor, t + 1, KN, KL, k);
       K = KN;
+      t++;
     }
 
-    let decision: Decision | null = null;
     if (keepWins) {
-      for (let j = 1; j < st.length; j++) record(st[j], k, idx[j]);
+      for (let j = 1; j < st.length; j++) record(st[j], k, at[j]);
       inputs.push(k);
       won = true;
       break;
     }
 
+    let decision: Decision | null = null;
     if (lsw.some(Boolean)) {
-      const mode = (g.info[cur] & 7) as Mode;
-      const tapRelease = k === 1 && tapMode(mode);
-      const steer = !tapMode(mode);
-      let A = -1,
-        B = -2;
+      const mode = st[0].mode;
+      // Score every switchable tick: its margin inside this chain's run of
+      // switchable ticks, plus the value of where switching there leads.
+      const score = new Float64Array(lsw.length).fill(NEG);
       for (let j = 0; j < lsw.length; j++) {
         if (!lsw[j]) continue;
         let e = j;
         while (e + 1 < lsw.length && lsw[e + 1]) e++;
-        if (!steer || e - j > B - A) {
-          A = j;
-          B = e;
-        }
-        if (tapRelease) break;
+        for (let q = j; q <= e; q++) score[q] = MARGIN_SCORE[Math.min(255, q - j + 1, e - q + 1)] + swVal[q];
         j = e;
       }
-      const target = tapRelease ? Math.min(A + Math.round(TPS * 0.06), B) : (A + B) >> 1;
-      // Try the target first, then outward through the chosen block, then any
-      // tick with a real edge (guaranteed to lead to a finish).
-      // Loose ticks may not be finishable for real (they lean on a dropped
-      // state's neighbour); real edges always are, and come after as fallbacks.
-      const cand: number[] = [];
-      const isExact: boolean[] = [];
-      if (!gsw[target] && exactMode === 0) {
-        // the target, then spreading out through the block
-        for (const off of [0, -2, 2, -5, 5, -10, 10, -20, 20]) {
-          const j = target + off;
-          if (j < A || j > B || gsw[j] || cand.includes(j)) continue;
-          cand.push(j);
-          isExact.push(false);
-        }
-      }
-      const exactTicks = gsw.map((v, j) => (v ? j : -1)).filter((j) => j >= 0);
-      exactTicks.sort((p, q) => Math.abs(p - target) - Math.abs(q - target));
-      for (const j of exactTicks.slice(0, 8)) {
-        cand.push(j);
-        isExact.push(true);
-      }
+      const ranked: number[] = [];
+      for (let j = 0; j < score.length; j++) if (score[j] > NEG / 2) ranked.push(j);
+      ranked.sort((p, q) => score[q] - score[p] || p - q);
       decision = {
         st,
-        idx,
-        proxyAt,
+        at,
+        swAt,
         lsw,
-        gsw,
+        certain,
         k,
         tick,
         mode,
-        tapRelease,
-        candidates: cand,
-        exact: isExact,
+        tapRelease: k === 1 && tapMode(mode),
+        candidates: ranked.slice(0, 16),
         next: 0,
         pathLen: inputs.length,
-        eventCount: events.length,
       };
       stack.push(decision);
-      if (exactMode > 0) exactMode--;
     }
 
-    // Take the next untried candidate. At a dead end (no decision was pushed),
-    // jump back to the latest decision that still has a real edge to try:
-    // that is guaranteed to finish, so the walk keeps making progress.
+    // Take the next untried candidate. A dead end backtracks (other timings
+    // of the last few inputs usually get round a knife edge); a long run of
+    // dead ends, or running out of options, splices in the real-edge route.
     let advanced = false;
-    // A dead end first backtracks normally (other timings of the last few
-    // inputs usually get round a knife edge); only a long run of failures
-    // falls back to real edges.
-    const retreat = () => {
+    /** Returns true if the walk moved on by splicing. */
+    const retreat = (): boolean => {
       backtracks++;
       failStreak++;
-      if (failStreak < 48) {
+      if (failStreak < 400 && backtracks <= maxBacktracks && stack.length > 0) {
         while (stack.length > 0 && stack[stack.length - 1].next >= stack[stack.length - 1].candidates.length) stack.pop();
-        return;
+        if (stack.length > 0) return false;
       }
+      // Past the furthest point reached, plus a little: the doomed choice
+      // was made somewhere before it.
+      stack.length = 0;
       failStreak = 0;
-      exactMode = 12;
-      while (stack.length > 0) {
-        const d = stack[stack.length - 1];
-        while (d.next < d.candidates.length && !d.exact[d.next]) d.next++;
-        if (d.next < d.candidates.length) break;
-        stack.pop();
+      const until = Math.max(furthest, tick) + 240;
+      // First a fresh local search from a second and a half back; if that
+      // was already tried here, the real-edge route.
+      if (localTried !== furthest) {
+        localTried = furthest;
+        const t0 = Math.max(0, Math.min(tick, furthest - 360));
+        if (localSearch(t0, until)) {
+          furthest = Math.max(furthest, tick);
+          return true;
+        }
       }
+      const ok = followStrict(until);
+      if (ok) furthest = tick;
+      return ok;
     };
-    if (!decision) retreat();
+    if (!decision && retreat()) {
+      if (won) break;
+      continue;
+    }
     while (stack.length > 0 && !advanced) {
       const d = stack[stack.length - 1];
       if (d.next >= d.candidates.length) {
         stack.pop();
-        retreat();
+        if (retreat()) {
+          advanced = true;
+          break;
+        }
         continue;
-      }
-      if (backtracks > maxBacktracks) {
-        stack.length = 0;
-        break;
       }
       const at = d.candidates[d.next++];
       const nk = 1 - d.k;
       const nextS = exactStep(level, d.st[at], nk === 1);
       if (nextS === null) continue;
       // Roll the path back to this decision and replay up to the switch.
-      xs.length = ys.length = infos.length = states.length = gids.length = d.pathLen + 1;
-      inputs.length = d.pathLen;
-      events.length = d.eventCount;
-      for (let j = 1; j <= at; j++) record(d.st[j], d.k, d.idx[j]);
+      truncate(d.pathLen);
+      for (let j = 1; j <= at; j++) record(d.st[j], d.k, d.at[j]);
 
       let a = at,
         b = at;
       while (a - 1 >= 0 && d.lsw[a - 1]) a--;
       while (b + 1 < d.lsw.length && d.lsw[b + 1]) b++;
       let approx = false;
-      for (let j = a; j <= b; j++) if (d.lsw[j] && !d.gsw[j]) approx = true;
-      if (!d.lsw[at]) approx = true;
+      for (let j = a; j <= b; j++) if (d.lsw[j] && !d.certain[j]) approx = true;
       events.push({
         tick: d.tick + at,
         kind: nk === 1 ? "press" : "release",
         earliest: d.tick + a,
         latest: d.tick + b,
-        window: d.lsw[at] ? b - a + 1 : 1,
+        window: b - a + 1,
         x: d.st[at].x,
         y: d.st[at].y,
         mode: d.mode,
@@ -690,33 +1171,34 @@ export function analyse(g: Graph, maxBacktracks = 20000): Path {
         won = true;
         break;
       }
-      const c = childOf(g, d.idx[at], nk);
-      record(nextS, nk, c >= 0 ? c : c <= PRUNED_BASE ? repOf(c) : -1);
+      record(nextS, nk, d.swAt[at]);
       S = nextS;
+      SL = d.swAt[at];
       k = nk;
       tick = d.tick + at + 1;
-      if (c >= 0 && !d.proxyAt[at]) {
-        cur = c;
-        curProxy = false;
-      } else if (c <= PRUNED_BASE) {
-        cur = repOf(c);
-        curProxy = true;
-      } else if (c >= 0) {
-        cur = c;
-        curProxy = true;
-      } else continue; // no graph state to steer by
       advanced = true;
       if (tick > furthest + 240) {
         furthest = tick;
         failStreak = 0;
       }
     }
-    if (won || !advanced) {
-      break;
-    }
+    if (won || !advanced) break;
   }
 
-  if (won) refineWindows(g, states, gids, inputs, events);
+  // Last resort: the real-edge route from the start.
+  if (!won) {
+    tick = 0;
+    followStrict(Infinity);
+  }
+  if (won) {
+    releaseEarly(g, states, locs, inputs, events);
+    for (let t = 0; t < states.length; t++) {
+      xs[t] = states[t].x;
+      ys[t] = states[t].y;
+      infos[t] = packInfo(states[t]);
+    }
+    refineWindows(g, anchor, states, locs, inputs, events);
+  }
 
   return {
     xs: Float32Array.from(xs),
@@ -728,18 +1210,63 @@ export function analyse(g: Graph, maxBacktracks = 20000): Path {
   };
 }
 
+
+/** Everything about two states except whether the button is held. */
+function sameButHeld(a: PState, b: PState): boolean {
+  return (
+    Math.abs(a.x - b.x) < 1e-6 &&
+    Math.abs(a.y - b.y) < 1e-6 &&
+    Math.abs(a.vy - b.vy) < 1e-6 &&
+    (flagsA(a) | 32) === (flagsA(b) | 32) &&
+    flagsB(a) === flagsB(b)
+  );
+}
+
+/**
+ * A tap's release usually changes nothing, so the route may hold a tap far
+ * longer than anyone would — and the held button then caps the next press's
+ * window. Moves each tap release to the earliest tick after its press that
+ * leads to exactly the same state at the original release tick (so the rest
+ * of the route is untouched).
+ */
+function releaseEarly(g: Graph, states: PState[], locs: Loc[], inputs: number[], events: ClickEvent[]) {
+  const level = g.level;
+  for (let i = 1; i < events.length; i++) {
+    const e = events[i],
+      p = events[i - 1];
+    if (e.decision || e.kind !== "release" || p.kind !== "press") continue;
+    const R = e.tick;
+    for (let t = p.tick + 1; t < R; t++) {
+      let s: PState | null = states[t];
+      const trail: PState[] = [];
+      for (let tau = t; tau < R && s; tau++) {
+        const r = exactStep(level, s, false);
+        s = r === null || r === WIN ? null : r;
+        if (s) trail.push(s);
+      }
+      if (!s || !sameButHeld(s, states[R])) continue;
+      for (let tau = t; tau < R; tau++) inputs[tau] = 0;
+      for (let j = 0; j < trail.length; j++) {
+        states[t + 1 + j] = trail[j];
+        locs[t + 1 + j] = { u: -1, exact: false, d: Infinity };
+      }
+      e.tick = e.earliest = e.latest = t;
+      e.window = 1;
+      e.x = states[t].x;
+      e.y = states[t].y;
+      break;
+    }
+  }
+}
+
 /**
  * Narrows each window to what a player means by it: moving this one input
  * to tick t, holding the new input until the next input of the route, and
  * still being able to finish from there. (The raw graph window also counts,
  * say, jumping a second early and then jumping again — an extra click.)
  */
-function refineWindows(g: Graph, states: PState[], gids: number[], inputs: number[], events: ClickEvent[]) {
+function refineWindows(g: Graph, anchor: Anchor, states: PState[], locs: Loc[], inputs: number[], events: ClickEvent[]) {
   const level = g.level;
-  const step1 = (u: number, inp: number) => {
-    const c = childOf(g, u, inp);
-    return c >= 0 ? c : c <= PRUNED_BASE ? repOf(c) : -1;
-  };
   for (let i = 0; i < events.length; i++) {
     const e = events[i];
     if (!e.decision) continue;
@@ -748,41 +1275,43 @@ function refineWindows(g: Graph, states: PState[], gids: number[], inputs: numbe
     const k = 1 - nk;
     const prev = i > 0 ? events[i - 1].tick : -1;
     const next = i + 1 < events.length ? events[i + 1].tick : Infinity;
-    const horizon = next === Infinity ? states.length + 480 : next;
+    const horizon = next === Infinity ? inputs.length + 480 : next;
 
-    /** Switch at tick t from state s (graph u); hold nk until the next input. */
-    const survives = (s0: PState, u0: number, t: number): boolean => {
+    /** Switch at tick t from state s; hold nk until the next input; still finishable? */
+    const survives = (s0: PState, l0: Loc, t: number): boolean => {
       let s: PState = s0,
-        u = u0;
+        l = l0;
       for (let tau = t; tau < horizon; tau++) {
         const r = exactStep(level, s, nk === 1);
         if (r === WIN) return true;
         if (r === null) return false;
-        if (u >= 0) {
-          u = step1(u, nk);
-          if (u >= 0 && g.loose[u] !== 1) return false;
-        }
+        // Follow real edges while possible; past a dropped state, re-anchor only at the end.
+        l = l.exact ? locate(g, anchor, tau + 1, r, l, nk) : l;
         s = r;
       }
-      return u < 0 || g.loose[u] === 1;
+      if (!l.exact) {
+        const f = anchor.find(horizon, s);
+        l = { u: f.u, d: f.d, exact: false };
+      }
+      return l.u >= 0 && g.loose[l.u] === 1;
     };
 
     // Earlier: the route's own states before T, switching sooner.
     let a = T;
     for (let t = T - 1; t > prev && t >= 0; t--) {
-      if (!survives(states[t], gids[t], t)) break;
+      if (!survives(states[t], locs[t], t)) break;
       a = t;
     }
     // Later: keep the old input past T, then switch.
     let b = T;
     let s: PState | null = states[T];
-    let u = gids[T];
+    let l = locs[T];
     for (let t = T + 1; t < next && s; t++) {
       const r = exactStep(level, s, k === 1);
       if (r === null || r === WIN) break;
-      if (u >= 0) u = step1(u, k);
+      l = locate(g, anchor, t, r, l, k);
       s = r;
-      if (!survives(s, u, t)) break;
+      if (!survives(s, l, t)) break;
       b = t;
     }
     e.earliest = a;

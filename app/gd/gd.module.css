@@ -180,6 +180,25 @@
   background: rgba(255, 95, 126, 0.08);
   color: #ffc2ce;
 }
+.error a {
+  color: #fff;
+}
+.file {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--ink);
+  font-size: 13px;
+}
+.file::file-selector-button {
+  margin-right: 10px;
+  padding: 6px 12px;
+  color: var(--ink);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 0;
+  cursor: pointer;
+  font: inherit;
+}
 
 .meta {
   display: flex;
