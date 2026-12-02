@@ -10,12 +10,19 @@ export interface PathData {
   xs: Float32Array;
   ys: Float32Array;
   info: Uint8Array;
+  /** Dual mode: the second icon (NaN / 255 while there is only one). */
+  ys2: Float32Array;
+  info2: Uint8Array;
   inputs: Uint8Array;
+  /** Two-player levels: the second icon's own button. */
+  inputs2?: Uint8Array;
 }
 
 export interface Ghost {
   xs: number[];
   ys: number[];
+  /** The second icon in dual mode (NaN where there is none). */
+  ys2: number[];
   color: string;
   died: boolean;
 }
@@ -158,7 +165,9 @@ export default function LevelView({ level, path, events, selected, onSelect, gho
       let sum = 0,
         n = 0;
       for (let k = Math.max(0, t - 60); k <= Math.min(path.xs.length - 1, t + 60); k += 6) {
-        sum += path.ys[k];
+        // In dual mode frame the pair.
+        const y2 = path.ys2[k];
+        sum += Number.isNaN(y2) ? path.ys[k] : (path.ys[k] + y2) / 2;
         n++;
       }
       const py = n ? sum / n : 15;
@@ -310,6 +319,7 @@ export default function LevelView({ level, path, events, selected, onSelect, gho
         case Kind.GravityPortal:
         case Kind.SizePortal:
         case Kind.SpeedPortal:
+        case Kind.DualPortal:
         case Kind.Teleport: {
           const col =
             o.kind === Kind.ModePortal
@@ -326,7 +336,11 @@ export default function LevelView({ level, path, events, selected, onSelect, gho
                     : "#3dff6e"
                   : o.kind === Kind.SpeedPortal
                     ? SPEED_COLORS[o.sub]
-                    : "#9ad0ff";
+                    : o.kind === Kind.DualPortal
+                      ? o.sub === 1
+                        ? "#ff9a3b"
+                        : "#5c8dff"
+                      : "#9ad0ff";
           ctx.strokeStyle = col;
           ctx.lineWidth = 2;
           ctx.globalAlpha = 0.9;
@@ -351,7 +365,11 @@ export default function LevelView({ level, path, events, selected, onSelect, gho
                     : "big"
                   : o.kind === Kind.SpeedPortal
                     ? ["½×", "1×", "2×", "3×", "4×"][o.sub]
-                    : "tp";
+                    : o.kind === Kind.DualPortal
+                      ? o.sub === 1
+                        ? "dual"
+                        : "single"
+                      : "tp";
           if (zoom > 0.6) {
             ctx.fillStyle = col;
             ctx.font = `600 ${Math.max(9, Math.min(14, 11 * zoom))}px system-ui, sans-serif`;
@@ -434,10 +452,23 @@ export default function LevelView({ level, path, events, selected, onSelect, gho
         ctx.beginPath();
         g.xs.forEach((x, k) => (k ? ctx.lineTo(sx(x), sy(g.ys[k])) : ctx.moveTo(sx(x), sy(g.ys[k]))));
         ctx.stroke();
+        ctx.beginPath();
+        let on = false;
+        g.xs.forEach((x, k) => {
+          const y2 = g.ys2[k];
+          if (Number.isNaN(y2)) on = false;
+          else if (on) ctx.lineTo(sx(x), sy(y2));
+          else {
+            ctx.moveTo(sx(x), sy(y2));
+            on = true;
+          }
+        });
+        ctx.stroke();
         ctx.setLineDash([]);
         if (g.died && g.xs.length) {
+          const last = g.ys[g.ys.length - 1];
           const x = sx(g.xs[g.xs.length - 1]),
-            y = sy(g.ys[g.ys.length - 1]);
+            y = sy(Number.isNaN(last) ? g.ys2[g.ys2.length - 1] : last);
           ctx.strokeStyle = g.color;
           ctx.lineWidth = 2.5;
           ctx.beginPath();
@@ -449,26 +480,35 @@ export default function LevelView({ level, path, events, selected, onSelect, gho
         }
       }
 
-      // the path, coloured by the button state
+      // the path, coloured by the button state (in dual mode, both icons)
       ctx.lineWidth = 2.5;
       ctx.lineJoin = "round";
-      let cur = -1;
-      ctx.beginPath();
-      for (let t = t0; t < t1; t++) {
-        const held = path.inputs[t] ?? 0;
-        if (held !== cur) {
-          if (cur !== -1) {
-            ctx.lineTo(sx(path.xs[t]), sy(path.ys[t]));
-            ctx.stroke();
+      const trace = (ys: Float32Array, inputs: Uint8Array) => {
+        let cur = -1;
+        ctx.beginPath();
+        for (let t = t0; t < t1; t++) {
+          if (Number.isNaN(ys[t]) || Number.isNaN(ys[t + 1])) {
+            if (cur !== -1) ctx.stroke();
+            cur = -1;
+            continue;
           }
-          ctx.strokeStyle = held ? "#ffb347" : "#7fdcff";
-          ctx.beginPath();
-          ctx.moveTo(sx(path.xs[t]), sy(path.ys[t]));
-          cur = held;
+          const held = inputs[t] ?? 0;
+          if (held !== cur) {
+            if (cur !== -1) {
+              ctx.lineTo(sx(path.xs[t]), sy(ys[t]));
+              ctx.stroke();
+            }
+            ctx.strokeStyle = held ? "#ffb347" : "#7fdcff";
+            ctx.beginPath();
+            ctx.moveTo(sx(path.xs[t]), sy(ys[t]));
+            cur = held;
+          }
+          ctx.lineTo(sx(path.xs[t + 1]), sy(ys[t + 1]));
         }
-        ctx.lineTo(sx(path.xs[t + 1]), sy(path.ys[t + 1]));
-      }
-      ctx.stroke();
+        if (cur !== -1) ctx.stroke();
+      };
+      trace(path.ys, path.inputs);
+      trace(path.ys2, path.inputs2 ?? path.inputs);
 
       // decision markers
       markers.current = [];
@@ -497,17 +537,20 @@ export default function LevelView({ level, path, events, selected, onSelect, gho
         }
       }
 
-      // icon at the playhead
+      // icon(s) at the playhead
       const t = Math.max(0, Math.min(path.xs.length - 1, Math.floor(playhead.current)));
-      const inf = path.info[t];
-      const mode = (inf & 7) as Mode;
-      const mini = (inf >> 5) & 1;
-      const sz = (mode === Mode.Wave ? 10 : mode === Mode.Spider ? 27 : 30) * (mini ? 0.6 : 1);
-      ctx.fillStyle = MODE_COLORS[mode];
-      ctx.strokeStyle = "#000";
-      ctx.lineWidth = 2;
-      ctx.fillRect(sx(path.xs[t]) - (sz / 2) * zoom, sy(path.ys[t]) - (sz / 2) * zoom, sz * zoom, sz * zoom);
-      ctx.strokeRect(sx(path.xs[t]) - (sz / 2) * zoom, sy(path.ys[t]) - (sz / 2) * zoom, sz * zoom, sz * zoom);
+      const icon = (inf: number, y: number) => {
+        const mode = (inf & 7) as Mode;
+        const mini = (inf >> 5) & 1;
+        const sz = (mode === Mode.Wave ? 10 : mode === Mode.Spider ? 27 : 30) * (mini ? 0.6 : 1);
+        ctx.fillStyle = MODE_COLORS[mode];
+        ctx.strokeStyle = "#000";
+        ctx.lineWidth = 2;
+        ctx.fillRect(sx(path.xs[t]) - (sz / 2) * zoom, sy(y) - (sz / 2) * zoom, sz * zoom, sz * zoom);
+        ctx.strokeRect(sx(path.xs[t]) - (sz / 2) * zoom, sy(y) - (sz / 2) * zoom, sz * zoom, sz * zoom);
+      };
+      icon(path.info[t], path.ys[t]);
+      if (!Number.isNaN(path.ys2[t])) icon(path.info2[t], path.ys2[t]);
     }
   });
 

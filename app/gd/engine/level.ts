@@ -17,6 +17,10 @@ export enum Kind {
   Pad,
   Orb,
   Other,
+  /** sub 1 = dual on (286), 0 = dual off (287). */
+  DualPortal,
+  /** The "D block" (1755): lets the wave slide along blocks while it overlaps one. */
+  WaveSlide,
 }
 
 export enum Mode {
@@ -70,6 +74,21 @@ export interface Level {
   startSpeed: number; // speed index 0..4 (0.5x, 1x, 2x, 3x, 4x)
   startMini: boolean;
   startFlipped: boolean;
+  /** The level starts with two icons (dual mode). */
+  startDual: boolean;
+  /** Two-player mode: in dual, each icon has its own button. */
+  twoPlayer: boolean;
+  /**
+   * The two icons can be analysed as separate single-icon runs: a two-player
+   * level that starts dual and never toggles it (GD links nothing between
+   * the icons in two-player mode, beyond their shared corridor).
+   */
+  splitPlayers: boolean;
+  /**
+   * Options triggers (2899), by x: each setting is true (on), false (off) or
+   * undefined (left alone). Applied when the icon passes them.
+   */
+  options: { x: number; unlinkGravity?: boolean; disableP1?: boolean; disableP2?: boolean }[];
   endX: number;
   platformer: boolean;
   warnings: string[];
@@ -161,6 +180,12 @@ const ALL_TRIGGERS_LOW = new Set([
 ]);
 
 // Default hitboxes (w, h) for gameplay objects that the 2.1 table lacks.
+/**
+ * Ids the hitbox table lists as blocks that the player passes through: the
+ * collision block (1816) only exists for collision triggers.
+ */
+const NOT_SOLID = new Set([1816]);
+
 const EXTRA_BOXES: Record<number, [number, number]> = {
   1933: [34, 86],
   2926: [25, 75],
@@ -198,7 +223,8 @@ export function parseLevel(levelString: string): Level {
   const startMini = header.get("kA3") === "1";
   const startFlipped = header.get("kA11") === "1";
   const platformer = header.get("kA22") === "1";
-  if (header.get("kA8") === "1") warnings.push("The level starts in dual mode; only one icon is simulated.");
+  const startDual = header.get("kA8") === "1";
+  const twoPlayer = header.get("kA10") === "1";
 
   const objects: LevelObject[] = [];
   const unknown = new Map<number, number>();
@@ -206,7 +232,7 @@ export function parseLevel(levelString: string): Level {
   let statefulTriggers = 0;
   let endTriggerX = -Infinity;
   let mirror = false;
-  let dual = false;
+  const options: Level["options"] = [];
 
   for (let s = 1; s < segs.length; s++) {
     const seg = segs[s];
@@ -217,6 +243,14 @@ export function parseLevel(levelString: string): Level {
     const x = num(o.get("2"), 0);
     const y = num(o.get("3"), 0);
 
+    if (id === 2899) {
+      // Game options: keys 160 unlink dual gravity, 165/199 disable P1/P2
+      // controls; 1 = on, -1 = off, absent = unchanged.
+      const opt = (k: string) => (o.get(k) === "1" ? true : o.get(k) === "-1" ? false : undefined);
+      const e = { x, unlinkGravity: opt("160"), disableP1: opt("165"), disableP2: opt("199") };
+      if (e.unlinkGravity !== undefined || e.disableP1 !== undefined || e.disableP2 !== undefined) options.push(e);
+      continue;
+    }
     if (id === 3600) {
       endTriggerX = Math.max(endTriggerX, x);
       continue;
@@ -231,8 +265,8 @@ export function parseLevel(levelString: string): Level {
       continue;
     }
     if (id === 45 || id === 46) mirror = true;
-    if (id === 286) dual = true;
     if (o.get("134") === "1") continue; // passable
+    if (NOT_SOLID.has(id)) continue;
 
     let kind: Kind | -1 = -1;
     let sub = 0;
@@ -264,6 +298,11 @@ export function parseLevel(levelString: string): Level {
       sub = ORBS[id];
     } else if (id === 747) {
       kind = Kind.Teleport;
+    } else if (id === 1755) {
+      kind = Kind.WaveSlide;
+    } else if (id === 286 || id === 287) {
+      kind = Kind.DualPortal;
+      sub = id === 286 ? 1 : 0;
     } else if (row) {
       kind = row[0] === 0 ? Kind.Solid : row[0] === 3 ? Kind.Slope : row[0] === 4 ? Kind.Other : Kind.Hazard;
     }
@@ -423,7 +462,12 @@ export function parseLevel(levelString: string): Level {
       `The level has ${statefulTriggers} trigger${statefulTriggers === 1 ? "" : "s"} (move, toggle, spawn, …) that can change objects while it runs. Triggers aren't simulated, so objects are analysed where the editor placed them.`,
     );
   if (mirror) warnings.push("Mirror portals only flip the screen, so they're ignored.");
-  if (dual) warnings.push("Dual portals are ignored: only one icon is simulated.");
+  const hasDualPortals = objects.some((o) => o.kind === Kind.DualPortal);
+  const splitPlayers = twoPlayer && startDual && !hasDualPortals;
+  if (splitPlayers)
+    warnings.push("Two-player level: each icon has its own button, so the two icons are analysed separately (inputs are marked P1 and P2).");
+  else if (twoPlayer && (startDual || hasDualPortals))
+    warnings.push("Two-player level with dual portals: both icons are given the same input here, which can make it look harder or impossible.");
   const unknownIds = [...unknown.entries()].map(([id, count]) => ({ id, count })).sort((a, b) => b.count - a.count);
   const unknownTotal = unknownIds.reduce((s, u) => s + u.count, 0);
   if (unknownTotal > 0)
@@ -437,6 +481,10 @@ export function parseLevel(levelString: string): Level {
     startSpeed,
     startMini,
     startFlipped,
+    startDual,
+    twoPlayer,
+    splitPlayers,
+    options: options.sort((a, b) => a.x - b.x),
     endX,
     platformer,
     warnings,

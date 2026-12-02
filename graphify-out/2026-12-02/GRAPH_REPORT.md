@@ -1,16 +1,16 @@
 # Graph Report - db  (2026-12-02)
 
 ## Corpus Check
-- 150 files · ~1,309,841 words
+- 150 files · ~1,311,208 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 1091 nodes · 2182 edges · 102 communities (46 shown, 56 thin omitted)
-- Extraction: 98% EXTRACTED · 2% INFERRED · 0% AMBIGUOUS · INFERRED: 36 edges (avg confidence: 0.71)
+- 1098 nodes · 2204 edges · 98 communities (42 shown, 56 thin omitted)
+- Extraction: 98% EXTRACTED · 2% INFERRED · 0% AMBIGUOUS · INFERRED: 38 edges (avg confidence: 0.71)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `f1a09b38`
+- Built from commit: `fbc0594e`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -41,7 +41,6 @@
 - Database Navigation Shell
 - Root Layout and Fonts
 - Landing Banner Plane
-- Contest Run Page
 - Profile Mongoose Schema
 - Durak Section Layout
 - Contest Problem Tabs
@@ -110,21 +109,18 @@
 - Supabase Postgres (profiles, comps, results)
 - Upstash Redis room storage
 - Vercel deployment
-- search.ts
-- Analyzer.tsx
 - format.ts
 - StateMap
-- build_object_table.js
 - route.ts
 - deploy.sh
 
 ## God Nodes (most connected - your core abstractions)
 1. `apply()` - 24 edges
 2. `RoomClient()` - 19 edges
-3. `ContestRunner()` - 17 edges
-4. `suitOf()` - 16 edges
-5. `compilerOptions` - 16 edges
-6. `analyse()` - 15 edges
+3. `analyse()` - 18 edges
+4. `ContestRunner()` - 17 edges
+5. `suitOf()` - 16 edges
+6. `compilerOptions` - 16 edges
 7. `SetupScreen()` - 14 edges
 8. `saveAttempt()` - 14 edges
 9. `reconcile()` - 14 edges
@@ -137,10 +133,10 @@
   app/contests/run/ContestRunner.tsx → scripts/gd/build_object_table.js
 - `RoomSlice` --references--> `StampedAction`  [EXTRACTED]
   lib/durak/store.ts → app/durak/engine/actions.ts
-- `LevelView()` --indirect_call--> `r()`  [INFERRED]
-  app/gd/LevelView.tsx → scripts/gd/build_object_table.js
 - `analyse()` --indirect_call--> `r()`  [INFERRED]
   app/gd/engine/search.ts → scripts/gd/build_object_table.js
+- `BrowsePage()` --indirect_call--> `r()`  [INFERRED]
+  app/unicomp/browse/page.tsx → scripts/gd/build_object_table.js
 
 ## Import Cycles
 - None detected.
@@ -150,7 +146,7 @@
 - **MathNet problem pipeline: crawl, index, fetch, render** — readme_mathnet_dataset, readme_huggingface_datasets_server, readme_build_mathnet_index_script, readme_contests_index_json, readme_contest_simulator, readme_katex_rendering [EXTRACTED 1.00]
 - **No-account, client-side-only state pattern** — readme_localstorage_persistence, readme_contest_history, readme_amoebae, readme_persistent_timer [INFERRED 0.85]
 
-## Communities (102 total, 56 thin omitted)
+## Communities (98 total, 56 thin omitted)
 
 ### Community 0 - "Durak Rules Engine and Table UI"
 Cohesion: 0.05
@@ -248,10 +244,6 @@ Nodes (3): geistMono, geistSans, metadata
 Cohesion: 0.06
 Nodes (30): ./*, dom, dom.iterable, esnext, **/*.mts, .next/dev/types/**/*.ts, next-env.d.ts, .next/types/**/*.ts (+22 more)
 
-### Community 26 - "Contest Run Page"
-Cohesion: 0.18
-Nodes (11): Level, tolerance, DEFAULT_OPTIONS, Graph, Path, THOROUGH_OPTIONS, variant(), ATTEMPTS (+3 more)
-
 ### Community 29 - "Contest Problem Tabs"
 Cohesion: 0.10
 Nodes (16): comps, fs, kb, out, path, prizeIndex, prizes, problems (+8 more)
@@ -309,52 +301,40 @@ Cohesion: 0.33
 Nodes (6): clamp(), Stack the slices vertically into a single transparent-background WebP., Shrink [y0,y1] padding so it never crosses a neighbouring text line., Merge a problem's line rects into one clip rect per source page., render(), slices_for()
 
 ### Community 46 - "page.tsx"
-Cohesion: 0.14
-Nodes (29): applyOrb(), applyPad(), clampFall(), clampFly(), colCache, collide(), ColumnIndex, dashAngleFor() (+21 more)
-
-### Community 95 - "search.ts"
-Cohesion: 0.11
-Nodes (28): canonicalize(), deathInfo, orbXs(), PState, StepResult, WIN, analyse(), Anchor (+20 more)
-
-### Community 96 - "Analyzer.tsx"
-Cohesion: 0.12
-Nodes (26): Analyzer(), decodePasted(), fmtOdds(), GraphInfo, Meta, Phase, Progress, unwrapGmd() (+18 more)
+Cohesion: 0.05
+Nodes (74): Level, Mode, applyOrb(), applyPad(), canonicalize(), clampFall(), clampFly(), colCache (+66 more)
 
 ### Community 98 - "format.ts"
-Cohesion: 0.10
-Nodes (25): ALL_TRIGGERS_LOW, EXTRA_BOXES, GRAVITY_PORTALS, Kind, LevelObject, MODE_PORTALS, num(), ORBS (+17 more)
+Cohesion: 0.05
+Nodes (58): Analyzer(), decodePasted(), fmtOdds(), GraphInfo, Meta, Phase, Progress, unwrapGmd() (+50 more)
 
 ### Community 99 - "StateMap"
 Cohesion: 0.27
 Nodes (8): fetchContestProblems(), fetchProblemContent(), fetchRow(), imageCache, RawRowResponse, sleep(), StaleIndexError, ProblemContent
-
-### Community 101 - "build_object_table.js"
-Cohesion: 0.25
-Nodes (7): counts, fs, gd, [gdPath, ogPath], og, path, rows
 
 ### Community 102 - "route.ts"
 Cohesion: 0.31
 Nodes (9): decodeLevelString(), DEMON, DIFFICULTY, direct(), download(), GET(), LENGTH, parseResponse() (+1 more)
 
 ## Knowledge Gaps
-- **301 isolated node(s):** `BubbleConfig`, `DecorProps`, `GULL_VARIANTS`, `GULLS`, `BANNER` (+296 more)
+- **300 isolated node(s):** `BubbleConfig`, `DecorProps`, `GULL_VARIANTS`, `GULLS`, `BANNER` (+295 more)
   These have ≤1 connection - possible missing edges or undocumented components.
 - **56 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `r()` connect `Analyzer.tsx` to `UniComp Archive Pages`, `format.ts`, `StateMap`, `MathNet Index Build Scripts`, `build_object_table.js`, `Contest Review Screen`, `search.ts`?**
-  _High betweenness centrality (0.126) - this node is a cross-community bridge._
-- **Why does `BrowsePage()` connect `UniComp Archive Pages` to `Analyzer.tsx`?**
-  _High betweenness centrality (0.070) - this node is a cross-community bridge._
-- **Why does `analyse()` connect `search.ts` to `Analyzer.tsx`, `Contest Run Page`, `page.tsx`?**
-  _High betweenness centrality (0.042) - this node is a cross-community bridge._
+- **Why does `r()` connect `format.ts` to `UniComp Archive Pages`, `StateMap`, `MathNet Index Build Scripts`, `page.tsx`, `Contest Review Screen`?**
+  _High betweenness centrality (0.234) - this node is a cross-community bridge._
+- **Why does `analyse()` connect `page.tsx` to `format.ts`?**
+  _High betweenness centrality (0.167) - this node is a cross-community bridge._
+- **Why does `MemRoom` connect `Durak Room Store and API` to `page.tsx`?**
+  _High betweenness centrality (0.159) - this node is a cross-community bridge._
+- **Are the 2 inferred relationships involving `analyse()` (e.g. with `.key()` and `r()`) actually correct?**
+  _`analyse()` has 2 INFERRED edges - model-reasoned connections that need verification._
 - **Are the 4 inferred relationships involving `ContestRunner()` (e.g. with `getMetaSnapshot()` and `getServerAttemptSnapshot()`) actually correct?**
   _`ContestRunner()` has 4 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `BubbleConfig`, `DecorProps`, `GULL_VARIANTS` to the rest of the system?**
-  _301 weakly-connected nodes found - possible documentation gaps or missing edges._
+  _300 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Durak Rules Engine and Table UI` be split into smaller, more focused modules?**
   _Cohesion score 0.05446224256292906 - nodes in this community are weakly interconnected._
-- **Should `UniComp Archive Pages` be split into smaller, more focused modules?**
-  _Cohesion score 0.0586340206185567 - nodes in this community are weakly interconnected._

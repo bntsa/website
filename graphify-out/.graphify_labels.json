@@ -25,7 +25,7 @@
   "23": "Database Navigation Shell",
   "24": "Root Layout and Fonts",
   "25": "Landing Banner Plane",
-  "26": "Contest Run Page",
+  "26": "cards.ts",
   "27": "Profile Mongoose Schema",
   "28": "Durak Section Layout",
   "29": "Contest Problem Tabs",
@@ -94,12 +94,11 @@
   "92": "Supabase Postgres (profiles, comps, results)",
   "93": "Upstash Redis room storage",
   "94": "Vercel deployment",
-  "95": "search.ts",
-  "96": "Analyzer.tsx",
-  "97": "page.tsx",
+  "95": "level.ts",
+  "96": "LevelView.tsx",
   "98": "format.ts",
   "99": "StateMap",
-  "101": "build_object_table.js",
   "102": "route.ts",
-  "103": "deploy.sh"
+  "103": "deploy.sh",
+  "106": "mongoose"
 }

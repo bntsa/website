@@ -30,6 +30,8 @@ export interface SearchOptions {
   maxStates: number;
   maxPerFrame: number;
   maxTicks: number;
+  /** Two-player levels run per icon: which one (see initialState). */
+  player?: number;
 }
 
 export const DEFAULT_OPTIONS: SearchOptions = {
@@ -89,6 +91,10 @@ export interface Graph {
   /** Each state's height and vertical speed, for matching exact states to graph states. */
   ys: Float32Array;
   vys: Float32Array;
+  /** Dual mode: the second icon's height, speed and packInfo (NaN / 255 when single). */
+  ys2: Float32Array;
+  vys2: Float32Array;
+  info2: Uint8Array;
   /** A byte hashed from the flags packInfo leaves out (orbs used, buffered click, …). */
   fhash: Uint8Array;
   alive: Uint8Array;
@@ -96,6 +102,8 @@ export interface Graph {
   /** Per frame: the (y, vy) cell size used when states were dropped, 0 if none were. */
   cellY: Float32Array;
   cellV: Float32Array;
+  /** The player this graph was searched for (two-player levels), else undefined. */
+  player?: number;
   /** Furthest progress if nothing survives. */
   failure: { tick: number; x: number; obj: number; reason: string } | null;
   truncated: string | null;
@@ -126,6 +134,7 @@ function flagsB(s: PState): number {
 }
 function flagHash(s: PState): number {
   let h = Math.imul(flagsA(s), 0x9e3779b1) ^ Math.imul(flagsB(s), 0x85ebca77);
+  if (s.p2) h ^= Math.imul(flagsA(s.p2) + 1, 0xc2b2ae3d) ^ Math.imul(flagsB(s.p2), 0x27d4eb2f);
   h ^= h >>> 16;
   h ^= h >>> 8;
   return h & 0xff;
@@ -136,16 +145,19 @@ function flagHash(s: PState): number {
  * (A Map keyed by 47-bit floats was a quarter of the search's run time.)
  */
 class StateMap {
+  /** Key words per entry: y, vy, x, flags ×2, and the dual icon's y, vy, flags ×2. */
+  private static readonly W = 9;
   private keys: Int32Array;
   private vals: Int32Array;
   private stamp: Uint32Array;
   private gen = 1;
   private mask: number;
   private count = 0;
+  private k = new Int32Array(StateMap.W);
   constructor(bits = 14) {
     const n = 1 << bits;
     this.mask = n - 1;
-    this.keys = new Int32Array(n * 5);
+    this.keys = new Int32Array(n * StateMap.W);
     this.vals = new Int32Array(n);
     this.stamp = new Uint32Array(n);
   }
@@ -154,57 +166,78 @@ class StateMap {
     this.count = 0;
   }
   private grow() {
+    const W = StateMap.W;
     const oldKeys = this.keys,
       oldVals = this.vals,
       oldStamp = this.stamp,
       gen = this.gen;
     const n = (this.mask + 1) * 2;
     this.mask = n - 1;
-    this.keys = new Int32Array(n * 5);
+    this.keys = new Int32Array(n * W);
     this.vals = new Int32Array(n);
     this.stamp = new Uint32Array(n);
     this.count = 0;
     for (let i = 0; i < oldStamp.length; i++) {
       if (oldStamp[i] !== gen) continue;
-      const o = i * 5;
-      this.put(oldKeys[o], oldKeys[o + 1], oldKeys[o + 2], oldKeys[o + 3], oldKeys[o + 4], oldVals[i]);
+      this.k.set(oldKeys.subarray(i * W, i * W + W));
+      this.put(oldVals[i]);
     }
   }
-  private put(k0: number, k1: number, k2: number, k3: number, k4: number, v: number): number {
-    let h = Math.imul(k0, 0x9e3779b1) ^ Math.imul(k1, 0x85ebca77) ^ Math.imul(k2, 0xc2b2ae3d) ^ Math.imul(k3, 0x27d4eb2f) ^ Math.imul(k4, 0x165667b1);
+  /** Looks up (v < 0) or inserts the key in this.k. */
+  private put(v: number): number {
+    const W = StateMap.W,
+      k = this.k;
+    let h = 0;
+    for (let j = 0; j < W; j++) h = Math.imul(h ^ k[j], 0x9e3779b1) ^ (h >>> 13);
     h ^= h >>> 15;
     let i = h & this.mask;
     const keys = this.keys,
       stamp = this.stamp,
       gen = this.gen;
     for (;;) {
+      const o = i * W;
       if (stamp[i] !== gen) {
         if (v < 0) return -1; // lookup miss
         stamp[i] = gen;
-        const o = i * 5;
-        keys[o] = k0;
-        keys[o + 1] = k1;
-        keys[o + 2] = k2;
-        keys[o + 3] = k3;
-        keys[o + 4] = k4;
+        keys.set(k, o);
         this.vals[i] = v;
         this.count++;
         return v;
       }
-      const o = i * 5;
-      if (keys[o] === k0 && keys[o + 1] === k1 && keys[o + 2] === k2 && keys[o + 3] === k3 && keys[o + 4] === k4)
-        return this.vals[i];
+      let eq = true;
+      for (let j = 0; j < W && eq; j++) eq = keys[o + j] === k[j];
+      if (eq) return this.vals[i];
       i = (i + 1) & this.mask;
+    }
+  }
+  private key(s: PState, by: number, bv: number, bx: number) {
+    const k = this.k;
+    k[0] = Math.round(s.y / by);
+    k[1] = Math.round(s.vy / bv);
+    k[2] = Math.round(s.x / bx);
+    k[3] = flagsA(s);
+    k[4] = flagsB(s);
+    const p = s.p2;
+    if (p) {
+      k[5] = Math.round(p.y / by);
+      k[6] = Math.round(p.vy / bv);
+      k[7] = flagsA(p);
+      k[8] = flagsB(p);
+    } else {
+      k[5] = k[6] = k[8] = 0;
+      k[7] = -1;
     }
   }
   /** Index stored for this state's cell, or −1. */
   get(s: PState, by: number, bv: number): number {
-    return this.put(Math.round(s.y / by), Math.round(s.vy / bv), Math.round(s.x * 4), flagsA(s), flagsB(s), -1);
+    this.key(s, by, bv, 0.25);
+    return this.put(-1);
   }
   /** Stores v (≥ 0) for this state's cell unless one is there; returns the stored index. */
   add(s: PState, by: number, bv: number, v: number, bx = 0.25): number {
     if (this.count * 2 > this.mask) this.grow();
-    return this.put(Math.round(s.y / by), Math.round(s.vy / bv), Math.round(s.x / bx), flagsA(s), flagsB(s), v);
+    this.key(s, by, bv, bx);
+    return this.put(v);
   }
 }
 
@@ -226,10 +259,13 @@ export function explore(
   const ysG = new Grow(Float32Array, guess);
   const vysG = new Grow(Float32Array, guess);
   const fhG = new Grow(Uint8Array, guess);
+  const ys2G = new Grow(Float32Array, guess);
+  const vys2G = new Grow(Float32Array, guess);
+  const info2G = new Grow(Uint8Array, guess);
   const cellY = new Grow(Float32Array, 1 << 12);
   const cellV = new Grow(Float32Array, 1 << 12);
 
-  const root = initialState(level);
+  const root = initialState(level, opts.player);
   let frontier: PState[] = [root];
   // The input that produced each frontier state, and the fewest input
   // changes any path to it has made (used to keep smooth lineages).
@@ -241,6 +277,9 @@ export function explore(
   ysG.arr[0] = root.y;
   vysG.arr[0] = root.vy;
   fhG.arr[0] = flagHash(root);
+  ys2G.arr[0] = root.p2 ? root.p2.y : NaN;
+  vys2G.arr[0] = root.p2 ? root.p2.vy : NaN;
+  info2G.arr[0] = root.p2 ? packInfo(root.p2) : 255;
 
   let failure: Graph["failure"] = null;
   let truncated: string | null = null;
@@ -336,7 +375,7 @@ export function explore(
       // few new arrivals would otherwise be thinned at the scale of the many
       // states that skipped it, and die out before they can prove themselves.
       // Small groups keep everything; the rest split what is left.
-      const formOf = (q: PState) => q.mode | (q.mini ? 8 : 0);
+      const formOf = (q: PState) => q.mode | (q.mini ? 8 : 0) | (q.p2 ? (16 + (q.p2.mode | (q.p2.mini ? 8 : 0))) << 4 : 0);
       const size = new Map<number, number>();
       for (const q of next) size.set(formOf(q), (size.get(formOf(q)) ?? 0) + 1);
       const allot = new Map<number, number>();
@@ -422,11 +461,18 @@ export function explore(
     ysG.ensure(nextTotal);
     vysG.ensure(nextTotal);
     fhG.ensure(nextTotal);
+    ys2G.ensure(nextTotal);
+    vys2G.ensure(nextTotal);
+    info2G.ensure(nextTotal);
     for (let i = 0; i < next.length; i++) {
-      info.arr[nextBase + i] = packInfo(next[i]);
-      ysG.arr[nextBase + i] = next[i].y;
-      vysG.arr[nextBase + i] = next[i].vy;
-      fhG.arr[nextBase + i] = flagHash(next[i]);
+      const q = next[i];
+      info.arr[nextBase + i] = packInfo(q);
+      ysG.arr[nextBase + i] = q.y;
+      vysG.arr[nextBase + i] = q.vy;
+      fhG.arr[nextBase + i] = flagHash(q);
+      ys2G.arr[nextBase + i] = q.p2 ? q.p2.y : NaN;
+      vys2G.arr[nextBase + i] = q.p2 ? q.p2.vy : NaN;
+      info2G.arr[nextBase + i] = q.p2 ? packInfo(q.p2) : 255;
     }
     total = nextTotal;
     frontier = next;
@@ -488,9 +534,13 @@ export function explore(
     info: info.arr,
     ys: ysG.arr,
     vys: vysG.arr,
+    ys2: ys2G.arr,
+    vys2: vys2G.arr,
+    info2: info2G.arr,
     fhash: fhG.arr,
     alive,
     loose,
+    player: opts.player,
     cellY: cellY.arr,
     cellV: cellV.arr,
     failure,
@@ -517,6 +567,8 @@ export interface ClickEvent {
   decision: boolean;
   /** The window touches a frame where states were dropped: it may be wider. */
   approx: boolean;
+  /** Two-player levels: whose button this is. */
+  player?: number;
 }
 
 export interface Path {
@@ -524,9 +576,14 @@ export interface Path {
   xs: Float32Array;
   ys: Float32Array;
   info: Uint8Array;
+  /** Dual mode: the second icon's height and packInfo per tick (NaN / 255 when single). */
+  ys2: Float32Array;
+  info2: Uint8Array;
   inputs: Uint8Array;
   events: ClickEvent[];
   won: boolean;
+  /** Two-player levels run per icon: which player this path is for. */
+  player?: number;
 }
 
 
@@ -556,6 +613,16 @@ const TICK_COST = 0.001;
  */
 const HOLD_COST = 0.004;
 /**
+ * Cost per tick of a ship or swing resting on a surface (sliding along the
+ * ground or riding a slope). It's legal, but players fly clear of the
+ * scenery, so the route only scrapes along it when that is the only way.
+ */
+const CONTACT_COST = 0.01;
+const contactCost = (inf: number) => {
+  const m = (inf & 7) as Mode;
+  return (m === Mode.Ship || m === Mode.Swing) && (inf & 64) !== 0 ? CONTACT_COST : 0;
+};
+/**
  * Reward for going through a mode or size portal. Levels funnel you into
  * their portals, but where this simulation leaves a gap (a slightly small
  * hitbox, a trigger or dual icon it doesn't run) the route would otherwise
@@ -563,9 +630,12 @@ const HOLD_COST = 0.004;
  * any section's clicks, so a portal is skipped only when every way through it
  * dies.
  */
-const PORTAL_BONUS = 40;
+const PORTAL_BONUS = 2;
 /** packInfo bits that portals change: the mode (0–2) and mini (5). */
 const FORM_BITS = 0x27;
+/** A state's form: both icons' mode and size (dual on or off counts too). */
+const formOfState = (s: PState) => (packInfo(s) & FORM_BITS) | ((s.p2 ? packInfo(s.p2) & FORM_BITS : 0xff) << 8);
+const formOfNode = (g: Graph, u: number) => (g.info[u] & FORM_BITS) | ((g.info2[u] === 255 ? 0xff : g.info2[u] & FORM_BITS) << 8);
 const NEG = -1e30;
 
 /** log P(|error| < m − ½ tick) for a player aiming at a tick with m safe ticks each side. */
@@ -629,11 +699,11 @@ export function routeValues(g: Graph, strict: boolean): RouteValues {
   const val = (c: number, V: Float32Array) =>
     c === WON ? 0 : c >= 0 ? V[c] : !strict && c <= PRUNED_BASE ? V[repOf(c)] : NEG;
   const may = (c: number) => (strict ? c === WON || (c >= 0 && g.alive[c] === 1) : true);
-  const form = (c: number) => (c >= 0 ? g.info[c] & FORM_BITS : c <= PRUNED_BASE ? g.info[repOf(c)] & FORM_BITS : -1);
+  const form = (c: number) => (c >= 0 ? formOfNode(g, c) : c <= PRUNED_BASE ? formOfNode(g, repOf(c)) : -1);
   for (let u = n - 1; u >= 0; u--) {
     const a = c0[u],
       b = c1[u];
-    const f0 = g.info[u] & FORM_BITS;
+    const f0 = formOfNode(g, u);
     const bonusA = form(a) >= 0 && form(a) !== f0 ? PORTAL_BONUS : 0;
     const bonusB = form(b) >= 0 && form(b) !== f0 ? PORTAL_BONUS : 0;
     // held input 0: keep → a, switch → b
@@ -647,7 +717,7 @@ export function routeValues(g: Graph, strict: boolean): RouteValues {
       const s = MARGIN_SCORE[m] - CLICK_COST + val(b, V1) + bonusB;
       if (s > best && may(b)) best = s;
     }
-    V0[u] = best - TICK_COST;
+    V0[u] = best - TICK_COST - contactCost(g.info[u]);
     keep = val(b, V1) + bonusB;
     best = keep;
     if (sw(u, 1)) {
@@ -658,7 +728,7 @@ export function routeValues(g: Graph, strict: boolean): RouteValues {
       const s = MARGIN_SCORE[m] - CLICK_COST + val(a, V0) + bonusA;
       if (s > best && may(a)) best = s;
     }
-    V1[u] = best - TICK_COST - (tapMode((g.info[u] & 7) as Mode) ? HOLD_COST : 0);
+    V1[u] = best - TICK_COST - contactCost(g.info[u]) - (tapMode((g.info[u] & 7) as Mode) ? HOLD_COST : 0);
   }
   return { V0, V1, runB0, runB1, runF0, runF1 };
 }
@@ -700,6 +770,12 @@ class Anchor {
       vys = this.g.vys,
       info = this.g.info;
     const want = packInfo(s);
+    // Dual: the second icon must match too, and its offset counts.
+    const p2 = s.p2,
+      want2 = p2 ? packInfo(p2) : 255,
+      info2 = this.g.info2,
+      ys2 = this.g.ys2,
+      vys2 = this.g.vys2;
     let lo = 0,
       hi = a.length;
     while (lo < hi) {
@@ -718,8 +794,9 @@ class Anchor {
       good = -1,
       goodD = Infinity;
     const consider = (u: number, dy: number) => {
-      if (info[u] !== want) return;
-      const d = dy + 10 * Math.abs(vys[u] - s.vy);
+      if (info[u] !== want || info2[u] !== want2) return;
+      let d = dy + 10 * Math.abs(vys[u] - s.vy);
+      if (p2) d += Math.abs(ys2[u] - p2.y) + 10 * Math.abs(vys2[u] - p2.vy);
       if (d < bestD) {
         bestD = d;
         best = u;
@@ -782,7 +859,7 @@ export function analyse(g: Graph, maxBacktracks = 60000): Path {
   const anchor = new Anchor(g);
   const { V0, V1 } = routeValues(g, false);
   let strictR: RouteValues | null = null;
-  const root = initialState(level);
+  const root = initialState(level, g.player);
   const xs: number[] = [root.x];
   const ys: number[] = [root.y];
   const infos: number[] = [packInfo(root)];
@@ -858,7 +935,7 @@ export function analyse(g: Graph, maxBacktracks = 60000): Path {
         swC = kk ? c0 : c1;
       const runB = kk ? R.runB1 : R.runB0,
         runF = kk ? R.runF1 : R.runF0;
-      const edge = (c: number) => (c >= 0 && (g.info[c] & FORM_BITS) !== (g.info[u] & FORM_BITS) ? PORTAL_BONUS : 0);
+      const edge = (c: number) => (c >= 0 && formOfNode(g, c) !== formOfNode(g, u) ? PORTAL_BONUS : 0);
       const keepV = val(keepC, kk ? R.V1 : R.V0) + edge(keepC);
       let swV = NEG;
       if (runF[u] > 0 && (swC === WON || (swC >= 0 && g.alive[swC] === 1)))
@@ -892,7 +969,8 @@ export function analyse(g: Graph, maxBacktracks = 60000): Path {
       // The graph state should be this very state; if not, the starting point
       // only looked identical. Never start from it again, and hand back to
       // the steering walk.
-      if (Math.abs(g.ys[c] - r.y) + Math.abs(g.vys[c] - r.vy) > IDENTICAL * 4) {
+      const off2 = r.p2 ? Math.abs(g.ys2[c] - r.p2.y) + Math.abs(g.vys2[c] - r.p2.vy) : 0;
+      if (!(Math.abs(g.ys[c] - r.y) + Math.abs(g.vys[c] - r.vy) + off2 <= IDENTICAL * 4)) {
         locs[t0] = { ...locs[t0], exact: false };
         record(r, inp, { u: -1, exact: false, d: Infinity });
         const f = anchor.find(t + 1, r);
@@ -945,7 +1023,8 @@ export function analyse(g: Graph, maxBacktracks = 60000): Path {
       const cells = new Map<string, number>();
       let next: Node[] = [];
       const add = (n: Node, cy: number) => {
-        const key = `${Math.round(n.s.y / cy)},${Math.round(n.s.vy / (cy / 10))},${packInfo(n.s)},${flagHash(n.s)},${Math.round(n.s.x * 4)}`;
+        const q = n.s.p2;
+        const key = `${Math.round(n.s.y / cy)},${Math.round(n.s.vy / (cy / 10))},${packInfo(n.s)},${flagHash(n.s)},${Math.round(n.s.x * 4)}${q ? `,${Math.round(q.y / cy)},${Math.round(q.vy / (cy / 10))},${packInfo(q)}` : ""}`;
         const at = cells.get(key);
         if (at === undefined) {
           cells.set(key, next.length);
@@ -962,7 +1041,7 @@ export function analyse(g: Graph, maxBacktracks = 60000): Path {
             break;
           }
           if (r === null) continue;
-          const bonus = p.bonus + ((packInfo(r) & FORM_BITS) !== (packInfo(p.s) & FORM_BITS) ? PORTAL_BONUS : 0);
+          const bonus = p.bonus + (formOfState(r) !== formOfState(p.s) ? PORTAL_BONUS : 0);
           children.push({ s: r, k: inp, parent: i, inp, cost: p.cost + (inp === p.k ? 0 : 1), bonus });
         }
       }
@@ -1065,7 +1144,7 @@ export function analyse(g: Graph, maxBacktracks = 60000): Path {
     // Portal bonuses earned along the keep chain count towards switching
     // after them, as they do in the route values; otherwise every switch past
     // a portal looks worse than one before it and the walk defers it forever.
-    const formOf = (q: PState) => packInfo(q) & FORM_BITS;
+    const formOf = formOfState;
     let earned = 0;
     let keepWins = false;
     let K = S,
@@ -1242,6 +1321,8 @@ export function analyse(g: Graph, maxBacktracks = 60000): Path {
     followStrict(Infinity);
   }
   if (won) {
+    dropBursts(g, anchor, states, locs, inputs, events);
+    smoothWave(g, anchor, states, locs, inputs, events);
     releaseEarly(g, states, locs, inputs, events);
     for (let t = 0; t < states.length; t++) {
       xs[t] = states[t].x;
@@ -1255,9 +1336,12 @@ export function analyse(g: Graph, maxBacktracks = 60000): Path {
     xs: Float32Array.from(xs),
     ys: Float32Array.from(ys),
     info: Uint8Array.from(infos),
+    ys2: Float32Array.from(states, (q) => (q.p2 ? q.p2.y : NaN)),
+    info2: Uint8Array.from(states, (q) => (q.p2 ? packInfo(q.p2) : 255)),
     inputs: Uint8Array.from(inputs),
-    events,
+    events: g.player ? events.map((e) => ({ ...e, player: g.player })) : events,
     won,
+    player: g.player,
   };
 }
 
@@ -1280,6 +1364,209 @@ function sameButHeld(a: PState, b: PState): boolean {
  * leads to exactly the same state at the original release tick (so the rest
  * of the route is untouched).
  */
+/** Two exact states that will behave identically from here on. */
+function sameState(a: PState, b: PState): boolean {
+  if (Math.abs(a.y - b.y) > 1e-3 || Math.abs(a.vy - b.vy) > 1e-3 || Math.abs(a.x - b.x) > 1e-3) return false;
+  if (packInfo(a) !== packInfo(b) || flagHash(a) !== flagHash(b)) return false;
+  if (!a.p2 || !b.p2) return !a.p2 && !b.p2;
+  return Math.abs(a.p2.y - b.p2.y) <= 1e-3 && Math.abs(a.p2.vy - b.p2.vy) <= 1e-3 && packInfo(a.p2) === packInfo(b.p2);
+}
+
+/**
+ * Removes needless bursts from steering sections: a press and release (or
+ * release and press) a few ticks apart that the walk added to nudge itself
+ * back onto the graph. Each burst is dropped and the neighbouring input moved
+ * to compensate; the edit is kept only if exact simulation rejoins the very
+ * same trajectory, so the rest of the route is untouched and still finishes.
+ */
+const PULSE = 48;
+function dropBursts(g: Graph, anchor: Anchor, states: PState[], locs: Loc[], inputs: number[], events: ClickEvent[]) {
+  const level = g.level;
+  for (let i = 0; i + 1 < events.length; i++) {
+    const e1 = events[i],
+      e2 = events[i + 1];
+    if (!e1.decision || !e2.decision || tapMode(e1.mode) || e1.mode !== e2.mode) continue;
+    const len = e2.tick - e1.tick;
+    if (len >= PULSE) continue;
+    const before = e1.tick > 0 ? inputs[e1.tick - 1] : 0;
+    let done = false;
+    // Compensate by moving the next input, else the previous one.
+    for (const j of [i + 2, i - 1]) {
+      if (done || j < 0 || j >= events.length || !events[j].decision || tapMode(events[j].mode)) continue;
+      const ej = events[j];
+      const lo = j < i ? (j > 0 ? events[j - 1].tick + 1 : 1) : e2.tick + 1;
+      const hi = j < i ? e1.tick - 1 : j + 1 < events.length ? events[j + 1].tick - 1 : inputs.length - 1;
+      for (let d = 0; d <= 2 * len && !done; d++) {
+        for (const sgn of d === 0 ? [1] : [-1, 1]) {
+          const nt = ej.tick + sgn * d;
+          if (nt < lo || nt > hi) continue;
+          // The edited inputs over the touched span.
+          const from = Math.min(e1.tick, nt, ej.tick);
+          const to = Math.max(e2.tick, nt, ej.tick);
+          const inp = (t: number): number => {
+            if (t < from || t >= to) return inputs[t];
+            if (j < i) {
+              // previous change moved to nt; burst gone: input is `before` from nt on
+              return t < nt ? (inputs[from - 1] ?? 0) : before;
+            }
+            // burst gone; next change moved to nt
+            return t < nt ? before : 1 - before;
+          };
+          let st = states[from];
+          let ok = false;
+          const seq: PState[] = [];
+          const limit = Math.min(inputs.length, to + 4 * len + 240);
+          for (let t = from; t < limit; t++) {
+            const nx = exactStep(level, st, inp(t) === 1);
+            if (nx === null) break;
+            if (nx === WIN) {
+              ok = t + 1 >= inputs.length;
+              break;
+            }
+            seq.push(nx);
+            st = nx;
+            if (t + 1 >= to && sameState(nx, states[t + 1])) {
+              ok = true;
+              break;
+            }
+          }
+          if (!ok) continue;
+          // Apply: inputs, states and anchors over the span, then the events.
+          for (let t = from; t < from + seq.length; t++) {
+            inputs[t] = inp(t);
+            states[t + 1] = seq[t - from];
+            const f = anchor.find(t + 1, seq[t - from]);
+            locs[t + 1] = { u: f.u, exact: f.same, d: f.d };
+          }
+          const moved = states[nt];
+          ej.tick = nt;
+          ej.x = moved.x;
+          ej.y = moved.y;
+          events.splice(i, 2);
+          if (j < i) i -= 2;
+          else i -= 1;
+          i = Math.max(-1, i);
+          done = true;
+          break;
+        }
+      }
+    }
+  }
+}
+
+/**
+ * Re-plays clusters of wave inputs (the walk steering through a squeeze it
+ * only got into because thinned graph states promised an easier way) with
+ * exact states only: from a second before the cluster, every input sequence
+ * is tried, merging identical states, and the one with the fewest input
+ * changes that lands on the very same state shortly after the cluster
+ * replaces it. Wave heights sit on a lattice, so the search stays small.
+ */
+const CLUSTER_SPAN = 60;
+function smoothWave(g: Graph, anchor: Anchor, states: PState[], locs: Loc[], inputs: number[], events: ClickEvent[]) {
+  const level = g.level;
+  const n = inputs.length;
+  const changeTicks = () => {
+    const out: number[] = [];
+    for (let t = 1; t < n; t++) if (inputs[t] !== inputs[t - 1]) out.push(t);
+    return out;
+  };
+  let ch = changeTicks();
+  for (let c = 0; c + 2 < ch.length; c++) {
+    if (ch[c + 2] - ch[c] > CLUSTER_SPAN) continue;
+    if (states[ch[c]].mode !== Mode.Wave) continue;
+    let e = c + 2;
+    while (e + 1 < ch.length && ch[e + 1] - ch[e] <= CLUSTER_SPAN / 2) e++;
+    const t0 = Math.max(1, ch[c] - 240);
+    const t1 = Math.min(n - 1, ch[e] + 240);
+    let allWave = true;
+    for (let t = t0; t <= t1 && allWave; t++) if (states[t].mode !== Mode.Wave) allWave = false;
+    if (!allWave) continue;
+    // Exact search over [t0, t1).
+    interface Node {
+      s: PState;
+      k: number;
+      parent: number;
+      cost: number;
+    }
+    const levels: Node[][] = [[{ s: states[t0], k: inputs[t0 - 1], parent: -1, cost: 0 }]];
+    let ok = true;
+    for (let t = t0; t < t1 && ok; t++) {
+      const cur = levels[levels.length - 1];
+      const seen = new Map<string, number>();
+      const next: Node[] = [];
+      for (let i = 0; i < cur.length; i++) {
+        const p = cur[i];
+        for (const inp of [p.k, 1 - p.k]) {
+          const r = exactStep(level, p.s, inp === 1);
+          if (r === null || r === WIN) continue;
+          const q = r.p2;
+          const key = `${r.y.toFixed(3)},${r.vy.toFixed(3)},${packInfo(r)},${flagHash(r)},${r.x.toFixed(2)}${q ? `,${q.y.toFixed(3)},${q.vy.toFixed(3)},${packInfo(q)}` : ""}`;
+          const cost = p.cost + (inp === p.k ? 0 : 1);
+          const at = seen.get(key);
+          if (at === undefined) {
+            seen.set(key, next.length);
+            next.push({ s: r, k: inp, parent: i, cost });
+          } else if (cost < next[at].cost) next[at] = { s: r, k: inp, parent: i, cost };
+        }
+      }
+      if (next.length === 0 || next.length > 20000) ok = false;
+      levels.push(next);
+    }
+    if (!ok) continue;
+    // Original cost over the same span, including a change at t1 itself.
+    let orig = 0;
+    for (let t = t0; t <= t1; t++) if (inputs[t] !== inputs[t - 1]) orig++;
+    let best = -1,
+      bestCost = Infinity;
+    const last = levels[levels.length - 1];
+    for (let i = 0; i < last.length; i++) {
+      if (!sameState(last[i].s, states[t1])) continue;
+      const cost = last[i].cost + (inputs[t1] !== last[i].k ? 1 : 0);
+      if (cost < bestCost) {
+        bestCost = cost;
+        best = i;
+      }
+    }
+    if (best < 0 || bestCost >= orig) continue;
+    // Apply the cheaper stretch.
+    for (let lv = levels.length - 1, i = best; lv > 0; lv--) {
+      const node = levels[lv][i];
+      const t = t0 + lv - 1;
+      inputs[t] = node.k;
+      states[t + 1] = node.s;
+      const fnd = anchor.find(t + 1, node.s);
+      locs[t + 1] = { u: fnd.u, exact: fnd.same, d: fnd.d };
+      i = node.parent;
+    }
+    // Rebuild the events inside the stretch.
+    const keep = events.filter((ev) => ev.tick < t0 || ev.tick > t1);
+    const fresh: ClickEvent[] = [];
+    for (let t = t0; t <= t1; t++) {
+      if (inputs[t] === inputs[t - 1]) continue;
+      const st = states[t];
+      fresh.push({
+        tick: t,
+        kind: inputs[t] === 1 ? "press" : "release",
+        earliest: t,
+        latest: t,
+        window: 1,
+        x: st.x,
+        y: st.y,
+        mode: st.mode,
+        decision: true,
+        approx: !locs[t].exact,
+        ...(g.player ? { player: g.player } : {}),
+      });
+    }
+    events.length = 0;
+    events.push(...[...keep, ...fresh].sort((a, b) => a.tick - b.tick));
+    ch = changeTicks();
+    c = -1;
+    while (c + 1 < ch.length && ch[c + 1] <= t1) c++;
+  }
+}
+
 function releaseEarly(g: Graph, states: PState[], locs: Loc[], inputs: number[], events: ClickEvent[]) {
   const level = g.level;
   for (let i = 1; i < events.length; i++) {
@@ -1383,11 +1670,12 @@ export function variant(
   ev: ClickEvent,
   at: number,
   horizon: number,
-): { xs: number[]; ys: number[]; died: boolean } {
-  let s = initialState(level);
+): { xs: number[]; ys: number[]; ys2: number[]; died: boolean } {
+  let s = initialState(level, path.player);
   const shift = at - ev.tick;
   const xs: number[] = [],
-    ys: number[] = [];
+    ys: number[] = [],
+    ys2: number[] = [];
   const start = Math.min(at, ev.tick) - 1;
   const end = Math.max(at, ev.tick) + horizon;
   const before = path.inputs[ev.tick - 1] ?? 0;
@@ -1400,14 +1688,16 @@ export function variant(
     if (r === null) {
       xs.push(s.x);
       ys.push(s.y);
-      return { xs, ys, died: true };
+      ys2.push(s.p2 ? s.p2.y : NaN);
+      return { xs, ys, ys2, died: true };
     }
     if (r === WIN) break;
     s = r;
     if (t >= start) {
       xs.push(s.x);
       ys.push(s.y);
+      ys2.push(s.p2 ? s.p2.y : NaN);
     }
   }
-  return { xs, ys, died: false };
+  return { xs, ys, ys2, died: false };
 }

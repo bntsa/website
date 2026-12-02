@@ -1,16 +1,16 @@
-# Graph Report - db  (2026-12-02)
+# Graph Report - db  (2026-12-03)
 
 ## Corpus Check
-- 150 files · ~1,309,962 words
+- 150 files · ~1,314,267 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 1091 nodes · 2182 edges · 103 communities (46 shown, 57 thin omitted)
-- Extraction: 98% EXTRACTED · 2% INFERRED · 0% AMBIGUOUS · INFERRED: 36 edges (avg confidence: 0.71)
+- 1110 nodes · 2238 edges · 102 communities (45 shown, 57 thin omitted)
+- Extraction: 98% EXTRACTED · 2% INFERRED · 0% AMBIGUOUS · INFERRED: 38 edges (avg confidence: 0.71)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `f1a09b38`
+- Built from commit: `fbc0594e`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -41,7 +41,7 @@
 - Database Navigation Shell
 - Root Layout and Fonts
 - Landing Banner Plane
-- Contest Run Page
+- cards.ts
 - Profile Mongoose Schema
 - Durak Section Layout
 - Contest Problem Tabs
@@ -110,22 +110,21 @@
 - Supabase Postgres (profiles, comps, results)
 - Upstash Redis room storage
 - Vercel deployment
-- search.ts
-- Analyzer.tsx
-- page.tsx
+- level.ts
+- LevelView.tsx
 - format.ts
 - StateMap
-- build_object_table.js
 - route.ts
 - deploy.sh
+- mongoose
 
 ## God Nodes (most connected - your core abstractions)
 1. `apply()` - 24 edges
-2. `RoomClient()` - 19 edges
-3. `ContestRunner()` - 17 edges
-4. `suitOf()` - 16 edges
-5. `compilerOptions` - 16 edges
-6. `analyse()` - 15 edges
+2. `analyse()` - 21 edges
+3. `RoomClient()` - 19 edges
+4. `ContestRunner()` - 17 edges
+5. `suitOf()` - 16 edges
+6. `compilerOptions` - 16 edges
 7. `SetupScreen()` - 14 edges
 8. `saveAttempt()` - 14 edges
 9. `reconcile()` - 14 edges
@@ -140,8 +139,8 @@
   lib/durak/store.ts → app/durak/engine/actions.ts
 - `analyse()` --indirect_call--> `r()`  [INFERRED]
   app/gd/engine/search.ts → scripts/gd/build_object_table.js
-- `summarise()` --indirect_call--> `r()`  [INFERRED]
-  app/gd/engine/stats.ts → scripts/gd/build_object_table.js
+- `BrowsePage()` --indirect_call--> `r()`  [INFERRED]
+  app/unicomp/browse/page.tsx → scripts/gd/build_object_table.js
 
 ## Import Cycles
 - None detected.
@@ -151,7 +150,7 @@
 - **MathNet problem pipeline: crawl, index, fetch, render** — readme_mathnet_dataset, readme_huggingface_datasets_server, readme_build_mathnet_index_script, readme_contests_index_json, readme_contest_simulator, readme_katex_rendering [EXTRACTED 1.00]
 - **No-account, client-side-only state pattern** — readme_localstorage_persistence, readme_contest_history, readme_amoebae, readme_persistent_timer [INFERRED 0.85]
 
-## Communities (103 total, 57 thin omitted)
+## Communities (102 total, 57 thin omitted)
 
 ### Community 0 - "Durak Rules Engine and Table UI"
 Cohesion: 0.05
@@ -194,8 +193,8 @@ Cohesion: 0.11
 Nodes (14): MarkdownErrorBoundary, MathMarkdown(), buildAttempt(), normalizeTexDelimiters(), parseShareParams(), SharedPaper, Attempt, AttemptProblem (+6 more)
 
 ### Community 10 - "Durak Room Store and API"
-Cohesion: 0.22
-Nodes (20): GET(), normalize(), noStore, POST(), mintCode(), POST(), append(), Command (+12 more)
+Cohesion: 0.24
+Nodes (19): GET(), normalize(), noStore, POST(), mintCode(), POST(), append(), Command (+11 more)
 
 ### Community 11 - "Durak Identity and Entry"
 Cohesion: 0.20
@@ -249,9 +248,9 @@ Nodes (3): geistMono, geistSans, metadata
 Cohesion: 0.06
 Nodes (30): ./*, dom, dom.iterable, esnext, **/*.mts, .next/dev/types/**/*.ts, next-env.d.ts, .next/types/**/*.ts (+22 more)
 
-### Community 26 - "Contest Run Page"
-Cohesion: 0.11
-Nodes (23): Level, deathInfo, StepResult, tolerance, WIN, DEFAULT_OPTIONS, Graph, Grow (+15 more)
+### Community 26 - "cards.ts"
+Cohesion: 0.15
+Nodes (28): deathInfo, StepResult, WIN, analyse(), Anchor, contactCost(), dropBursts(), exactStep() (+20 more)
 
 ### Community 29 - "Contest Problem Tabs"
 Cohesion: 0.10
@@ -263,7 +262,7 @@ Nodes (19): eslint, eslint-config-next, devDependencies, eslint, eslint-config-n
 
 ### Community 32 - "dependencies"
 Cohesion: 0.11
-Nodes (19): katex, mongoose, next, dependencies, katex, mongoose, next, react (+11 more)
+Nodes (19): katex, motion, next, dependencies, katex, motion, next, react (+11 more)
 
 ### Community 34 - "icpc_standings.py"
 Cohesion: 0.26
@@ -310,52 +309,48 @@ Cohesion: 0.33
 Nodes (6): clamp(), Stack the slices vertically into a single transparent-background WebP., Shrink [y0,y1] padding so it never crosses a neighbouring text line., Merge a problem's line rects into one clip rect per source page., render(), slices_for()
 
 ### Community 46 - "page.tsx"
-Cohesion: 0.14
-Nodes (29): applyOrb(), applyPad(), clampFall(), clampFly(), colCache, collide(), ColumnIndex, dashAngleFor() (+21 more)
+Cohesion: 0.11
+Nodes (38): applyOrb(), applyPad(), clampFall(), clampFly(), colCache, collide(), ColumnIndex, dashAngleFor() (+30 more)
 
-### Community 95 - "search.ts"
-Cohesion: 0.17
-Nodes (16): canonicalize(), orbXs(), PState, analyse(), Anchor, exactStep(), explore(), flagHash() (+8 more)
+### Community 47 - "page.tsx"
+Cohesion: 0.23
+Nodes (6): PState, explore(), Grow, StateMap, run(), MemRoom
 
-### Community 96 - "Analyzer.tsx"
-Cohesion: 0.19
-Nodes (20): Analyzer(), decodePasted(), fmtOdds(), GraphInfo, Meta, Phase, Progress, unwrapGmd() (+12 more)
+### Community 96 - "LevelView.tsx"
+Cohesion: 0.20
+Nodes (11): Level, tolerance, DEFAULT_OPTIONS, Graph, Path, THOROUGH_OPTIONS, ATTEMPTS, ctx (+3 more)
 
 ### Community 98 - "format.ts"
-Cohesion: 0.08
-Nodes (29): ALL_TRIGGERS_LOW, EXTRA_BOXES, GRAVITY_PORTALS, Kind, LevelObject, MODE_NAMES, MODE_PORTALS, num() (+21 more)
+Cohesion: 0.05
+Nodes (60): Analyzer(), decodePasted(), fmtOdds(), GraphInfo, Meta, Phase, Progress, unwrapGmd() (+52 more)
 
 ### Community 99 - "StateMap"
 Cohesion: 0.27
 Nodes (8): fetchContestProblems(), fetchProblemContent(), fetchRow(), imageCache, RawRowResponse, sleep(), StaleIndexError, ProblemContent
-
-### Community 101 - "build_object_table.js"
-Cohesion: 0.25
-Nodes (7): counts, fs, gd, [gdPath, ogPath], og, path, rows
 
 ### Community 102 - "route.ts"
 Cohesion: 0.31
 Nodes (9): decodeLevelString(), DEMON, DIFFICULTY, direct(), download(), GET(), LENGTH, parseResponse() (+1 more)
 
 ## Knowledge Gaps
-- **301 isolated node(s):** `BubbleConfig`, `DecorProps`, `GULL_VARIANTS`, `GULLS`, `BANNER` (+296 more)
+- **304 isolated node(s):** `BubbleConfig`, `DecorProps`, `GULL_VARIANTS`, `GULLS`, `BANNER` (+299 more)
   These have ≤1 connection - possible missing edges or undocumented components.
 - **57 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `r()` connect `format.ts` to `Analyzer.tsx`, `UniComp Archive Pages`, `StateMap`, `MathNet Index Build Scripts`, `build_object_table.js`, `Contest Review Screen`, `search.ts`?**
-  _High betweenness centrality (0.126) - this node is a cross-community bridge._
-- **Why does `BrowsePage()` connect `UniComp Archive Pages` to `format.ts`?**
-  _High betweenness centrality (0.070) - this node is a cross-community bridge._
-- **Why does `analyse()` connect `search.ts` to `Contest Run Page`, `page.tsx`, `format.ts`?**
-  _High betweenness centrality (0.042) - this node is a cross-community bridge._
+- **Why does `r()` connect `format.ts` to `UniComp Archive Pages`, `StateMap`, `MathNet Index Build Scripts`, `Contest Review Screen`, `cards.ts`?**
+  _High betweenness centrality (0.236) - this node is a cross-community bridge._
+- **Why does `analyse()` connect `cards.ts` to `LevelView.tsx`, `format.ts`, `page.tsx`, `page.tsx`?**
+  _High betweenness centrality (0.173) - this node is a cross-community bridge._
+- **Why does `MemRoom` connect `page.tsx` to `Durak Room Store and API`?**
+  _High betweenness centrality (0.160) - this node is a cross-community bridge._
+- **Are the 2 inferred relationships involving `analyse()` (e.g. with `.key()` and `r()`) actually correct?**
+  _`analyse()` has 2 INFERRED edges - model-reasoned connections that need verification._
 - **Are the 4 inferred relationships involving `ContestRunner()` (e.g. with `getMetaSnapshot()` and `getServerAttemptSnapshot()`) actually correct?**
   _`ContestRunner()` has 4 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `BubbleConfig`, `DecorProps`, `GULL_VARIANTS` to the rest of the system?**
-  _301 weakly-connected nodes found - possible documentation gaps or missing edges._
+  _304 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Durak Rules Engine and Table UI` be split into smaller, more focused modules?**
   _Cohesion score 0.05446224256292906 - nodes in this community are weakly interconnected._
-- **Should `UniComp Archive Pages` be split into smaller, more focused modules?**
-  _Cohesion score 0.0586340206185567 - nodes in this community are weakly interconnected._

@@ -96,7 +96,7 @@ export default function Analyzer({ className }: { className?: string }) {
   const pasteRef = useRef<HTMLDetailsElement>(null);
   const workerRef = useRef<Worker | null>(null);
   const variantSeq = useRef(0);
-  const pending = useRef(new Map<number, (g: { xs: number[]; ys: number[]; died: boolean }) => void>());
+  const pending = useRef(new Map<number, (g: { xs: number[]; ys: number[]; ys2: number[]; died: boolean }) => void>());
   const startedAt = useRef(0);
 
   const stopWorker = () => {
@@ -137,7 +137,15 @@ export default function Analyzer({ className }: { className?: string }) {
       else if (d.type === "done") {
         setGraph(d.graph);
         if (d.path) {
-          setPath({ xs: d.path.xs, ys: d.path.ys, info: d.path.info, inputs: d.path.inputs });
+          setPath({
+            xs: d.path.xs,
+            ys: d.path.ys,
+            info: d.path.info,
+            ys2: d.path.ys2,
+            info2: d.path.info2,
+            inputs: d.path.inputs,
+            inputs2: d.path.inputs2,
+          });
           setEvents(d.path.events);
         }
         setPhase("done");
@@ -227,7 +235,7 @@ export default function Analyzer({ className }: { className?: string }) {
   );
 
   const requestVariant = useCallback((e: ClickEvent, at: number, horizon: number) => {
-    return new Promise<{ xs: number[]; ys: number[]; died: boolean }>((resolve) => {
+    return new Promise<{ xs: number[]; ys: number[]; ys2: number[]; died: boolean }>((resolve) => {
       const w = workerRef.current;
       if (!w) return;
       const id = ++variantSeq.current;
@@ -426,7 +434,7 @@ export default function Analyzer({ className }: { className?: string }) {
             <p>
               Every route the search kept dies by block {(graph.failure.x / 30).toFixed(1)} ({fmtTime(graph.failure.tick)}),
               the last one {graph.failure.reason}. Either the level relies on something the simulator doesn&apos;t model
-              (triggers that move blocks, 2.2-only objects, dual mode), or the search set aside the states it needed.
+              (triggers that move blocks, 2.2-only objects), or the search set aside the states it needed.
             </p>
           ) : null}
           {graph.pruned > 0 && lastRun && !graph.thorough && (
@@ -486,7 +494,10 @@ export default function Analyzer({ className }: { className?: string }) {
             </div>
             <div>
               <dt>Mode</dt>
-              <dd>{MODE_NAMES[sel.mode]}</dd>
+              <dd>
+                {MODE_NAMES[sel.mode]}
+                {sel.player ? ` · P${sel.player}` : ""}
+              </dd>
             </div>
             <div>
               <dt>Position</dt>
@@ -608,7 +619,8 @@ export default function Analyzer({ className }: { className?: string }) {
                   return (
                     <li key={i}>
                       <button className={styles.linkBtn} onClick={() => select(i)}>
-                        #{decisionNo.get(i)} {e.kind} at {fmtTime(e.tick)} ({MODE_NAMES[e.mode]})
+                        #{decisionNo.get(i)} {e.player ? `P${e.player} ` : ""}
+                        {e.kind} at {fmtTime(e.tick)} ({MODE_NAMES[e.mode]})
                       </button>{" "}
                       — {fmtMs(e.window)}
                     </li>
@@ -655,7 +667,10 @@ export default function Analyzer({ className }: { className?: string }) {
                       <td>{decisionNo.get(i)}</td>
                       <td>{fmtTime(e.tick)}</td>
                       <td>{e.kind}</td>
-                      <td>{MODE_NAMES[e.mode]}</td>
+                      <td>
+                        {MODE_NAMES[e.mode]}
+                        {e.player ? ` · P${e.player}` : ""}
+                      </td>
                       <td>{(e.x / 30).toFixed(1)}</td>
                       <td>
                         <span className={styles.dot} style={{ background: rate(e.window).color }} />
@@ -703,8 +718,8 @@ export default function Analyzer({ className }: { className?: string }) {
         </p>
         <p>
           It&apos;s a re-implementation, not the game: cube, ship, ball, UFO and wave follow the reverse-engineered
-          constants closely; robot, spider, swing, slopes and dash orbs are approximations. Triggers (moving,
-          toggling, spawning objects), dual mode, platformer levels and objects newer than 2.1 aren&apos;t simulated —
+          constants closely; robot, spider, swing, slopes and dash orbs are approximations. Dual mode is simulated with both icons. Triggers (moving,
+          toggling, spawning objects), platformer levels and objects newer than 2.1 aren&apos;t simulated —
           the page tells you when a level uses them.
         </p>
         <p className={styles.sub}>

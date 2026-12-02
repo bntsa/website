@@ -54,6 +54,16 @@ export interface PState {
   boost: number;
   /** Ship/UFO yellow pad: a second velocity applied one tick later. */
   pendVy: number;
+  /** Height of the last mode portal taken (where a single icon's corridor sits). */
+  portalY: number;
+  /** Dual mode: the second icon (same input, its own physics), else null. */
+  p2: PState | null;
+  /** Height of the dual portal the corridor is centred on (NaN: started dual). */
+  dualY: number;
+  /** Which player this icon is (2 only when two-player icons are run separately). */
+  player: number;
+  /** One icon of a two-player dual run on its own: it keeps the dual corridor. */
+  solo: boolean;
 }
 
 export const WIN: unique symbol = Symbol("win");
@@ -69,7 +79,12 @@ export const deathInfo = { obj: -1, reason: "" };
  */
 export const tolerance = { hazard: 0 };
 
-export function initialState(level: Level): PState {
+/**
+ * The state at the start. With `player` (two-player levels run per icon), the
+ * state is that icon alone: player 2 starts with opposite gravity, and both
+ * keep the dual corridor.
+ */
+export function initialState(level: Level, player?: number): PState {
   const s: PState = {
     x: 0,
     y: 15,
@@ -92,11 +107,97 @@ export function initialState(level: Level): PState {
     dashAngle: 0,
     boost: 0,
     pendVy: NaN,
+    portalY: 15,
+    p2: null,
+    dualY: NaN,
+    player: 1,
+    solo: false,
   };
   setCorridor(s, s.mode, 15);
   s.y = s.floor + half(s);
+  if (player !== undefined && level.splitPlayers) {
+    s.player = player;
+    s.solo = true;
+    if (player === 2) s.up = -s.up;
+    soloCorridor(s);
+    s.y = s.floor + half(s);
+    s.ground = player === 1;
+  } else if (level.startDual) enterDual(s, NaN);
   return s;
 }
+
+// --- dual mode -------------------------------------------------------------------
+
+/**
+ * The second icon appears as a copy of the first with opposite gravity and
+ * mirrored vertical speed (GD 2.2's dual portal; a level can start this way).
+ */
+function enterDual(s: PState, portalY: number, unlinked = false) {
+  s.dualY = portalY;
+  s.p2 = unlinked ? { ...s, ground: false, p2: null } : { ...s, up: -s.up, vy: -s.vy, ground: false, p2: null };
+  dualCorridor(s);
+}
+
+/**
+ * Both icons share one corridor: 10 blocks if either flies, otherwise 9
+ * (dual widens the ball's 8 and gives the cube and robot one), centred on the
+ * dual portal, or on the last mode portal when the level started dual.
+ */
+function dualCorridor(s: PState) {
+  const p2 = s.p2!;
+  const height = isFlyer(s.mode) || isFlyer(p2.mode) ? 300 : 270;
+  const centre = Number.isNaN(s.dualY) ? s.portalY : s.dualY;
+  s.floor = p2.floor = Math.max(0, Math.floor((centre - height / 2) / 30) * 30);
+  s.ceil = p2.ceil = s.floor + height;
+}
+
+/** The options-trigger settings in force at x (both icons share one x). */
+interface Options {
+  unlinkGravity: boolean;
+  disableP1: boolean;
+  disableP2: boolean;
+}
+const optionCache = new WeakMap<Level, { xs: number[]; states: Options[] }>();
+function optionsAt(level: Level, x: number): Options {
+  let c = optionCache.get(level);
+  if (!c) {
+    const states: Options[] = [];
+    let cur: Options = { unlinkGravity: false, disableP1: false, disableP2: false };
+    for (const e of level.options) {
+      cur = {
+        unlinkGravity: e.unlinkGravity ?? cur.unlinkGravity,
+        disableP1: e.disableP1 ?? cur.disableP1,
+        disableP2: e.disableP2 ?? cur.disableP2,
+      };
+      states.push(cur);
+    }
+    c = { xs: level.options.map((e) => e.x), states };
+    optionCache.set(level, c);
+  }
+  let lo = 0,
+    hi = c.xs.length;
+  while (lo < hi) {
+    const m = (lo + hi) >> 1;
+    if (c.xs[m] <= x) lo = m + 1;
+    else hi = m;
+  }
+  return lo === 0 ? NO_OPTIONS : c.states[lo - 1];
+}
+const NO_OPTIONS: Options = { unlinkGravity: false, disableP1: false, disableP2: false };
+
+/** Set when a gravity portal, orb or pad flips the icon (linked in dual mode). */
+let layerFlip = false;
+
+/** A two-player icon run alone keeps the dual corridor (10 blocks if it flies, else 9). */
+function soloCorridor(s: PState) {
+  const height = isFlyer(s.mode) ? 300 : 270;
+  s.floor = Math.max(0, Math.floor((s.portalY - height / 2) / 30) * 30);
+  s.ceil = s.floor + height;
+}
+
+/** Set by portalsAndPads when the icon touches a dual portal: 1 on, 0 off. */
+let dualHit = -1;
+let dualHitY = 0;
 
 export function hitSize(s: PState): number {
   const base = s.mode === Mode.Wave ? 10 : s.mode === Mode.Spider ? 27 : 30;
@@ -210,6 +311,16 @@ function orbXs(level: Level): Float64Array {
  * so states that differ only there merge.
  */
 export function canonicalize(level: Level, s: PState) {
+  if (s.p2) canonicalize(level, s.p2);
+  // Markers of orbs, pads and portals already passed can never matter again
+  // (x only grows); left in place they split otherwise identical states.
+  const behind = (i: number) => i >= 0 && level.objects[i].maxX < s.x - 16;
+  if (behind(s.usedOrb)) s.usedOrb = -1;
+  if (behind(s.usedOrb2)) s.usedOrb2 = -1;
+  if (behind(s.usedPad)) s.usedPad = -1;
+  if (behind(s.usedPortal)) s.usedPortal = -1;
+  // The wave's speed is fixed by the input, so a pad boost flag means nothing.
+  if (s.mode === Mode.Wave) s.accel = false;
   if (s.mode !== Mode.Cube && s.mode !== Mode.Ship && s.mode !== Mode.Wave) return;
   if (!s.held && !s.buf) return;
   const xs = orbXs(level);
@@ -273,6 +384,56 @@ function insideSlope(o: LevelObject, px: number, py: number, ph: number, eps: nu
 // --- the step ------------------------------------------------------------------
 
 export function step(level: Level, s: PState, held: boolean): StepResult {
+  const opt = level.options.length ? optionsAt(level, s.x) : NO_OPTIONS;
+  if (!s.p2) {
+    dualHit = -1;
+    const r = stepOne(level, s, held && !(s.player === 2 ? opt.disableP2 : opt.disableP1));
+    if (r !== null && r !== WIN && dualHit === 1) enterDual(r, dualHitY, opt.unlinkGravity);
+    return r;
+  }
+  // Dual: both icons get the input (unless an options trigger disabled one);
+  // either dying ends the run.
+  dualHit = -1;
+  layerFlip = false;
+  const r1 = stepOne(level, { ...s, p2: null }, held && !opt.disableP1);
+  if (r1 === null) return null;
+  const hit1 = dualHit,
+    flip1 = layerFlip;
+  dualHit = -1;
+  layerFlip = false;
+  const r2 = stepOne(level, s.p2, held && !opt.disableP2);
+  if (r2 === null) return null;
+  const hit2 = dualHit,
+    flip2 = layerFlip;
+  if (r1 === WIN || r2 === WIN) return WIN;
+  if (hit1 === 0 || hit2 === 0) {
+    // Dual off: the icon that took the portal carries on alone.
+    const one = hit1 === 0 ? r1 : r2;
+    // The corridor goes back to the last mode portal either icon took.
+    const portalY = r2.portalY !== s.p2.portalY ? r2.portalY : r1.portalY;
+    const out: PState = { ...one, p2: null, dualY: NaN, portalY };
+    setCorridor(out, out.mode, portalY);
+    return out;
+  }
+  if (!opt.unlinkGravity && r1.mode === r2.mode) {
+    // A mode portal that leaves both icons in the same mode puts the one that
+    // took it on the other's opposite gravity; a gravity portal, orb or pad
+    // flipping one flips the other the opposite way.
+    if (r1.mode !== s.mode) r1.up = -r2.up;
+    else if (r2.mode !== s.p2.mode) r2.up = -r1.up;
+    else if (flip1 && !flip2) r2.up = -r1.up;
+    else if (flip2 && !flip1) r1.up = -r2.up;
+  }
+  if (r2.portalY !== s.p2.portalY) r1.portalY = r2.portalY;
+  r2.portalY = r1.portalY;
+  r1.p2 = r2;
+  r1.dualY = s.dualY;
+  dualCorridor(r1);
+  return r1;
+}
+
+/** One icon's tick (dual portals are reported through dualHit). */
+function stepOne(level: Level, s: PState, held: boolean): StepResult {
   const n: PState = { ...s };
   const press = held && !s.held;
   n.held = held;
@@ -370,7 +531,8 @@ function modePhysics(level: Level, n: PState, held: boolean) {
         n.boost--;
       } else {
         n.boost = 0;
-        n.vy -= g * DTS * up;
+        // GD scales gravity per mode: robot 0.9, ball and spider 0.6.
+        n.vy -= g * 0.9 * DTS * up;
         clampFall(n, 15);
       }
       break;
@@ -379,7 +541,7 @@ function modePhysics(level: Level, n: PState, held: boolean) {
         spiderTeleport(level, n);
         n.buf = false;
       } else {
-        n.vy -= g * DTS * up;
+        n.vy -= g * 0.6 * DTS * up;
         clampFall(n, 15);
       }
       break;
@@ -428,24 +590,43 @@ function modePhysics(level: Level, n: PState, held: boolean) {
 }
 
 /** Spider click: flip gravity and snap straight to the surface in that direction. */
+/**
+ * Spider click (GD 2.2): look for the nearest surface in the new direction
+ * under the front half of the icon (centre to front edge), else the corridor
+ * edge; a hazard in an 8-unit strip on the way is where it ends up instead.
+ * The icon is placed there, flipped, and drifts onto the surface on the next
+ * tick rather than standing on it at once.
+ */
 function spiderTeleport(level: Level, n: PState) {
-  n.up = -n.up;
-  n.vy = 0;
-  n.ground = false;
   const h = half(n);
-  const goingUp = n.up < 0;
+  const goingUp = n.up > 0;
   let target = goingUp ? n.ceil - h : n.floor + h;
-  for (const o of nearby(level, n.x - h, n.x + h)) {
+  const fx0 = n.x,
+    fx1 = n.x + h + 1;
+  for (const o of nearby(level, n.x - h, n.x + h + 1)) {
     if (o.kind !== Kind.Solid) continue;
-    if (Math.abs(n.x - o.cx) >= h + (o.maxX - o.minX) / 2) continue;
+    if (o.maxX <= fx0 || o.minX >= fx1) continue;
     if (goingUp) {
-      if (o.minY >= n.y + h - 0.5 && o.minY - h < target) target = o.minY - h;
-    } else if (o.maxY <= n.y - h + 0.5 && o.maxY + h > target) target = o.maxY + h;
+      const c = o.minY - h;
+      if (c >= n.y - 10 && c < target) target = c;
+    } else {
+      const c = o.maxY + h;
+      if (c <= n.y + 10 && c > target) target = c;
+    }
   }
-  if (Number.isFinite(target) && Math.abs(target - n.y) < 3000) {
-    n.y = target;
-    n.ground = true;
+  const hw = (8 * (n.mini ? 0.6 : 1)) / 2;
+  for (const o of nearby(level, n.x - hw, n.x + hw)) {
+    if (o.kind !== Kind.Hazard) continue;
+    if (o.maxX <= n.x - hw || o.minX >= n.x + hw) continue;
+    if (goingUp) {
+      if (o.minY >= n.y + h - 2 && o.cy < target) target = o.cy;
+    } else if (o.maxY <= n.y - h + 2 && o.cy > target) target = o.cy;
   }
+  if (!Number.isFinite(target) || Math.abs(target - n.y) > 3000) return;
+  n.y = target;
+  n.up = -n.up;
+  n.vy = -n.up; // a nudge towards the new floor
+  n.ground = false;
 }
 
 function dashAngleFor(rotDeg: number): number {
@@ -505,9 +686,11 @@ function applyOrb(level: Level, n: PState, o: LevelObject) {
     case OrbType.Blue:
       if (!wave) n.vy = j * mult(0.4, 0.28, 0.36, 0.4, 0.4, 0.24) * n.up;
       n.up = -n.up;
+      layerFlip = true;
       return;
     case OrbType.Green:
       n.up = -n.up;
+      layerFlip = true;
       if (wave) return;
       if (m === Mode.Ship || m === Mode.Ufo) n.vy = 8 * n.up;
       else n.vy = j * mult(1, 0.7, 0.9, 1, 1, 0.6) * n.up;
@@ -523,7 +706,10 @@ function applyOrb(level: Level, n: PState, o: LevelObject) {
       n.dashOn = true;
       n.dashAngle = dashAngleFor(o.rot);
       n.vy = 0;
-      if (o.sub === OrbType.PinkDash) n.up = -n.up;
+      if (o.sub === OrbType.PinkDash) {
+        n.up = -n.up;
+        layerFlip = true;
+      }
       return;
     case OrbType.Spider:
       spiderTeleport(level, n);
@@ -534,6 +720,13 @@ function applyOrb(level: Level, n: PState, o: LevelObject) {
 function portalsAndPads(level: Level, n: PState) {
   const h = half(n);
   for (const o of nearby(level, n.x - h, n.x + h)) {
+    if (o.kind === Kind.DualPortal) {
+      if (touches(o, n.x, n.y, h)) {
+        dualHit = o.sub;
+        dualHitY = o.y;
+      }
+      continue;
+    }
     if (o.kind < Kind.ModePortal || o.kind > Kind.Pad) continue;
     if (!touches(o, n.x, n.y, h)) continue;
     switch (o.kind) {
@@ -546,7 +739,9 @@ function portalsAndPads(level: Level, n: PState) {
           n.boost = 0;
           if (mode === Mode.Ufo || mode === Mode.Ship) n.buf = false;
         }
-        setCorridor(n, mode, o.y);
+        n.portalY = o.y;
+        if (n.solo) soloCorridor(n);
+        else setCorridor(n, mode, o.y);
         break;
       }
       case Kind.GravityPortal: {
@@ -558,6 +753,7 @@ function portalsAndPads(level: Level, n: PState) {
         }
         if (want !== n.up) {
           n.up = want;
+          layerFlip = true;
           n.vy /= 2;
           n.ground = false;
         }
@@ -621,6 +817,7 @@ function applyPad(level: Level, n: PState, o: LevelObject): boolean {
       v = pick(6.4, 6.4, 6.4, 6.4, 3.84, 3.84);
       n.vy = v * n.up;
       n.up = -n.up;
+      layerFlip = true;
       n.ground = false;
       n.accel = true;
       return true;
@@ -643,15 +840,25 @@ function collide(level: Level, n: PState, dx: number, prevY: number): boolean {
   const wave = n.mode === Mode.Wave;
   const scale = n.mini ? 0.6 : 1;
   const tol = wave ? Math.abs(n.vy * DTS) + 1 : (n.mode === Mode.Ship ? 6 : 10) * scale;
-  const inner = wave ? h : h * 0.3;
+  // Blocks kill only through the inner hitbox (30% of the icon; for the wave
+  // that is 3 units, which is why a wave can graze a corner).
+  const inner = h * 0.3;
   const toward = n.dashOn ? 0 : n.vy * n.up; // > 0 means moving against gravity
   n.ground = false;
 
   const objs = nearby(level, n.x - h - 1, n.x + h + 1);
+  // The wave never lands on or slides along blocks and slopes (only the
+  // corridor floor and ceiling) unless it is inside a D block.
+  let solidResponse = true;
+  if (wave) {
+    solidResponse = false;
+    for (const o of objs) if (o.kind === Kind.WaveSlide && touches(o, n.x, n.y, h, 0)) solidResponse = true;
+  }
   let land = NaN,
     ceil = NaN,
     slopeVy = NaN;
   for (const o of objs) {
+    if (!solidResponse) break;
     if (o.kind === Kind.Solid) {
       if (!touches(o, n.x, n.y, h, 0)) continue;
       const mid = (o.minY + o.maxY) / 2;
