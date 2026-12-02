@@ -1020,7 +1020,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_amoebae_engine_rng",
-      "community": 2,
+      "community": 0,
       "norm_label": "rng.ts"
     },
     {
@@ -1030,7 +1030,7 @@
       "source_location": "L4",
       "_origin": "ast",
       "id": "app_amoebae_engine_rng_rand",
-      "community": 2,
+      "community": 0,
       "norm_label": "rand"
     },
     {
@@ -1730,7 +1730,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_contests_lib_contest",
-      "community": 9,
+      "community": 6,
       "norm_label": "contest.ts"
     },
     {
@@ -1740,7 +1740,7 @@
       "source_location": "L3",
       "_origin": "ast",
       "id": "app_contests_lib_contest_buildattempt",
-      "community": 9,
+      "community": 6,
       "norm_label": "buildattempt()"
     },
     {
@@ -1760,7 +1760,7 @@
       "source_location": "L56",
       "_origin": "ast",
       "id": "app_contests_lib_contest_remainingms",
-      "community": 9,
+      "community": 6,
       "norm_label": "remainingms()"
     },
     {
@@ -1770,7 +1770,7 @@
       "source_location": "L62",
       "_origin": "ast",
       "id": "app_contests_lib_contest_attemptscore",
-      "community": 9,
+      "community": 6,
       "norm_label": "attemptscore()"
     },
     {
@@ -1820,7 +1820,7 @@
       "source_location": "L35",
       "_origin": "ast",
       "id": "app_contests_lib_format_buildsharelink",
-      "community": 17,
+      "community": 9,
       "norm_label": "buildsharelink()"
     },
     {
@@ -2010,7 +2010,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_contests_lib_rng",
-      "community": 6,
+      "community": 26,
       "norm_label": "rng.ts"
     },
     {
@@ -2020,7 +2020,7 @@
       "source_location": "L5",
       "_origin": "ast",
       "id": "app_contests_lib_rng_rand",
-      "community": 6,
+      "community": 26,
       "norm_label": "rand"
     },
     {
@@ -2030,7 +2030,7 @@
       "source_location": "L8",
       "_origin": "ast",
       "id": "app_contests_lib_rng_hashseed",
-      "community": 6,
+      "community": 26,
       "norm_label": "hashseed()"
     },
     {
@@ -2040,7 +2040,7 @@
       "source_location": "L19",
       "_origin": "ast",
       "id": "app_contests_lib_rng_mulberry32",
-      "community": 6,
+      "community": 26,
       "norm_label": "mulberry32()"
     },
     {
@@ -2050,7 +2050,7 @@
       "source_location": "L29",
       "_origin": "ast",
       "id": "app_contests_lib_rng_randint",
-      "community": 6,
+      "community": 26,
       "norm_label": "randint()"
     },
     {
@@ -2060,7 +2060,7 @@
       "source_location": "L33",
       "_origin": "ast",
       "id": "app_contests_lib_rng_shuffle",
-      "community": 6,
+      "community": 26,
       "norm_label": "shuffle()"
     },
     {
@@ -2070,7 +2070,7 @@
       "source_location": "L41",
       "_origin": "ast",
       "id": "app_contests_lib_rng_randomseedstring",
-      "community": 6,
+      "community": 26,
       "norm_label": "randomseedstring()"
     },
     {
@@ -2080,7 +2080,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_contests_lib_sampling",
-      "community": 6,
+      "community": 26,
       "norm_label": "sampling.ts"
     },
     {
@@ -2090,7 +2090,7 @@
       "source_location": "L4",
       "_origin": "ast",
       "id": "app_contests_lib_sampling_empty_filters",
-      "community": 6,
+      "community": 26,
       "norm_label": "empty_filters"
     },
     {
@@ -2100,7 +2100,7 @@
       "source_location": "L14",
       "_origin": "ast",
       "id": "app_contests_lib_sampling_topicmatches",
-      "community": 6,
+      "community": 26,
       "norm_label": "topicmatches()"
     },
     {
@@ -2110,7 +2110,7 @@
       "source_location": "L19",
       "_origin": "ast",
       "id": "app_contests_lib_sampling_matchesfilters",
-      "community": 6,
+      "community": 26,
       "norm_label": "matchesfilters()"
     },
     {
@@ -2120,7 +2120,7 @@
       "source_location": "L34",
       "_origin": "ast",
       "id": "app_contests_lib_sampling_filterpool",
-      "community": 6,
+      "community": 26,
       "norm_label": "filterpool()"
     },
     {
@@ -2130,7 +2130,7 @@
       "source_location": "L38",
       "_origin": "ast",
       "id": "app_contests_lib_sampling_sampledpaper",
-      "community": 6,
+      "community": 26,
       "norm_label": "sampledpaper"
     },
     {
@@ -2140,7 +2140,7 @@
       "source_location": "L44",
       "_origin": "ast",
       "id": "app_contests_lib_sampling_samplepaper",
-      "community": 6,
+      "community": 26,
       "norm_label": "samplepaper()"
     },
     {
@@ -2390,7 +2390,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_contests_lib_types",
-      "community": 9,
+      "community": 6,
       "norm_label": "types.ts"
     },
     {
@@ -2400,7 +2400,7 @@
       "source_location": "L5",
       "_origin": "ast",
       "id": "app_contests_lib_types_problem_types",
-      "community": 4,
+      "community": 6,
       "norm_label": "problem_types"
     },
     {
@@ -2410,7 +2410,7 @@
       "source_location": "L11",
       "_origin": "ast",
       "id": "app_contests_lib_types_problemtype",
-      "community": 9,
+      "community": 6,
       "norm_label": "problemtype"
     },
     {
@@ -2470,7 +2470,7 @@
       "source_location": "L73",
       "_origin": "ast",
       "id": "app_contests_lib_types_problemcontent",
-      "community": 99,
+      "community": 6,
       "norm_label": "problemcontent"
     },
     {
@@ -2480,7 +2480,7 @@
       "source_location": "L87",
       "_origin": "ast",
       "id": "app_contests_lib_types_filterstate",
-      "community": 6,
+      "community": 26,
       "norm_label": "filterstate"
     },
     {
@@ -2490,7 +2490,7 @@
       "source_location": "L95",
       "_origin": "ast",
       "id": "app_contests_lib_types_contestconfig",
-      "community": 9,
+      "community": 6,
       "norm_label": "contestconfig"
     },
     {
@@ -2500,7 +2500,7 @@
       "source_location": "L105",
       "_origin": "ast",
       "id": "app_contests_lib_types_autocheckresult",
-      "community": 9,
+      "community": 6,
       "norm_label": "autocheckresult"
     },
     {
@@ -2530,7 +2530,7 @@
       "source_location": "L154",
       "_origin": "ast",
       "id": "app_contests_lib_types_attemptsummary",
-      "community": 9,
+      "community": 6,
       "norm_label": "attemptsummary"
     },
     {
@@ -2540,7 +2540,7 @@
       "source_location": "L165",
       "_origin": "ast",
       "id": "app_contests_lib_types_storemetav1",
-      "community": 9,
+      "community": 6,
       "norm_label": "storemetav1"
     },
     {
@@ -2550,7 +2550,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_contests_lib_usehydrated",
-      "community": 17,
+      "community": 9,
       "norm_label": "usehydrated.ts"
     },
     {
@@ -2560,7 +2560,7 @@
       "source_location": "L3",
       "_origin": "ast",
       "id": "app_contests_lib_usehydrated_emptysubscribe",
-      "community": 17,
+      "community": 9,
       "norm_label": "emptysubscribe()"
     },
     {
@@ -2570,7 +2570,7 @@
       "source_location": "L7",
       "_origin": "ast",
       "id": "app_contests_lib_usehydrated_usehydrated",
-      "community": 17,
+      "community": 9,
       "norm_label": "usehydrated()"
     },
     {
@@ -2600,7 +2600,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_contests_review_id_reviewscreen",
-      "community": 17,
+      "community": 9,
       "norm_label": "reviewscreen.tsx"
     },
     {
@@ -2620,7 +2620,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_contests_review_id_page",
-      "community": 104,
+      "community": 9,
       "norm_label": "page.tsx"
     },
     {
@@ -2630,7 +2630,7 @@
       "source_location": "L4",
       "_origin": "ast",
       "id": "app_contests_review_id_page_metadata",
-      "community": 104,
+      "community": 9,
       "norm_label": "metadata"
     },
     {
@@ -2640,7 +2640,7 @@
       "source_location": "L6",
       "_origin": "ast",
       "id": "app_contests_review_id_page_reviewpage",
-      "community": 104,
+      "community": 9,
       "norm_label": "reviewpage()"
     },
     {
@@ -2680,7 +2680,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_contests_run_page",
-      "community": 26,
+      "community": 17,
       "norm_label": "page.tsx"
     },
     {
@@ -2690,7 +2690,7 @@
       "source_location": "L4",
       "_origin": "ast",
       "id": "app_contests_run_page_metadata",
-      "community": 26,
+      "community": 17,
       "norm_label": "metadata"
     },
     {
@@ -2700,7 +2700,7 @@
       "source_location": "L6",
       "_origin": "ast",
       "id": "app_contests_run_page_runpage",
-      "community": 26,
+      "community": 17,
       "norm_label": "runpage()"
     },
     {
@@ -3160,7 +3160,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_durak_components_card",
-      "community": 33,
+      "community": 0,
       "norm_label": "card.tsx"
     },
     {
@@ -3170,7 +3170,7 @@
       "source_location": "L6",
       "_origin": "ast",
       "id": "app_durak_components_card_cardprops",
-      "community": 33,
+      "community": 0,
       "norm_label": "cardprops"
     },
     {
@@ -3180,7 +3180,7 @@
       "source_location": "L22",
       "_origin": "ast",
       "id": "app_durak_components_card_spoken_rank",
-      "community": 33,
+      "community": 0,
       "norm_label": "spoken_rank"
     },
     {
@@ -3190,7 +3190,7 @@
       "source_location": "L36",
       "_origin": "ast",
       "id": "app_durak_components_card_playingcard",
-      "community": 33,
+      "community": 0,
       "norm_label": "playingcard()"
     },
     {
@@ -3200,7 +3200,7 @@
       "source_location": "L77",
       "_origin": "ast",
       "id": "app_durak_components_card_cardface",
-      "community": 33,
+      "community": 0,
       "norm_label": "cardface()"
     },
     {
@@ -3210,7 +3210,7 @@
       "source_location": "L92",
       "_origin": "ast",
       "id": "app_durak_components_card_cardback",
-      "community": 33,
+      "community": 0,
       "norm_label": "cardback()"
     },
     {
@@ -3220,7 +3220,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_durak_components_options",
-      "community": 49,
+      "community": 0,
       "norm_label": "options.tsx"
     },
     {
@@ -3230,7 +3230,7 @@
       "source_location": "L8",
       "_origin": "ast",
       "id": "app_durak_components_options_props",
-      "community": 49,
+      "community": 0,
       "norm_label": "props"
     },
     {
@@ -3240,7 +3240,7 @@
       "source_location": "L17",
       "_origin": "ast",
       "id": "app_durak_components_options_deck_sizes",
-      "community": 49,
+      "community": 0,
       "norm_label": "deck_sizes"
     },
     {
@@ -3250,7 +3250,7 @@
       "source_location": "L24",
       "_origin": "ast",
       "id": "app_durak_components_options_throw_in",
-      "community": 49,
+      "community": 0,
       "norm_label": "throw_in"
     },
     {
@@ -3260,7 +3260,7 @@
       "source_location": "L30",
       "_origin": "ast",
       "id": "app_durak_components_options_caps",
-      "community": 49,
+      "community": 0,
       "norm_label": "caps"
     },
     {
@@ -3270,7 +3270,7 @@
       "source_location": "L38",
       "_origin": "ast",
       "id": "app_durak_components_options_timers",
-      "community": 49,
+      "community": 0,
       "norm_label": "timers"
     },
     {
@@ -3280,7 +3280,7 @@
       "source_location": "L46",
       "_origin": "ast",
       "id": "app_durak_components_options_segmented",
-      "community": 49,
+      "community": 0,
       "norm_label": "segmented()"
     },
     {
@@ -3290,7 +3290,7 @@
       "source_location": "L83",
       "_origin": "ast",
       "id": "app_durak_components_options_toggle",
-      "community": 49,
+      "community": 0,
       "norm_label": "toggle()"
     },
     {
@@ -3300,7 +3300,7 @@
       "source_location": "L115",
       "_origin": "ast",
       "id": "app_durak_components_options_options",
-      "community": 49,
+      "community": 0,
       "norm_label": "options()"
     },
     {
@@ -3310,7 +3310,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_durak_components_seat",
-      "community": 33,
+      "community": 0,
       "norm_label": "seat.tsx"
     },
     {
@@ -3320,7 +3320,7 @@
       "source_location": "L8",
       "_origin": "ast",
       "id": "app_durak_components_seat_seatrole",
-      "community": 33,
+      "community": 0,
       "norm_label": "seatrole"
     },
     {
@@ -3330,7 +3330,7 @@
       "source_location": "L10",
       "_origin": "ast",
       "id": "app_durak_components_seat_props",
-      "community": 33,
+      "community": 0,
       "norm_label": "props"
     },
     {
@@ -3340,7 +3340,7 @@
       "source_location": "L20",
       "_origin": "ast",
       "id": "app_durak_components_seat_role_label",
-      "community": 33,
+      "community": 0,
       "norm_label": "role_label"
     },
     {
@@ -3350,7 +3350,7 @@
       "source_location": "L27",
       "_origin": "ast",
       "id": "app_durak_components_seat_role_class",
-      "community": 33,
+      "community": 0,
       "norm_label": "role_class"
     },
     {
@@ -3360,7 +3360,7 @@
       "source_location": "L39",
       "_origin": "ast",
       "id": "app_durak_components_seat_seat",
-      "community": 97,
+      "community": 0,
       "norm_label": "seat()"
     },
     {
@@ -3370,7 +3370,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_durak_components_table",
-      "community": 33,
+      "community": 0,
       "norm_label": "table.tsx"
     },
     {
@@ -3380,7 +3380,7 @@
       "source_location": "L9",
       "_origin": "ast",
       "id": "app_durak_components_table_stock",
-      "community": 97,
+      "community": 0,
       "norm_label": "stock()"
     },
     {
@@ -3390,7 +3390,7 @@
       "source_location": "L66",
       "_origin": "ast",
       "id": "app_durak_components_table_tableprops",
-      "community": 33,
+      "community": 0,
       "norm_label": "tableprops"
     },
     {
@@ -3400,7 +3400,7 @@
       "source_location": "L75",
       "_origin": "ast",
       "id": "app_durak_components_table_tablecloth",
-      "community": 97,
+      "community": 0,
       "norm_label": "tablecloth()"
     },
     {
@@ -3410,7 +3410,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_durak_engine_actions",
-      "community": 100,
+      "community": 0,
       "norm_label": "actions.ts"
     },
     {
@@ -3420,7 +3420,7 @@
       "source_location": "L11",
       "_origin": "ast",
       "id": "app_durak_engine_actions_action",
-      "community": 100,
+      "community": 0,
       "norm_label": "action"
     },
     {
@@ -3430,7 +3430,7 @@
       "source_location": "L27",
       "_origin": "ast",
       "id": "app_durak_engine_actions_stampedaction",
-      "community": 100,
+      "community": 0,
       "norm_label": "stampedaction"
     },
     {
@@ -3440,7 +3440,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_durak_engine_cards",
-      "community": 33,
+      "community": 0,
       "norm_label": "cards.ts"
     },
     {
@@ -3450,7 +3450,7 @@
       "source_location": "L11",
       "_origin": "ast",
       "id": "app_durak_engine_cards_suit",
-      "community": 33,
+      "community": 0,
       "norm_label": "suit"
     },
     {
@@ -3460,7 +3460,7 @@
       "source_location": "L12",
       "_origin": "ast",
       "id": "app_durak_engine_cards_card",
-      "community": 33,
+      "community": 0,
       "norm_label": "card"
     },
     {
@@ -3470,7 +3470,7 @@
       "source_location": "L14",
       "_origin": "ast",
       "id": "app_durak_engine_cards_suits",
-      "community": 49,
+      "community": 0,
       "norm_label": "suits"
     },
     {
@@ -3480,7 +3480,7 @@
       "source_location": "L17",
       "_origin": "ast",
       "id": "app_durak_engine_cards_decksize",
-      "community": 49,
+      "community": 0,
       "norm_label": "decksize"
     },
     {
@@ -3490,7 +3490,7 @@
       "source_location": "L20",
       "_origin": "ast",
       "id": "app_durak_engine_cards_lowest_rank",
-      "community": 33,
+      "community": 0,
       "norm_label": "lowest_rank"
     },
     {
@@ -3510,7 +3510,7 @@
       "source_location": "L26",
       "_origin": "ast",
       "id": "app_durak_engine_cards_suitof",
-      "community": 97,
+      "community": 0,
       "norm_label": "suitof()"
     },
     {
@@ -3520,7 +3520,7 @@
       "source_location": "L30",
       "_origin": "ast",
       "id": "app_durak_engine_cards_makecard",
-      "community": 33,
+      "community": 0,
       "norm_label": "makecard()"
     },
     {
@@ -3530,7 +3530,7 @@
       "source_location": "L34",
       "_origin": "ast",
       "id": "app_durak_engine_cards_rank_label",
-      "community": 33,
+      "community": 0,
       "norm_label": "rank_label"
     },
     {
@@ -3540,7 +3540,7 @@
       "source_location": "L42",
       "_origin": "ast",
       "id": "app_durak_engine_cards_ranklabel",
-      "community": 33,
+      "community": 0,
       "norm_label": "ranklabel()"
     },
     {
@@ -3550,7 +3550,7 @@
       "source_location": "L47",
       "_origin": "ast",
       "id": "app_durak_engine_cards_suit_glyph",
-      "community": 33,
+      "community": 0,
       "norm_label": "suit_glyph"
     },
     {
@@ -3560,7 +3560,7 @@
       "source_location": "L54",
       "_origin": "ast",
       "id": "app_durak_engine_cards_suit_name",
-      "community": 33,
+      "community": 0,
       "norm_label": "suit_name"
     },
     {
@@ -3570,7 +3570,7 @@
       "source_location": "L61",
       "_origin": "ast",
       "id": "app_durak_engine_cards_isred",
-      "community": 33,
+      "community": 0,
       "norm_label": "isred()"
     },
     {
@@ -3590,7 +3590,7 @@
       "source_location": "L71",
       "_origin": "ast",
       "id": "app_durak_engine_cards_builddeck",
-      "community": 33,
+      "community": 0,
       "norm_label": "builddeck()"
     },
     {
@@ -3610,7 +3610,7 @@
       "source_location": "L96",
       "_origin": "ast",
       "id": "app_durak_engine_cards_sorthand",
-      "community": 97,
+      "community": 0,
       "norm_label": "sorthand()"
     },
     {
@@ -3640,7 +3640,7 @@
       "source_location": "L54",
       "_origin": "ast",
       "id": "app_durak_engine_reducer_maxplayersfor",
-      "community": 49,
+      "community": 0,
       "norm_label": "maxplayersfor()"
     },
     {
@@ -3750,7 +3750,7 @@
       "source_location": "L161",
       "_origin": "ast",
       "id": "app_durak_engine_reducer_legalattacks",
-      "community": 97,
+      "community": 0,
       "norm_label": "legalattacks()"
     },
     {
@@ -3770,7 +3770,7 @@
       "source_location": "L175",
       "_origin": "ast",
       "id": "app_durak_engine_reducer_ontheclock",
-      "community": 97,
+      "community": 0,
       "norm_label": "ontheclock()"
     },
     {
@@ -3780,7 +3780,7 @@
       "source_location": "L184",
       "_origin": "ast",
       "id": "app_durak_engine_reducer_deadlineof",
-      "community": 97,
+      "community": 0,
       "norm_label": "deadlineof()"
     },
     {
@@ -3890,7 +3890,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_durak_engine_types",
-      "community": 33,
+      "community": 0,
       "norm_label": "types.ts"
     },
     {
@@ -3900,7 +3900,7 @@
       "source_location": "L4",
       "_origin": "ast",
       "id": "app_durak_engine_types_throwinrule",
-      "community": 49,
+      "community": 0,
       "norm_label": "throwinrule"
     },
     {
@@ -3910,7 +3910,7 @@
       "source_location": "L10",
       "_origin": "ast",
       "id": "app_durak_engine_types_attackcap",
-      "community": 49,
+      "community": 0,
       "norm_label": "attackcap"
     },
     {
@@ -3920,7 +3920,7 @@
       "source_location": "L12",
       "_origin": "ast",
       "id": "app_durak_engine_types_roomconfig",
-      "community": 49,
+      "community": 0,
       "norm_label": "roomconfig"
     },
     {
@@ -3930,7 +3930,7 @@
       "source_location": "L24",
       "_origin": "ast",
       "id": "app_durak_engine_types_default_config",
-      "community": 49,
+      "community": 0,
       "norm_label": "default_config"
     },
     {
@@ -3940,7 +3940,7 @@
       "source_location": "L37",
       "_origin": "ast",
       "id": "app_durak_engine_types_player",
-      "community": 33,
+      "community": 0,
       "norm_label": "player"
     },
     {
@@ -3950,7 +3950,7 @@
       "source_location": "L45",
       "_origin": "ast",
       "id": "app_durak_engine_types_pair",
-      "community": 33,
+      "community": 0,
       "norm_label": "pair"
     },
     {
@@ -3960,7 +3960,7 @@
       "source_location": "L52",
       "_origin": "ast",
       "id": "app_durak_engine_types_feedentry",
-      "community": 33,
+      "community": 0,
       "norm_label": "feedentry"
     },
     {
@@ -3970,7 +3970,7 @@
       "source_location": "L62",
       "_origin": "ast",
       "id": "app_durak_engine_types_phase",
-      "community": 33,
+      "community": 0,
       "norm_label": "phase"
     },
     {
@@ -3980,7 +3980,7 @@
       "source_location": "L64",
       "_origin": "ast",
       "id": "app_durak_engine_types_gamestate",
-      "community": 33,
+      "community": 0,
       "norm_label": "gamestate"
     },
     {
@@ -4160,7 +4160,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_durak_net_useroom",
-      "community": 100,
+      "community": 0,
       "norm_label": "useroom.ts"
     },
     {
@@ -4170,7 +4170,7 @@
       "source_location": "L8",
       "_origin": "ast",
       "id": "app_durak_net_useroom_roomstatus",
-      "community": 100,
+      "community": 0,
       "norm_label": "roomstatus"
     },
     {
@@ -4180,7 +4180,7 @@
       "source_location": "L10",
       "_origin": "ast",
       "id": "app_durak_net_useroom_room",
-      "community": 100,
+      "community": 0,
       "norm_label": "room"
     },
     {
@@ -4190,7 +4190,7 @@
       "source_location": "L38",
       "_origin": "ast",
       "id": "app_durak_net_useroom_polldelay",
-      "community": 100,
+      "community": 0,
       "norm_label": "polldelay()"
     },
     {
@@ -4200,7 +4200,7 @@
       "source_location": "L47",
       "_origin": "ast",
       "id": "app_durak_net_useroom_pollresponse",
-      "community": 100,
+      "community": 0,
       "norm_label": "pollresponse"
     },
     {
@@ -4210,7 +4210,7 @@
       "source_location": "L55",
       "_origin": "ast",
       "id": "app_durak_net_useroom_useroom",
-      "community": 97,
+      "community": 0,
       "norm_label": "useroom()"
     },
     {
@@ -4250,7 +4250,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_durak_room_code_roomclient",
-      "community": 97,
+      "community": 0,
       "norm_label": "roomclient.tsx"
     },
     {
@@ -4260,7 +4260,7 @@
       "source_location": "L30",
       "_origin": "ast",
       "id": "app_durak_room_code_roomclient_usetick",
-      "community": 97,
+      "community": 0,
       "norm_label": "usetick()"
     },
     {
@@ -4270,7 +4270,7 @@
       "source_location": "L40",
       "_origin": "ast",
       "id": "app_durak_room_code_roomclient_roomclient",
-      "community": 97,
+      "community": 0,
       "norm_label": "roomclient()"
     },
     {
@@ -4280,7 +4280,7 @@
       "source_location": "L461",
       "_origin": "ast",
       "id": "app_durak_room_code_roomclient_header",
-      "community": 97,
+      "community": 0,
       "norm_label": "header()"
     },
     {
@@ -4290,7 +4290,7 @@
       "source_location": "L505",
       "_origin": "ast",
       "id": "app_durak_room_code_roomclient_leavebutton",
-      "community": 97,
+      "community": 0,
       "norm_label": "leavebutton()"
     },
     {
@@ -4300,7 +4300,7 @@
       "source_location": "L527",
       "_origin": "ast",
       "id": "app_durak_room_code_roomclient_gameover",
-      "community": 97,
+      "community": 0,
       "norm_label": "gameover()"
     },
     {
@@ -4310,7 +4310,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_durak_room_code_page",
-      "community": 97,
+      "community": 0,
       "norm_label": "page.tsx"
     },
     {
@@ -4320,7 +4320,7 @@
       "source_location": "L4",
       "_origin": "ast",
       "id": "app_durak_room_code_page_metadata",
-      "community": 97,
+      "community": 0,
       "norm_label": "metadata"
     },
     {
@@ -4330,7 +4330,7 @@
       "source_location": "L10",
       "_origin": "ast",
       "id": "app_durak_room_code_page_roompage",
-      "community": 97,
+      "community": 0,
       "norm_label": "roompage()"
     },
     {
@@ -4430,7 +4430,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_gd_levelview",
-      "community": 36,
+      "community": 98,
       "norm_label": "levelview.tsx"
     },
     {
@@ -4470,7 +4470,7 @@
       "source_location": "L34",
       "_origin": "ast",
       "id": "app_gd_levelview_mode_colors",
-      "community": 36,
+      "community": 98,
       "norm_label": "mode_colors"
     },
     {
@@ -4480,7 +4480,7 @@
       "source_location": "L35",
       "_origin": "ast",
       "id": "app_gd_levelview_mode_letters",
-      "community": 36,
+      "community": 98,
       "norm_label": "mode_letters"
     },
     {
@@ -4490,7 +4490,7 @@
       "source_location": "L36",
       "_origin": "ast",
       "id": "app_gd_levelview_orb_colors",
-      "community": 36,
+      "community": 98,
       "norm_label": "orb_colors"
     },
     {
@@ -4500,7 +4500,7 @@
       "source_location": "L47",
       "_origin": "ast",
       "id": "app_gd_levelview_pad_colors",
-      "community": 36,
+      "community": 98,
       "norm_label": "pad_colors"
     },
     {
@@ -4510,7 +4510,7 @@
       "source_location": "L54",
       "_origin": "ast",
       "id": "app_gd_levelview_speed_colors",
-      "community": 36,
+      "community": 98,
       "norm_label": "speed_colors"
     },
     {
@@ -4520,7 +4520,7 @@
       "source_location": "L56",
       "_origin": "ast",
       "id": "app_gd_levelview_lowerbound",
-      "community": 36,
+      "community": 98,
       "norm_label": "lowerbound()"
     },
     {
@@ -4530,7 +4530,7 @@
       "source_location": "L67",
       "_origin": "ast",
       "id": "app_gd_levelview_levelview",
-      "community": 36,
+      "community": 98,
       "norm_label": "levelview()"
     },
     {
@@ -4550,7 +4550,7 @@
       "source_location": "L8",
       "_origin": "ast",
       "id": "app_gd_engine_level_kind",
-      "community": 36,
+      "community": 98,
       "norm_label": "kind"
     },
     {
@@ -4560,7 +4560,7 @@
       "source_location": "L22",
       "_origin": "ast",
       "id": "app_gd_engine_level_mode",
-      "community": 96,
+      "community": 98,
       "norm_label": "mode"
     },
     {
@@ -4580,7 +4580,7 @@
       "source_location": "L35",
       "_origin": "ast",
       "id": "app_gd_engine_level_levelobject",
-      "community": 36,
+      "community": 98,
       "norm_label": "levelobject"
     },
     {
@@ -4640,7 +4640,7 @@
       "source_location": "L99",
       "_origin": "ast",
       "id": "app_gd_engine_level_padtype",
-      "community": 36,
+      "community": 98,
       "norm_label": "padtype"
     },
     {
@@ -4660,7 +4660,7 @@
       "source_location": "L114",
       "_origin": "ast",
       "id": "app_gd_engine_level_orbtype",
-      "community": 36,
+      "community": 98,
       "norm_label": "orbtype"
     },
     {
@@ -4880,7 +4880,7 @@
       "source_location": "L70",
       "_origin": "ast",
       "id": "app_gd_engine_physics_tolerance",
-      "community": 98,
+      "community": 36,
       "norm_label": "tolerance"
     },
     {
@@ -5160,7 +5160,7 @@
       "source_location": "L35",
       "_origin": "ast",
       "id": "app_gd_engine_search_default_options",
-      "community": 98,
+      "community": 36,
       "norm_label": "default_options"
     },
     {
@@ -5170,7 +5170,7 @@
       "source_location": "L42",
       "_origin": "ast",
       "id": "app_gd_engine_search_thorough_options",
-      "community": 98,
+      "community": 36,
       "norm_label": "thorough_options"
     },
     {
@@ -5350,7 +5350,7 @@
       "source_location": "L468",
       "_origin": "ast",
       "id": "app_gd_engine_search_clickevent",
-      "community": 96,
+      "community": 98,
       "norm_label": "clickevent"
     },
     {
@@ -5360,7 +5360,7 @@
       "source_location": "L485",
       "_origin": "ast",
       "id": "app_gd_engine_search_path",
-      "community": 98,
+      "community": 36,
       "norm_label": "path"
     },
     {
@@ -5520,7 +5520,7 @@
       "source_location": "L1329",
       "_origin": "ast",
       "id": "app_gd_engine_search_variant",
-      "community": 98,
+      "community": 36,
       "norm_label": "variant()"
     },
     {
@@ -5590,7 +5590,7 @@
       "source_location": "L46",
       "_origin": "ast",
       "id": "app_gd_engine_stats_summary",
-      "community": 96,
+      "community": 98,
       "norm_label": "summary"
     },
     {
@@ -5640,7 +5640,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_gd_engine_worker",
-      "community": 98,
+      "community": 36,
       "norm_label": "worker.ts"
     },
     {
@@ -5650,7 +5650,7 @@
       "source_location": "L12",
       "_origin": "ast",
       "id": "app_gd_engine_worker_attempts",
-      "community": 98,
+      "community": 36,
       "norm_label": "attempts"
     },
     {
@@ -5660,7 +5660,7 @@
       "source_location": "L19",
       "_origin": "ast",
       "id": "app_gd_engine_worker_thorough_attempts",
-      "community": 98,
+      "community": 36,
       "norm_label": "thorough_attempts"
     },
     {
@@ -5670,7 +5670,7 @@
       "source_location": "L32",
       "_origin": "ast",
       "id": "app_gd_engine_worker_ctx",
-      "community": 98,
+      "community": 36,
       "norm_label": "ctx"
     },
     {
@@ -6700,7 +6700,7 @@
       "source_location": "L102",
       "_origin": "ast",
       "id": "lib_durak_store_roomslice",
-      "community": 100,
+      "community": 0,
       "norm_label": "roomslice"
     },
     {
@@ -6740,7 +6740,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "lib_durak_validate",
-      "community": 49,
+      "community": 0,
       "norm_label": "validate.ts"
     },
     {
@@ -6750,7 +6750,7 @@
       "source_location": "L20",
       "_origin": "ast",
       "id": "lib_durak_validate_deck_sizes",
-      "community": 49,
+      "community": 0,
       "norm_label": "deck_sizes"
     },
     {
@@ -6760,7 +6760,7 @@
       "source_location": "L21",
       "_origin": "ast",
       "id": "lib_durak_validate_throw_in",
-      "community": 49,
+      "community": 0,
       "norm_label": "throw_in"
     },
     {
@@ -6770,7 +6770,7 @@
       "source_location": "L22",
       "_origin": "ast",
       "id": "lib_durak_validate_attack_caps",
-      "community": 49,
+      "community": 0,
       "norm_label": "attack_caps"
     },
     {
@@ -6780,7 +6780,7 @@
       "source_location": "L23",
       "_origin": "ast",
       "id": "lib_durak_validate_move_seconds",
-      "community": 49,
+      "community": 0,
       "norm_label": "move_seconds"
     },
     {
@@ -6790,7 +6790,7 @@
       "source_location": "L28",
       "_origin": "ast",
       "id": "lib_durak_validate_obj",
-      "community": 49,
+      "community": 0,
       "norm_label": "obj"
     },
     {
@@ -6800,7 +6800,7 @@
       "source_location": "L30",
       "_origin": "ast",
       "id": "lib_durak_validate_str",
-      "community": 49,
+      "community": 0,
       "norm_label": "str()"
     },
     {
@@ -6810,7 +6810,7 @@
       "source_location": "L36",
       "_origin": "ast",
       "id": "lib_durak_validate_card",
-      "community": 97,
+      "community": 0,
       "norm_label": "card()"
     },
     {
@@ -6850,7 +6850,7 @@
       "source_location": "L111",
       "_origin": "ast",
       "id": "lib_durak_validate_issuit",
-      "community": 49,
+      "community": 0,
       "norm_label": "issuit()"
     },
     {
@@ -8226,24 +8226,54 @@
       "norm_label": "counts"
     },
     {
-      "label": "level-proxy.worker.js",
+      "label": "home-relay.mjs",
       "file_type": "code",
-      "source_file": "scripts/gd/level-proxy.worker.js",
+      "source_file": "scripts/gd/home-relay.mjs",
       "source_location": "L1",
       "_origin": "ast",
-      "id": "scripts_gd_level_proxy_worker",
-      "community": 105,
-      "norm_label": "level-proxy.worker.js"
+      "id": "scripts_gd_home_relay",
+      "community": 33,
+      "norm_label": "home-relay.mjs"
     },
     {
-      "label": "fetch()",
+      "label": "PORT",
       "file_type": "code",
-      "source_file": "scripts/gd/level-proxy.worker.js",
-      "source_location": "L20",
+      "source_file": "scripts/gd/home-relay.mjs",
+      "source_location": "L27",
       "_origin": "ast",
-      "id": "scripts_gd_level_proxy_worker_fetch",
-      "community": 105,
-      "norm_label": "fetch()"
+      "id": "scripts_gd_home_relay_port",
+      "community": 33,
+      "norm_label": "port"
+    },
+    {
+      "label": "loadKey()",
+      "file_type": "code",
+      "source_file": "scripts/gd/home-relay.mjs",
+      "source_location": "L29",
+      "_origin": "ast",
+      "id": "scripts_gd_home_relay_loadkey",
+      "community": 33,
+      "norm_label": "loadkey()"
+    },
+    {
+      "label": "KEY",
+      "file_type": "code",
+      "source_file": "scripts/gd/home-relay.mjs",
+      "source_location": "L37",
+      "_origin": "ast",
+      "id": "scripts_gd_home_relay_key",
+      "community": 33,
+      "norm_label": "key"
+    },
+    {
+      "label": "log()",
+      "file_type": "code",
+      "source_file": "scripts/gd/home-relay.mjs",
+      "source_location": "L39",
+      "_origin": "ast",
+      "id": "scripts_gd_home_relay_log",
+      "community": 33,
+      "norm_label": "log()"
     },
     {
       "label": "encode-index.ts",
@@ -31187,11 +31217,41 @@
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
-      "source_file": "scripts/gd/level-proxy.worker.js",
-      "source_location": "L20",
+      "source_file": "scripts/gd/home-relay.mjs",
+      "source_location": "L37",
       "weight": 1.0,
-      "source": "scripts_gd_level_proxy_worker",
-      "target": "scripts_gd_level_proxy_worker_fetch",
+      "source": "scripts_gd_home_relay",
+      "target": "scripts_gd_home_relay_key",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/gd/home-relay.mjs",
+      "source_location": "L29",
+      "weight": 1.0,
+      "source": "scripts_gd_home_relay",
+      "target": "scripts_gd_home_relay_loadkey",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/gd/home-relay.mjs",
+      "source_location": "L39",
+      "weight": 1.0,
+      "source": "scripts_gd_home_relay",
+      "target": "scripts_gd_home_relay_log",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/gd/home-relay.mjs",
+      "source_location": "L27",
+      "weight": 1.0,
+      "source": "scripts_gd_home_relay",
+      "target": "scripts_gd_home_relay_port",
       "confidence_score": 1.0
     },
     {
@@ -34172,5 +34232,5 @@
       "source_file": "README.md"
     }
   ],
-  "built_at_commit": "069a6b6d0015e4d132bbeb36b1262a00419812bb"
+  "built_at_commit": "8c8d8ff4eb6bc6adbed8a8a9dc44d076c7223855"
 }
