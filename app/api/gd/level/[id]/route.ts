@@ -55,11 +55,11 @@ async function direct(id: string): Promise<string> {
 }
 
 /**
- * RobTop's Cloudflare setup answers 403 to most cloud providers' addresses
- * (Vercel's included), so a deployment can name a relay that forwards the
- * request from somewhere it accepts: scripts/gd/level-proxy.worker.js is one
- * for Cloudflare Workers. GD_PROXY_URL is its URL; the level ID is appended
- * as ?id=.
+ * RobTop's Cloudflare setup answers 403 to hosting providers, VPNs and
+ * Cloudflare Workers alike (it filters by network), but accepts home
+ * connections. So a deployment can name a relay running at home —
+ * scripts/gd/home-relay.mjs, reached over Tailscale. GD_PROXY_URL is its URL
+ * (the level ID is appended as ?id=), GD_PROXY_KEY its shared secret.
  */
 async function viaProxy(id: string): Promise<string> {
   const base = process.env.GD_PROXY_URL;
